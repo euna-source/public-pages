@@ -1374,5 +1374,13 @@
     "last_kind": "new",
     "last_sha256": "9659d73fba194f3959e74bf1007729c9e7a90e4eac1cc4299076c4b083f99cb6",
     "timestamp": "2026-12-02T01:09:16.999335Z"
+  },
+  "kisas-profanity-notice-v01": {
+    "slug": "kisas-profanity-notice-v01",
+    "mode": "main",
+    "url": "https://euna-source.github.io/public-pages/kisas-profanity-notice-v01/",
+    "last_kind": "new",
+    "last_sha256": "9b9bb7cf69ce54bf0c71f0ea94e5c735fbfb6401fd065b76360671a164e21893",
+    "timestamp": "2026-12-02T23:37:58.867590Z"
   }
 }
