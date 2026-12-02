@@ -445,6 +445,8 @@ a.link .i{width:14px;height:14px}
 
 /* --- 메뉴·팝오버(떠 있는 층: 그림자 두 겹) --- */
 [popover]{margin:0;padding:8px;border:0;border-radius:var(--r-lg);background:var(--surface);color:var(--text);box-shadow:var(--sh-menu);min-width:240px}
+#exportMenu{position:fixed;inset:auto;min-width:min(240px,calc(100vw - 16px));max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto}
+#exportMenu:not([data-positioned]){visibility:hidden}
 .menu button,.menu a{font:400 var(--fs-body)/var(--lh-body) var(--font);display:flex;align-items:center;gap:10px;width:100%;min-height:var(--h-md);padding:0 12px;border:0;border-radius:var(--r-sm);background:none;color:var(--text);text-align:left;cursor:pointer;text-decoration:none}
 .menu button:hover,.menu button:focus-visible{background:var(--surface-2)}
 .menu button:active{background:var(--surface-3)}
@@ -823,6 +825,6 @@ dialog textarea{width:100%;min-height:200px;margin-bottom:16px}
 
 <script src="contact.js?v=261111-preview-corners"></script>
 <script src="candidates.js"></script>
-<script src="editor.js?v=261111-preview-corners"></script>
+<script src="editor.js?v=261202-export-menu"></script>
 </body>
 </html>

@@ -735,8 +735,12 @@ function radioKeys(group,ids,apply){
     if(n==null)return;e.preventDefault();apply(ids[n]);$(ids[n]).focus();
   });
 }
-function menuKeys(menu){
-  menu.addEventListener('toggle',e=>{if(e.newState==='open'){const f=menu.querySelector('[role="menuitem"]:not([hidden])');f&&f.focus();}});
+function menuKeys(menu, onToggle){
+  menu.addEventListener('toggle', event => {
+    const open = event.newState === 'open';
+    onToggle?.(open);
+    if (open) menu.querySelector('[role="menuitem"]:not([hidden])')?.focus();
+  });
   menu.addEventListener('keydown',e=>{
     const items=[...menu.querySelectorAll('[role="menuitem"]:not([hidden])')];const i=items.indexOf(document.activeElement);
     if(e.key==='ArrowDown'){e.preventDefault();items[(i+1)%items.length].focus();}
@@ -823,7 +827,32 @@ $('drawerToggle').onclick=openDrawer;$('scrim').onclick=closeSheets;
 $('previewOpen').onclick=()=>{$('previewCol').classList.add('open');$('previewClose').focus();};
 $('previewClose').onclick=()=>{$('previewCol').classList.remove('open');$('previewOpen').focus();};
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('replyPanel').hidden){closeReplies();return;}if($('previewCol').classList.contains('open')){$('previewCol').classList.remove('open');return;}closeDrawer();});
-menuKeys($('listMenu'));menuKeys($('exportMenu'));
+const exportMenu = $('exportMenu');
+const exportButton = $('exportBtn');
+function placeExportMenu() {
+  const anchor = exportButton.getBoundingClientRect();
+  const menu = exportMenu.getBoundingClientRect();
+  const edge = 8;
+  const gap = 6;
+  const below = anchor.bottom + gap;
+  const above = anchor.top - gap - menu.height;
+  const maxTop = window.innerHeight - edge - menu.height;
+  const top = below > maxTop && above >= edge ? above : Math.min(below, maxTop);
+  const left = Math.min(anchor.right - menu.width, window.innerWidth - edge - menu.width);
+  exportMenu.style.top = Math.max(edge, top) + 'px';
+  exportMenu.style.left = Math.max(edge, left) + 'px';
+  exportMenu.dataset.positioned = '';
+}
+window.addEventListener('resize', () => {
+  if (!exportMenu.matches(':popover-open')) return;
+  if (getComputedStyle(exportButton).visibility === 'hidden') exportMenu.hidePopover();
+  else placeExportMenu();
+});
+menuKeys($('listMenu'));
+menuKeys(exportMenu, open => {
+  if (open) placeExportMenu();
+  else delete exportMenu.dataset.positioned;
+});
 // Drag and drop: the whole recipients column receives files.
 const rec=$('recipients');let dragDepth=0;
 rec.addEventListener('dragenter',e=>{if(![...e.dataTransfer.types].includes('Files'))return;e.preventDefault();dragDepth++;rec.classList.add('dragging');const item=e.dataTransfer.items&&e.dataTransfer.items[0];const bad=item&&item.type&&!/csv|tab-separated|spreadsheetml|vnd\.ms-excel/.test(item.type);$('dragNote').hidden=false;$('dragNote').classList.toggle('bad',!!bad);$('dragNote').textContent=bad?'CSV나 XLSX만 가져올 수 있어요':(hasSheet()?'놓으면 명단에 더해요':'놓으면 명단을 가져와요');});
