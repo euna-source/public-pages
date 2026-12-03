@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>프로필 자동 채우기</title>
+<link rel="stylesheet" href="canon/tokens/tokens.css">
+<link rel="stylesheet" href="canon/components/components.css">
+<style>
+:root{--pg-bg:#101010;--pg-panel:#1b1b1b;--pg-line:rgba(255,255,255,.1);--pg-text:#f5f5f5;--pg-sub:#9a9a9a;--pg-brand:#20EF35}
+:root[data-theme="light"]{--pg-bg:#f4f4f2;--pg-panel:#fff;--pg-line:rgba(0,0,0,.1);--pg-text:#161616;--pg-sub:#666;--pg-brand:#03670F}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--pg-bg:#f4f4f2;--pg-panel:#fff;--pg-line:rgba(0,0,0,.1);--pg-text:#161616;--pg-sub:#666;--pg-brand:#03670F}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pg-bg);color:var(--pg-text);font:15px/1.6 Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:24px;margin:0 0 6px}
+.lede{color:var(--pg-sub);margin:0 0 24px;max-width:760px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media (max-width:1100px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}}
+.step h2{font-size:15px;margin:0 0 4px}
+.step p{font-size:13px;color:var(--pg-sub);margin:0 0 10px;min-height:42px}
+.frame{position:relative;width:100%;aspect-ratio:390/844;border-radius:28px;overflow:hidden;border:1px solid var(--pg-line);background:#000}
+.frame>.c8-phone{position:absolute;left:0;top:0;transform-origin:0 0}
+.frame iframe{position:absolute;inset:0;width:390px;height:844px;border:0}
+/* 앱 화면 위에 얹는 프로토타입 층 — 정본 토큰만 쓴다 */
+.ov{position:absolute;inset:0;font-family:Pretendard,-apple-system,sans-serif;color:var(--textPrimary)}
+.entry{position:absolute;left:16px;right:16px;bottom:128px;padding:16px;border-radius:16px;background:var(--bgSurface);border:1px solid var(--lineOverlayStrong)}
+.entry b{display:block;font-size:16px;margin-bottom:4px}
+.entry span{display:block;font-size:13px;color:var(--textSecondary);margin-bottom:12px}
+.btn{display:flex;align-items:center;justify-content:center;height:48px;border-radius:12px;background:var(--actionPrimaryBg);color:var(--actionPrimaryText);font-weight:700;font-size:15px}
+.btn.ghost{background:transparent;color:var(--textPrimary);border:1px solid var(--lineOverlayStrong)}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+.sheet{position:absolute;left:0;right:0;bottom:0;padding:10px 20px 34px;border-radius:20px 20px 0 0;background:var(--bgSurface)}
+.grab{width:36px;height:5px;border-radius:3px;background:var(--lineOverlayStrong);margin:0 auto 14px}
+.sheet h3{font-size:18px;margin:0 0 4px}
+.sheet .sub{font-size:13px;color:var(--textSecondary);margin:0 0 14px}
+.lbl{font-size:12px;color:var(--textSecondary);margin:14px 0 6px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bottomsheetRowBackground);margin-bottom:6px;font-size:14px}
+.row .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:11px;font-weight:700;background:var(--lineOverlaySubtle);flex:none}
+.row .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{font-size:11px;padding:2px 8px;border-radius:10px;white-space:nowrap;flex:none}
+.pill.a{background:var(--bgBrandSubtle);color:var(--textBrand)}
+.pill.b{background:rgba(255,200,0,.14);color:#ffd34d}
+.pill.c{background:rgba(255,255,255,.08);color:var(--textSecondary)}
+.drop{border:1px dashed var(--lineOverlayStrong);border-radius:12px;padding:12px;text-align:center;font-size:13px;color:var(--textSecondary);margin-bottom:8px}
+.page{position:absolute;inset:0;background:var(--bgBase);overflow-y:auto;scrollbar-width:none}
+.page::-webkit-scrollbar{display:none}
+.top{position:sticky;top:0;z-index:2;background:var(--bgBase);padding:56px 20px 12px;border-bottom:1px solid var(--lineOverlaySubtle)}
+.top h3{font-size:20px;margin:0}
+.top .sum{font-size:13px;color:var(--textSecondary);margin-top:4px}
+.sec{padding:14px 20px 0}
+.sec h4{font-size:13px;color:var(--textSecondary);margin:0 0 8px;font-weight:600}
+.fld{padding:12px;border-radius:12px;background:var(--bgSurface);margin-bottom:8px}
+.fld .k{font-size:12px;color:var(--textSecondary);display:flex;justify-content:space-between;gap:8px}
+.fld .v{font-size:15px;margin:2px 0 6px;word-break:keep-all}
+.fld .ev{font-size:11px;color:var(--textSecondary)}
+.fld.need{border:1px solid rgba(255,200,0,.5)}
+.fld.need .v{color:#ffd34d}
+.q{font-size:13px;padding:10px 12px;border-radius:12px;background:rgba(255,200,0,.08);border:1px solid rgba(255,200,0,.25);margin-bottom:6px}
+.foot{position:sticky;bottom:0;padding:12px 20px 30px;background:linear-gradient(transparent,var(--bgBase) 30%);display:flex;gap:8px}
+.foot .btn{flex:1}
+.banner{position:absolute;left:12px;right:12px;top:52px;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:14px;background:rgba(0,64,7,.92);color:var(--textPrimary);font-size:13px;border:1px solid var(--borderBrand)}
+.banner i{font-style:normal}.banner .mini{font-weight:700;color:var(--textBrand)}
+.sheet.tall{top:110px;overflow-y:auto;scrollbar-width:none;padding-bottom:0}.sheet.tall::-webkit-scrollbar{display:none}
+.sheet .foot{margin:0 -20px;padding-bottom:30px;background:linear-gradient(transparent,var(--bgSurface) 30%)}
+/* 아래 설명 */
+.panel{margin-top:28px;padding:20px;border-radius:16px;background:var(--pg-panel);border:1px solid var(--pg-line)}
+.panel h2{font-size:17px;margin:0 0 10px}
+.panel table{width:100%;border-collapse:collapse;font-size:13px}
+.panel th,.panel td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--pg-line);vertical-align:top}
+.panel th{color:var(--pg-sub);font-weight:600}
+.tbl{overflow-x:auto}
+.muted{color:var(--pg-sub);font-size:13px}
+@media (max-width:640px){
+  #api tr:first-child{display:none}
+  #api tr{display:block;padding:10px 0;border-bottom:1px solid var(--pg-line)}
+  #api td{display:block;border:0;padding:2px 0}
+  #api td:nth-child(1){font-weight:700;font-size:14px}
+  #api td:nth-child(3)::before{content:"작품 목록: ";color:var(--pg-sub)}
+  #api td:nth-child(4)::before{content:"원본 파일: ";color:var(--pg-sub)}
+  #api td:nth-child(5)::before{content:"현실적인 길: ";color:var(--pg-sub)}
+}
+code{font-size:12px}
+a{color:var(--pg-brand)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>가진 자료로 프로필 채우기 — 프로토타입</h1>
+  <p class="lede">정본 앱의 My 프로필 화면 위에서, 자기소개 글·PDF 이력서·릴스 영상·사진 3장을 넣으면 GPT가 프로필 초안을 만듭니다. 사용자는 완성된 모습을 먼저 보고, 틀린 칸만 고쳐 공개합니다. 3·4번 화면의 글과 작품 카드는 실제 GPT 실행 결과입니다(예시 인물·예시 자료).</p>
+
+  <div class="steps">
+    <section class="step">
+      <h2>1. 빈 프로필에서 시작</h2>
+      <p>포트폴리오가 비어 있을 때 빈 상태 위에 입구 카드를 띄웁니다.</p>
+      <div class="frame"><div class="c8-phone" data-fit>
+        <iframe src="canon/screens/my-profile-portfolio-empty.html" title="빈 프로필" loading="lazy"></iframe>
+        <div class="ov"><div class="entry"><b>가진 자료로 프로필 채우기</b><span>이력서 PDF, 작업 사진·영상, 인스타·유튜브 링크를 넣으면 초안을 만들어 드려요. 확인하기 전에는 공개되지 않아요.</span><div class="btn">자료 넣기</div></div></div>
+      </div></div>
+    </section>
+
+    <section class="step">
+      <h2>2. 파일과 링크를 한꺼번에</h2>
+      <p>유형을 먼저 고르지 않습니다. 링크는 플랫폼마다 가져올 수 있는 만큼을 미리 알려 줍니다.</p>
+      <div class="frame"><div class="c8-phone" data-fit>
+        <iframe src="canon/screens/my-profile-portfolio-empty.html" title="빈 프로필" loading="lazy" tabindex="-1"></iframe>
+        <div class="ov"><div class="dim"></div><div class="sheet">
+          <div class="grab"></div>
+          <h3>자료 넣기</h3>
+          <p class="sub">파일, 링크, 글을 섞어 넣어도 돼요.</p>
+          <div class="drop">＋ 사진첩·파일에서 고르기</div>
+          <div class="row"><span class="ic">TXT</span><span class="nm">자기소개.txt</span><span class="pill a">읽음</span></div>
+          <div class="row"><span class="ic">PDF</span><span class="nm">이력서_김서윤.pdf</span><span class="pill a">읽음</span></div>
+          <div class="row"><span class="ic">MP4</span><span class="nm">릴스_골목드로잉.mp4 · 8초</span><span class="pill a">장면 4개</span></div>
+          <div class="row"><span class="ic">IMG</span><span class="nm">작업 사진 3장</span><span class="pill a">읽음</span></div>
+          <div class="lbl">링크</div>
+          <div id="links"></div>
+          <div class="btn" style="margin-top:12px">초안 만들기</div>
+        </div></div>
+      </div></div>
+    </section>
+
+    <section class="step">
+      <h2>3. 완성된 모습부터 보기</h2>
+      <p>칸별 검토를 먼저 시키지 않습니다. 정본 My 프로필에 초안을 채운 비공개 미리보기를 먼저 보여 줍니다. 초록 테두리는 AI가 만든 게시물입니다.</p>
+      <div class="frame"><div class="c8-phone" data-fit>
+        <iframe src="canon/screens/my-profile-ai.html" title="AI 초안 반영 프로필" loading="lazy"></iframe>
+        <div class="ov" style="pointer-events:none"><div class="banner"><span><b>비공개 초안</b> · 확인할 칸 <i id="needN"></i>개</span><span class="mini">확인하기</span></div></div>
+      </div></div>
+    </section>
+
+    <section class="step">
+      <h2>4. 틀린 칸만 고치고 공개</h2>
+      <p>자료에 없던 것은 지어내지 않고 비워 둔 채 물어봅니다. 칸마다 어느 자료에서 왔는지 붙입니다.</p>
+      <div class="frame"><div class="c8-phone" data-fit>
+        <iframe src="canon/screens/my-profile-ai.html" title="AI 초안 반영 프로필" loading="lazy" tabindex="-1"></iframe>
+        <div class="ov"><div class="dim"></div><div class="sheet tall" id="review"></div></div>
+      </div></div>
+    </section>
+  </div>
+
+  <div class="panel">
+    <h2>실제로 돌린 것</h2>
+    <div class="tbl"><table>
+      <tr><th>넣은 자료</th><td>자기소개.txt(5줄) · 이력서 PDF 1쪽 · 릴스 MP4 8초(2초 간격 장면 4장) · 작업 사진 3장 — 모두 예시 자료 · 내려받기: <a href="sample/자기소개.txt">자기소개</a> · <a href="sample/이력서_김서윤.pdf">이력서 PDF</a> · <a href="sample/릴스_골목드로잉.mp4">릴스 영상</a> · <a href="sample/profile_schema.json">프로필 양식(JSON)</a></td></tr>
+      <tr><th>처리</th><td>PDF는 글자 추출, 영상은 장면 캡처와 메타데이터, 사진은 그대로 → GPT 한 번 호출, 정해 둔 프로필 양식(JSON)으로만 답하게 함</td></tr>
+      <tr><th>걸린 시간</th><td>약 76초(한 번 실행)</td></tr>
+      <tr><th>잘 된 것</th><td id="good"></td></tr>
+      <tr><th>못 한 것·물어볼 것</th><td id="miss"></td></tr>
+    </table></div>
+    <p class="muted">눈여겨볼 점: 예시 사진은 일러스트가 아니라 일반 사진이었는데, GPT가 이력서에 적힌 작품명을 갖다 붙이지 않고 사진에 보이는 그대로 제목을 달았습니다. 근거 없는 사실을 지어내지 않게 하는 규칙이 실제로 지켜졌습니다.</p>
+  </div>
+
+  <div class="panel" id="api-panel">
+    <h2>링크를 던졌을 때 — 플랫폼별 가져오기 판정</h2>
+    <p class="muted" id="api-note"></p>
+    <div class="tbl"><table id="api"></table></div>
+  </div>
+</div>
+
+<script src="draft.js"></script>
+<script src="links.js"></script>
+<script>
+// 휴대폰 화면(390×844)을 칸 폭에 맞춰 줄인다
+function fit(){document.querySelectorAll('[data-fit]').forEach(function(p){var w=p.parentElement.clientWidth;p.style.transform='scale('+(w/390)+')'})}
+addEventListener('resize',fit);fit();
+
+var D=window.DRAFT,L=window.LINKS||{rows:[],note:''};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+// 2번 화면 링크 줄
+var cls={A:'a',B:'b',C:'c',D:'c'};
+document.getElementById('links').innerHTML=(L.sheet||[]).map(function(r){
+  return '<div class="row"><span class="ic">'+esc(r.ic)+'</span><span class="nm">'+esc(r.url)+'</span><span class="pill '+cls[r.grade]+'">'+esc(r.label)+'</span></div>'}).join('');
+
+// 4번 화면: 확인이 필요한 칸만
+var flagged=[],ok=0;
+function chk(k,v,ev,conf){if(!v||conf<0.8){flagged.push('<div class="fld need"><div class="k"><span>'+esc(k)+'</span><span>확인 필요</span></div><div class="v">'+esc(v||'자료에 없음 — 비워 둠')+'</div><div class="ev">근거: '+esc(ev)+'</div></div>')}else ok++}
+chk('이름',D.basic.name_ko.value,D.basic.name_ko.evidence,D.basic.name_ko.confidence);
+chk('영문 이름',D.basic.name_en.value,D.basic.name_en.evidence,D.basic.name_en.confidence);
+chk('지역',D.basic.region.value,D.basic.region.evidence,D.basic.region.confidence);
+D.jobs.forEach(function(j,i){chk('직업 '+(i+1),j.value,j.evidence,j.confidence)});
+chk('한 줄 소개',D.headline.value,D.headline.evidence,D.headline.confidence);
+D.resume.forEach(function(r){chk(r.kind+(r.period?' · '+r.period:''),r.title,r.evidence,r.confidence)});
+D.portfolio.forEach(function(p){chk('포트폴리오 · '+p.format,p.title,p.evidence,p.confidence)});
+document.getElementById('needN').textContent=flagged.length;
+document.getElementById('review').innerHTML='<div class="grab"></div><h3>확인할 칸 '+flagged.length+'개</h3><p class="sub">나머지 '+ok+'칸은 자료와 맞아 그대로 둬요. 공개 전까지 나만 볼 수 있어요.</p>'+
+  '<div class="lbl">물어볼 것</div>'+D.questions.map(function(q){return '<div class="q">'+esc(q)+'</div>'}).join('')+
+  '<div class="lbl">확인할 칸</div>'+flagged.join('')+
+  '<div class="foot"><div class="btn ghost">나중에</div><div class="btn">공개하기</div></div>';
+
+document.getElementById('good').textContent='이름·영문 이름·지역·직업 2개·한 줄 소개·태그 6개·이력 6건 중 4건·포트폴리오 4건(제목·설명·대표작·커버 추천)을 근거와 함께 채움';
+document.getElementById('miss').innerHTML=D.missing.map(esc).join('<br>');
+
+// 플랫폼 판정 표
+document.getElementById('api-note').textContent=L.note||'';
+document.getElementById('api').innerHTML='<tr><th>플랫폼</th><th>판정</th><th>본인 작품 목록</th><th>원본 파일 복사</th><th>현실적인 길</th></tr>'+
+  (L.rows||[]).map(function(r){return '<tr><td>'+esc(r.p)+'</td><td><span class="pill '+cls[r.g]+'">'+esc(r.g)+'</span></td><td>'+esc(r.list)+'</td><td>'+esc(r.file)+'</td><td>'+esc(r.way)+'</td></tr>'}).join('');
+</script>
+</body>
+</html>

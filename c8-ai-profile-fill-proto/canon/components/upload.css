@@ -1,0 +1,284 @@
+/* 크리에이터클럽 iOS 부품 — 올리기(가운데 + 단추) · Features/ContentUpload
+   편집 흐름 공통 부품(닫기 유리 원 · 위 그늘 · 단계 제목)도 여기 둔다 — 커버 만들기(first-configure)가 같이 쓴다.
+   값은 tokens.css 변수 · 코드가 숫자를 직접 쓰면 그대로 + 파일:줄 */
+
+/* 상태 막대를 화면 위에 띄움 — 편집 흐름 화면은 .ignoresSafeArea(.all)라 콘텐츠가 상태 막대 밑까지 깔린다
+   (ContentUploadOverlayView.swift:319 · ConfigureProfileCoverView.swift:118) */
+.c8-statusbar.is-floating{position:absolute;top:0;left:0;right:0;z-index:5}
+
+/* 위 그늘 — UIComponents EditingFlowTopChromeBackgroundLayerView (View+PresentationEffectsAndEditingFlow.swift:852~898)
+   iOS 26 판: 높이 = max(상단 안전영역 47 + 12, 62) + 56 = 118 · surfaceMedia 투명도 .42/.24/.10/.03/0 × 진행도
+   진행도 1 = 입력 중(EditingFlowChromePolicy.inputProgress) · 입력 중이 아니어도 진행도 = max(스크롤, 0.30) → .is-p30 (ContentUploadTopChromeState.swift:15~21 · 재욱 검수) */
+.c8-editflow-chrome{position:absolute;top:0;left:0;right:0;height:118px;z-index:1;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(0,0,0,.42) 0%,rgba(0,0,0,.24) 25%,rgba(0,0,0,.10) 50%,rgba(0,0,0,.03) 75%,rgba(0,0,0,0) 100%)}
+.c8-editflow-chrome.is-off{display:none}
+
+/* 떠 있는 닫기 X — UIComponents AdaptiveGlassCloseButtonView (AdaptiveGlassBackButtonView.swift:33~144)
+   위 57(ScrollEditingVisibilityPolicy.swift:17) · 왼쪽 12(ContentUploadChromeViews.swift:63) · 지름 42 = headerControlSize(24+9×2)
+   아이콘 20 · iconPrimary · 채움 bgBase 50% · 테두리 .75 흰색 사선 그라데이션(.45→0→.45) · 그림자 검정 25% 반경 7.5 아래 2.5
+   iOS 26은 시스템 유리 — 이 판은 iOS 26 아래 대체 표면 값 */
+.c8-glass-close{position:absolute;top:55px;left:12px;z-index:3;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  border:.75px solid transparent;
+  background:linear-gradient(rgba(18,18,18,.5),rgba(18,18,18,.5)) padding-box,
+    linear-gradient(135deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,0) 50.5%,rgba(255,255,255,.45) 100%) border-box;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px); /* 유리 원 단추와 같은 14 — 유실장 s61 1-2 */
+  box-shadow:0 2.5px 15px rgba(0,0,0,.25)} /* 짐작: SwiftUI 반경 7.5 → CSS 흐림 15 */
+.c8-glass-close img{width:20px;height:20px;display:block}
+
+/* 단계 제목(큰 초록 글) — ContentUploadInspirationBodyView.swift:105~109 · ContentUploadPortfolioOutputSectionView.swift:229~231
+   · ConfigureProfileCoverChromeViews.swift:21~23 (displayXlg · contentOnMediaBrand) */
+.c8-editflow-title{font:var(--font-displayXlg);letter-spacing:var(--tracking-displayXlg);color:var(--contentOnMediaBrand);white-space:pre-line}
+
+/* 올릴 종류 메뉴(오른쪽 위 세 줄) — ContentUploadTypeMenuView (ContentUploadChromeViews.swift:14~38)
+   위 = 57 + 20(ContentUploadLayoutPolicy.swift:19,37) · 오른쪽 16 · 줄 사이 5 · displayMdExbold
+   고른 것 = «이름 ←» contentOnMediaBrand · 나머지 = contentOnMediaSecondary 32% */
+.c8-upload-type-menu{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.c8-upload-type-menu__item{font:var(--font-displayMdExbold);letter-spacing:var(--tracking-displayMdExbold);color:rgba(136,136,136,.32);white-space:nowrap}
+.c8-upload-type-menu__item.is-selected{color:var(--contentOnMediaBrand)}
+
+/* 올리기 본문 칸 — ContentUploadOverlayView.swift:181,201 (좌우 16 · 폭 390-32) */
+.c8-upload-body{position:absolute;left:16px;right:16px;top:0}
+
+/* 영감 입력 자리 — ContentUploadInspirationBodyView.swift:51,56 (빈 칸 높이 32 · 입력 글자 headingLg · 커서 = contentOnMediaPrimary)
+   커서 굵기 2 = ContentUploadChromeViews.swift:106 뼈대 그림의 커서 값 */
+.c8-upload-editor{height:32px;position:relative;font:var(--font-headingLg);letter-spacing:var(--tracking-headingLg);color:var(--contentOnMediaPrimary)}
+.c8-upload-editor__caret{position:absolute;left:0;top:0;width:2px;height:32px;border-radius:2px;background:var(--contentOnMediaPrimary)}
+
+/* 고르기 묶음 상자 — UIComponents EditingFlowInlineOptionGroupView (View+PresentationEffectsAndEditingFlow.swift:1370~1391)
+   모서리 12 · bgSurface · 테두리 1 lineOverlaySubtle */
+.c8-option-group{border-radius:12px;background:var(--bgRaised);box-shadow:inset 0 0 0 1px var(--lineOverlaySubtle);overflow:hidden}
+.c8-option-divider{height:1px;margin-top:-1px;position:relative;background:var(--lineOverlaySubtle)} /* 줄 사이 0 · 선은 위 줄 아래 끝에 겹침 — 유실장 s57 판정 4 */ /* EditingFlowInlineOptionDividerView 1394~1406 */
+
+/* 고르기 줄 — EditingFlowInlineOptionButtonView (1409~1488) · ContentUploadWorkflowOptionPickerViews.swift
+   좌우 16 · 아이콘 26 · 사이 12(오디오만 10) · 높이 66, 설명 있으면 86 · 제목 bodyLgBold contentOnMediaPrimary · 설명 bodySm contentOnMediaSecondary */
+.c8-option-row{height:66px;padding:0 16px;display:flex;align-items:center;gap:12px}
+.c8-option-row.has-desc{height:86px}
+.c8-option-row.is-tight{gap:10px}
+.c8-option-row__icon{width:26px;height:26px;flex:none;display:block}
+.c8-option-row__title{font:var(--font-bodyLgBold);letter-spacing:var(--tracking-bodyLgBold);color:var(--contentOnMediaPrimary)}
+.c8-option-row__desc{font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--contentOnMediaSecondary)}
+
+/* ===== 2026-10-11 추가(upload-3~7 · first-configure-2~5) ===== */
+
+/* 위 그늘 진행도 0.3 — 커버 만들기에서 입력 중이 아닐 때 최소 진행도
+   EditingFlowChromePolicy.defaultMinimumProgress 0.30 (View+PresentationEffectsAndEditingFlow.swift:793 · ConfigureProfileCoverView.swift:408~413)
+   투명도 × 진행도 = 그늘 전체 투명도 0.3 */
+.c8-editflow-chrome.is-p30{opacity:.3}
+
+/* 바닥 실행 바 — UIComponents EditingFlowFloatingActionBarView (View+PresentationEffectsAndEditingFlow.swift:1224~1343)
+   좌우 16 · 앞 부품과 단추 사이 12 · 키보드 없을 때 아래 40(ScrollEditingVisibilityPolicy.swift:23) · 위 줄과 사이 8(675)
+   바닥 보호 그늘 = 투명 → surfaceMedia 34% → surfaceMedia72 · 높이 = 40 + 60 + 72 = 172 */
+.c8-action-bar{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 16px 40px;display:flex;flex-direction:column;gap:8px}
+.c8-action-bar::before{content:"";position:absolute;left:0;right:0;bottom:0;height:172px;z-index:-1;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.34) 50%,var(--surfaceMedia72) 100%)}
+.c8-action-bar__row{display:flex;align-items:center;gap:12px}
+.c8-action-bar__row.is-trailing{justify-content:flex-end}
+
+/* 실행 단추 — EditingFlowPrimaryActionButtonLabelView (1141~1217) · 높이 60(ScrollEditingVisibilityPolicy.swift:21) · 캡슐
+   좌우 24 · bodyLgBold · 켜짐 actionPrimaryBg + actionPrimaryText · 꺼짐 actionDisabledBg + actionDisabledText */
+.c8-cta{height:60px;padding:0 24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;flex:none;
+  background:var(--actionPrimaryBg);color:var(--actionPrimaryText);font:var(--font-bodyLgBold);letter-spacing:var(--tracking-bodyLgBold);white-space:nowrap}
+.c8-cta.is-full{flex:1}
+.c8-cta.is-disabled{background:var(--actionDisabledBg);color:var(--actionDisabledText)}
+
+/* 공개 범위 고르기 — ContentUploadVisibilityScopeDropdownButton (ContentUploadVisibilityScopeDropdownButton.swift:18~62)
+   165×59 캡슐 · 글과 화살표 사이 12 · bodyLgBold · chevron.up 14 semibold · contentOnMediaSecondary
+   표면 = 유리(HELPERS 21번 통일 값) — 코드: iOS 26 유리 + bgElevated35 물들임, 그 아래는 bgElevated72 + 테두리 1 lineOverlaySubtle */
+.c8-scope-dropdown{width:165px;height:59px;flex:none;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:12px;
+  color:var(--contentOnMediaSecondary);font:var(--font-bodyLgBold);letter-spacing:var(--tracking-bodyLgBold);
+  background:rgba(32,32,32,.55);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);
+  box-shadow:inset 0 .5px 0 rgba(255,255,255,.22),inset 0 0 0 .5px rgba(255,255,255,.10),0 2px 8px rgba(0,0,0,.25)} /* 짐작: iOS 26 시스템 유리 */
+.c8-scope-dropdown svg{width:14px;height:14px;display:block} /* 짐작: SF Symbol chevron.up 손 그림 */
+
+/* 입력한 글(접힌 미리보기·입력 중 모두) — HashTagView · headingLg · contentOnMediaPrimary · 해시태그·멘션 = contentOnMediaBrand
+   ContentUploadInspirationBodyView.swift:229~249 · ContentUploadPortfolioBodyView.swift */
+.c8-upload-text{font:var(--font-headingLg);letter-spacing:var(--tracking-headingLg);color:var(--contentOnMediaPrimary);word-break:keep-all}
+.c8-upload-text b{font-weight:inherit;color:var(--contentOnMediaBrand)}
+.c8-upload-text .c8-caret{display:inline-block;width:2px;height:28px;margin-left:1px;vertical-align:-5px;border-radius:2px;background:var(--contentOnMediaPrimary)}
+/* 글자 수 — 글 아래 8 · bodySmBold · textTertiary (InspirationBodyView 53,208~212 · PortfolioBodyView 41,278~281) */
+.c8-char-count{margin-top:8px;font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold);color:var(--textTertiary)}
+
+/* 단계 안내 한 줄(제목 아래 8) — headingMd · contentOnMediaSecondary (PortfolioBodyView 141~153) */
+.c8-editflow-helper{margin-top:8px;font:var(--font-headingMd);letter-spacing:var(--tracking-headingMd);color:var(--contentOnMediaSecondary)}
+/* 커버 만들기 안내 줄 — ConfigureProfileCoverStepTitleView (ConfigureProfileCoverChromeViews.swift:26~30) · headingMd · textTertiary */
+.c8-editflow-helper.is-tertiary{color:var(--textTertiary)}
+
+/* 첨부 썸네일 줄 — ContentUploadPortfolioImageAttachmentStripView (ContentUploadAttachmentViewerViews.swift:14~76)
+   90×90 · 사이 16 · 모서리 12 · 가로 스크롤(편집 폭에서 잘림) */
+.c8-attach-strip{display:flex;gap:16px;height:90px;overflow:hidden}
+.c8-attach-thumb{position:relative;width:90px;height:90px;flex:none;border-radius:12px;background:var(--bgElevated);overflow:hidden}
+.c8-attach-thumb.is-circle{border-radius:50%;overflow:visible} /* 프로필 사진 90 원 — ConfigureProfileCoverMediaViews.swift:84~95 */
+.c8-attach-thumb.is-circle .c8-attach-thumb__fill{position:absolute;inset:0;border-radius:50%;background:var(--bgElevated)}
+.c8-attach-thumb.is-cover{width:87px;height:116px} /* 표지 87×116 — ConfigureProfileCoverLayoutMetrics.swift:21~22 */
+/* 동영상 표시 — play.fill 34 · 30×39 · contentOnMediaPrimary · 그림자 검정 25% 반경 5.7 아래 5.7 (329~335) */
+.c8-attach-thumb__play{position:absolute;left:50%;top:50%;width:30px;height:39px;margin:-19.5px 0 0 -15px;color:var(--contentOnMediaPrimary);filter:drop-shadow(0 5.7px 5.7px rgba(0,0,0,.25))}
+/* 지우기 — ContentUploadAttachmentDeleteButtonView (421~437) · xmark.circle.fill 24 · contentOnMediaTertiary · 위·오른쪽 2 */
+.c8-attach-delete{position:absolute;top:2px;right:2px;width:24px;height:24px;color:var(--contentOnMediaTertiary)}
+/* 더 고르기 — ContentUploadPortfolioAddAttachmentButtonView (353~383) · 테두리 3 lineOverlayDefault · plus 34 textTertiary */
+.c8-attach-add{width:90px;height:90px;flex:none;border-radius:12px;box-shadow:inset 0 0 0 3px var(--lineOverlayDefault);display:grid;place-items:center;color:var(--textTertiary)}
+.c8-attach-add svg{width:30px;height:30px;display:block} /* 짐작: SF Symbol plus 34pt 손 그림 */
+
+/* 커버 한 줄 소개 입력 — ConfigureProfileCoverTaglineInputView (ConfigureProfileCoverTaglineViews.swift)
+   displayXlg · contentOnMediaPrimary · 커서 contentOnMediaBrand · 최소 높이 54 · 글자 수 contentOnMediaSecondary */
+.c8-cover-tagline{min-height:54px;font:var(--font-displayXlg);letter-spacing:var(--tracking-displayXlg);color:var(--contentOnMediaPrimary);word-break:keep-all}
+.c8-cover-tagline .c8-caret{display:inline-block;width:2px;height:38px;margin-left:2px;vertical-align:-7px;border-radius:2px;background:var(--contentOnMediaBrand)}
+.c8-cover-tagline + .c8-char-count{color:var(--contentOnMediaSecondary)}
+
+/* ===== 2026-10-11 추가(upload-point-color · upload-portfolio-edit · upload-hashtag-suggest · upload-mention-suggest) ===== */
+
+/* 고른 배경 썸네일 — ContentUploadProjectSelectedMediaView (Types/Project/Media/ContentUploadProjectMediaViews.swift:48~67) · 90×90 · 모서리 14 */
+.c8-attach-thumb.is-r14{border-radius:16px}
+
+/* 포인트 색 고르기 — ContentUploadProjectPointColorPaletteView (Types/Project/Media/ContentUploadProjectMediaViews.swift:107~146)
+   가로 스크롤 · 사이 16 · 원 90 · 고른 색 테두리 6 contentOnMediaBrand(strokeBorder = 안쪽) · 잘림 없음(.scrollClipDisabled)
+   색 = subGreen · subBlue · subPink · subCoral (Overlay/Support/Constants/ContentUploadOverlayLayoutValues.swift:27~34) · 기본 subGreen(:44~46) */
+.c8-point-palette{display:flex;gap:16px}
+.c8-point-swatch{width:90px;height:90px;flex:none;border-radius:50%}
+.c8-point-swatch.is-selected{box-shadow:inset 0 0 0 6px var(--contentOnMediaBrand)}
+
+/* 수정 머리 글 — ContentUploadPortfolioPageView.editHeaderText (Types/Portfolio/ContentUploadPortfolioPageView.swift:332~342)
+   headingLg · contentOnMediaPrimary · 오른쪽 정렬 · 위 16 아래 24 */
+.c8-edit-header{padding:16px 0 24px;text-align:right;white-space:pre-line;font:var(--font-headingLg);letter-spacing:var(--tracking-headingLg);color:var(--contentOnMediaPrimary)}
+
+/* #·@ 제안 목록(글 안에 붙는 판) — ContentUploadSearchSuggestionListSurfaceView .contentUploadInline
+   (Suggestions/ContentUploadSearchHashtagsView.swift:14~29 · 54~60) · 바탕 bgBase · 줄 42 · 최대 5줄 보임 · 캐럿 줄 바로 아래(간격 0 · Support/Layout/ContentUploadSuggestionLayoutPolicy.swift:18) */
+.c8-suggest{position:absolute;left:0;right:0;background:var(--bgBase);overflow:hidden;z-index:2}
+/* 제안 줄 — ContentUploadSearchSuggestionTextRowView inline (ContentUploadSearchHashtagsView.swift:237~252) · headingLg · textTertiary · 한 줄 말줄임 · 좌우 0 · 선 없음 */
+.c8-suggest__row{height:42px;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;font:var(--font-headingLg);letter-spacing:var(--tracking-headingLg);color:var(--textTertiary)}
+.c8-suggest__row>span{overflow:hidden;text-overflow:ellipsis}
+/* 멘션 줄 사진 — ContentUploadSearchMentionInlineRowView.avatar (Suggestions/ContentUploadSearchMentionsView.swift:241~260)
+   26 원 · 테두리 1 lineOverlaySubtle · 사진은 안쪽 1 · 사진 없으면 person 그림 폭 12 */
+.c8-suggest__avatar{width:26px;height:26px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1px var(--lineOverlaySubtle);display:grid;place-items:center}
+.c8-suggest__avatar img{width:12px;height:auto;display:block}
+/* ===== 2026-10-11 추가(upload-basic-backdrop · upload-pdf-viewer · upload-video-viewer · upload-youtube-viewer) ===== */
+/* 기본 배경 고르기 — ContentUploadSampleMediaPickerView (Types/Project/Media/ContentUploadSampleMediaViews.swift:15~63)
+   + UIComponents EditingFlowThumbnailPickerView (View+PresentationEffectsAndEditingFlow.swift:1491~1553)
+   90×90 · 사이 12 · 모서리 12 · 테두리 = 고름 4 contentOnMediaBrand / 아님 1 lineOverlaySubtle(stroke = 선 가운데가 가장자리) · 가로 스크롤 · 잘림 없음
+   그림이 없을 때 = surfaceMedia72 + photo.fill / play.fill 24 semibold contentOnMediaPrimary */
+.c8-sample-picker{display:flex;gap:12px}
+.c8-sample-thumb{position:relative;width:90px;height:90px;flex:none;border-radius:12px;background:var(--surfaceMedia72);
+  box-shadow:inset 0 0 0 .5px var(--lineOverlaySubtle),0 0 0 .5px var(--lineOverlaySubtle);display:grid;place-items:center;color:var(--contentOnMediaPrimary)}
+.c8-sample-thumb.is-selected{box-shadow:inset 0 0 0 2px var(--contentOnMediaBrand),0 0 0 2px var(--contentOnMediaBrand)}
+.c8-sample-thumb svg{width:26px;height:26px;display:block} /* 짐작: SF Symbol photo.fill 24pt 손 그림 */
+/* 덮어 띄운 화면 머리 — UIComponents DefaultFullScreenCoverView (DefaultFullScreenCoverView.swift:14~49)
+   높이 56 · 가운데 제목 bodyMdBold(색 지정 없음 → 기본 글자색) · 왼쪽 close_white_24(원래 색) · 좌우 16 · 바탕 bgBase · 아래 안전영역 무시 */
+.c8-fullcover-head{position:relative;height:56px;display:flex;align-items:center;justify-content:center;
+  font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold);color:var(--textPrimary)} /* 짐작: 기본 글자색 = textPrimary */
+.c8-fullcover-head__close{position:absolute;left:16px;top:16px;width:24px;height:24px;display:block}
+/* 동영상 미리보기 아래 단추 — ContentUploadPortfolioVideoViewerView.swift:44~56
+   «대표 이미지 변경» bodyMdBold contentOnMediaPrimary · 높이 48 · 캡슐 surfaceMedia72 · 좌우 20 위아래 12 */
+.c8-video-cover-btn{margin:12px 16px 6px;height:52px;border-radius:999px;background:var(--surfaceMedia72);display:flex;align-items:center;justify-content:center;
+  font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold);color:var(--contentOnMediaPrimary)}
+/* 시스템 재생 화면 자리(AVPlayerViewController) — 컨트롤은 iOS가 그림 */
+.c8-system-player{position:relative;background:#000;display:grid;place-items:center;color:rgba(255,255,255,.85)} /* 짐작: 시스템 플레이어 */
+.c8-system-player__play{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center}
+.c8-system-player__play svg{width:22px;height:22px;display:block;margin-left:3px}
+.c8-system-player__bar{position:absolute;left:16px;right:16px;bottom:20px;height:4px;border-radius:2px;background:rgba(255,255,255,.25)}
+.c8-system-player__bar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:28%;border-radius:2px;background:rgba(255,255,255,.85)}
+
+/* ══ 2026-10-11 추가 (develop 7e5eae86ea) — 영상 표지 고르기 ══
+   ContentUpload/Sources/ContentUpload/Components/VideoCover/ContentUploadVideoCoverPickerView.swift (경로 앞머리 Projects/Features/) · 바탕 검정(BackgroundModifier(backgroundBlack: true) :83) */
+/* 머리 — :96~131 (좌우 12 · 단추 52×52 · 뒤로 chevron.left / 닫기 xmark 20 semibold contentOnMediaPrimary · 제목 bodyLgBold contentOnMediaPrimary · 완료 bodyMdBold 켜짐 contentOnMediaBrand / 꺼짐 contentOnMediaSecondary) */
+.c8-cover-pick-head{height:52px;padding:0 12px;display:flex;align-items:center;justify-content:space-between}
+.c8-cover-pick-head>span{width:52px;height:52px;flex:none;display:grid;place-items:center;color:var(--contentOnMediaPrimary)}
+.c8-cover-pick-head>span svg{width:20px;height:20px;display:block} /* 짐작: SF Symbol chevron.left 20 semibold 손 그림 */
+.c8-cover-pick-head>b{font:var(--font-bodyLgBold);letter-spacing:var(--tracking-bodyLgBold);color:var(--contentOnMediaPrimary);white-space:nowrap}
+.c8-cover-pick-head>em{width:52px;height:52px;flex:none;display:grid;place-items:center;font:var(--font-bodyMdBold);font-style:normal;letter-spacing:var(--tracking-bodyMdBold);color:var(--contentOnMediaBrand)}
+.c8-cover-pick-head>em.is-off{color:var(--contentOnMediaSecondary)}
+/* 미리보기 — :133~149 (좌우 20 · 화면에 맞춤 · 모서리 12 · 위아래 Spacer 최소 24) */
+.c8-cover-pick-preview{border-radius:12px;background:var(--bgElevated)}
+/* 안내 — :72~74 (bodySm contentOnMediaSecondary) */
+.c8-cover-pick-hint{text-align:center;font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--contentOnMediaSecondary)}
+/* 필름스트립 — :19~22 · 151~208 (위 16 · 좌우 20 · 장면 10칸 높이 56 · 모서리 6 · 위에 overlayDimSoft
+   고르개 44×64 · 모서리 6 · 바탕 overlayDimStrong + 고른 장면 · 테두리 2 contentOnMediaPrimary) */
+.c8-filmstrip{position:relative;height:64px}
+.c8-filmstrip__frames{position:absolute;left:0;right:0;top:4px;height:56px;display:flex;border-radius:6px;overflow:hidden}
+.c8-filmstrip__frames i{flex:1;background:var(--bgElevated);box-shadow:inset -1px 0 0 rgba(0,0,0,.25)} /* 짐작: 칸 사이 경계는 그림 끝이 맞닿는 자리 표시 */
+.c8-filmstrip__frames::after{content:"";position:absolute;inset:0;background:var(--overlayDimSoft)}
+.c8-filmstrip__sel{position:absolute;top:0;width:44px;height:64px;border-radius:6px;background:var(--overlayDimStrong);box-shadow:inset 0 0 0 2px var(--contentOnMediaPrimary)}
+@keyframes c8-cover-spin{to{transform:rotate(360deg)}}
+.c8-cover-pick-fail{font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--contentOnMediaSecondary)}
+
+/* ===== hidden_B 올리기 몫 (2026-10-11 · develop 7e5eae86ea) ===== */
+/* 아래 화면을 깔 때: 원래 화면 통째 + 어둡게 덮기 */
+.c8-host{position:absolute;inset:0;pointer-events:none}
+.c8-host-dim{position:absolute;inset:0;z-index:20;background:var(--overlayDimSoft)} /* 짐작: 시스템 시트 뒤 어둡기 · 코드 값 없음 */
+
+/* ImageViewerView · UIComponents/Sources/Component/Media/ImageViewerView.swift:65 — 바탕 검정(:257) */
+.c8-ivw{position:absolute;inset:0;background:var(--bgBase)} /* 전체 화면 미디어 바탕 = bgBase */
+.c8-ivw__img{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);background:var(--bgElevated)} /* 사진 자리 · 자리표시 bgElevated(:395) */
+.c8-ivw__img.is-circle{left:16px;right:16px;aspect-ratio:1;border-radius:50%} /* .circle 지름 = 짧은 변 − 32(:347) */
+/* 머리 = safeAreaBar(iOS 26 유리) · 높이 LayoutMetrics.headerHeight 58 · 좌우 16 · :281~305 */
+.c8-ivw__head{position:absolute;top:47px;left:0;right:0;height:58px;padding:0 16px;display:flex;align-items:center;justify-content:flex-start;z-index:2} /* 닫기는 왼쪽(유실장 s57 새 틀 판정 · 오른쪽 닫기 → 왼쪽) */
+.c8-ivw__head.is-back{justify-content:flex-start}
+/* 썸네일 줄 · 2장 이상만 · 위 12 + 위아래 20 · 칸 사이 6 · :153~164 · :403~433 */
+.c8-ivw__thumbs{position:absolute;left:0;right:0;bottom:54px;padding:12px 12px 0;display:flex;justify-content:center;align-items:center;gap:6px;z-index:2}
+.c8-ivw__thumb{flex:none;border-radius:4px;background:var(--bgElevated)} /* 모서리 4(:479) */
+.c8-ivw__thumb.is-circle{border-radius:50%;width:60px;height:60px}
+.c8-ivw__thumb.is-selected{box-shadow:0 0 0 1px var(--bgBrand),inset 0 0 0 1px var(--bgBrand)} /* 고른 칸 테 bgBrand 2(:469 · 선 가운데 걸침) */
+
+/* ContentUploadImageEditFlowView · Features/ContentUpload/Sources/ContentUpload/Components/ImageEditing/ContentUploadImageEditFlowView.swift:133 */
+.c8-imgedit{position:absolute;left:0;right:0;top:47px;height:763px;display:flex;flex-direction:column;align-items:center} /* 안전 영역 안(47~810) · GeometryReader */
+.c8-imgedit-bg{position:absolute;inset:0;background:var(--bgBase)} /* BackgroundModifier(backgroundBlack: true) · 짐작: 검정 */
+.c8-imgedit__head{align-self:stretch;display:flex;align-items:center;padding:0 12px} /* :241~276 */
+.c8-imgedit__icon{width:52px;height:52px;display:grid;place-items:center;flex:none;color:var(--contentOnMediaPrimary)}
+.c8-imgedit__icon svg{width:20px;height:20px;display:block} /* SF xmark·chevron.left 20 semibold — 손 그림 */
+.c8-imgedit__title{flex:1;text-align:center;font:var(--font-bodyLgBold);letter-spacing:var(--tracking-bodyLgBold);color:var(--contentOnMediaPrimary)}
+.c8-imgedit__done{width:52px;height:52px;display:grid;place-items:center;flex:none;font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold);color:var(--contentOnMediaBrand)}
+.c8-imgedit__gap{flex:1 1 0;min-height:24px}
+/* ImageCropWorkspaceView · UIComponents/Sources/Component/ProfileDataEditFlow/Image/ImageCropWorkspaceView.swift:101 — 폭 = 화면 · 높이 = 자르기 칸 */
+.c8-imgedit__ws{position:relative;width:390px;flex:none;overflow:hidden}
+.c8-imgedit__ws:has(+.c8-imgedit__guide){margin-top:41px} /* 밑 안내 글(위 20 + 글 21)과 같은 높이를 위에 — 자르기 칸이 머리 아래 105 ~ 비율 줄 사이 가운데(유실장 판정) */
+.c8-imgedit__photo{position:absolute;left:50%;top:0;bottom:0;transform:translateX(-50%);background:var(--bgElevated)} /* 사진 자리 */
+.c8-imgedit__photo.is-over{left:0;right:0;transform:none} /* 고정 비율: 사진이 자르기 칸보다 넓게 깔리고 바깥을 가림막이 덮음 */
+.c8-imgedit__mask{position:absolute;inset:0;pointer-events:none}
+.c8-imgedit__mask i{position:absolute;top:0;bottom:0;background:var(--bgBase72)} /* 자르기 칸 밖 bgBase72(:148) */
+.c8-imgedit__grid{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);box-shadow:inset 0 0 0 1px var(--contentOnMediaPrimary68)} /* 테 68 · :153 */
+.c8-imgedit__grid b{position:absolute;background:var(--contentOnMediaPrimary44)} /* 3등분 선 44 · :156 · :471~489 */
+.c8-imgedit__grid em{position:absolute;width:28px;height:28px;border:3px solid var(--contentOnMediaBrand);box-sizing:border-box} /* 모서리 28 · 3 · brand · :159~162 · :491~515 */
+.c8-imgedit__guide{margin-top:20px;font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--contentOnMediaSecondary)} /* :185~192 */
+.c8-imgedit__ratios{align-self:stretch;display:flex;justify-content:center;padding:0 16px 34px} /* 아래 = max(안전 영역 34, 24) · :196~197 · :301~335 */
+.c8-imgedit__ratio{flex:1;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--contentOnMediaSecondary)} /* :337~364 */
+.c8-imgedit__ratio.is-selected{color:var(--contentOnMediaPrimary)}
+.c8-imgedit__ratio>span{width:34px;height:28px;display:grid;place-items:center}
+.c8-imgedit__ratio>span i{display:block;border:1.8px solid currentColor;border-radius:2px;box-sizing:border-box}
+.c8-imgedit__ratio.is-selected>span i{border-width:2px}
+.c8-imgedit__ratio>span svg{width:28px;height:24px;display:block} /* SF aspectratio 23 — 손 그림 */
+.c8-imgedit__rotate{width:68px;height:78px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--contentOnMediaPrimary)} /* :316~332 */
+.c8-imgedit__rotate img{width:24px;height:24px;display:block}
+
+/* ContentUploadEditLoadingSkeletonView · Features/ContentUpload/Sources/ContentUpload/Components/Chrome/ContentUploadChromeViews.swift:73 */
+.c8-upskel{position:absolute;left:16px;width:358px;top:137px} /* 위 = topPadding 57 + 닫기 42 + 38(수정 모드 · 종류 메뉴 없음) */
+.c8-upskel i{display:block;background:rgba(245,245,245,.12);box-shadow:inset 0 0 0 1px rgba(245,245,245,.04)} /* contentOnMediaPrimary .12 · 테 .04 · :158~165 */
+.c8-upskel i.is-shimmer{background:linear-gradient(100deg,rgba(245,245,245,.12) 30%,rgba(245,245,245,.28) 50%,rgba(245,245,245,.12) 70%)} /* 반짝임 highlight .28 · 한 순간을 멈춰 그림 */
+
+/* ContentUploadPortfolioAttachmentPlaceholderView · Components/Attachment/ContentUploadAttachmentViewerViews.swift:385 */
+.c8-attach-ph{position:relative;width:90px;height:90px;flex:none;border-radius:12px;background:rgba(0,0,0,.24);display:grid;place-items:center;color:var(--contentOnMediaSecondary)} /* surfaceMedia(#000) .24 · :398 */
+.c8-attach-ph>svg.is-icon{width:26px;height:32px;display:block} /* SF doc.fill 30 semibold — 손 그림 */
+
+/* 시스템 고르기 시트(PHPickerViewController · UIDocumentPickerViewController) — 앱 코드에 모양 없음 · 전부 짐작 */
+.c8-syssheet{position:absolute;left:0;right:0;top:57px;bottom:0;z-index:21;border-radius:38px 38px 0 0;background:#1C1C1E;overflow:hidden;color:#fff;font:400 17px/22px -apple-system,Pretendard,sans-serif} /* 짐작: iOS 26 큰 시트 */
+.c8-syssheet__nav{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.c8-syssheet__nav b{font-weight:600}
+.c8-syssheet__nav span{color:var(--iconBrand)} /* PHPicker tintColor = iconBrand · PHAssetPhotosPickerView.swift:39 */
+.c8-syssheet__nav span.is-sys{color:#0A84FF} /* 짐작: 문서 고르기는 tint 지정 없음 → 시스템 파랑 */
+.c8-syssheet__nav span.is-off{color:rgba(235,235,245,.3)}
+.c8-syssheet__seg{margin:0 16px 12px;height:32px;border-radius:9px;background:rgba(118,118,128,.24);display:flex;padding:2px;font:600 13px/28px -apple-system,Pretendard,sans-serif}
+.c8-syssheet__seg span{flex:1;text-align:center;border-radius:7px}
+.c8-syssheet__seg span.is-on{background:#636366}
+.c8-syssheet__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.c8-syssheet__grid i{aspect-ratio:1;background:#3A3A3C;position:relative}
+.c8-syssheet__grid i.is-video::after{content:"0:12";position:absolute;right:4px;bottom:3px;font:600 11px/1 -apple-system,sans-serif;color:#fff}
+.c8-syssheet__grid i[data-dur]::after{content:attr(data-dur);position:absolute;left:5px;bottom:4px;font:600 11px/1 -apple-system,sans-serif;color:#fff;text-shadow:0 0 2px rgba(0,0,0,.6)} /* 동영상 길이(예시 값) · 짐작 자리 */
+.c8-syssheet__grid i[data-pick]::before{content:attr(data-pick);position:absolute;right:5px;bottom:5px;width:22px;height:22px;border-radius:50%;background:var(--iconBrand);border:1.5px solid #fff;box-sizing:border-box;color:#fff;font:700 12px/19px -apple-system,Pretendard,sans-serif;text-align:center} /* 고른 표시 — PHPicker tintColor = iconBrand(PHAssetPhotosPickerView.swift:39) · 모양 짐작 */
+.c8-syssheet__search{margin:0 16px 12px;height:36px;border-radius:10px;background:rgba(118,118,128,.24);display:flex;align-items:center;padding:0 10px;gap:6px;color:rgba(235,235,245,.6)}
+.c8-syssheet__files{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 12px;padding:8px 16px}
+.c8-syssheet__file{display:flex;flex-direction:column;align-items:center;gap:6px;font:400 12px/15px -apple-system,Pretendard,sans-serif;text-align:center}
+.c8-syssheet__file i{width:64px;height:80px;border-radius:6px;background:#3A3A3C}
+.c8-syssheet__file i.is-off{opacity:.35}
+.c8-syssheet__file em{font-style:normal;color:rgba(235,235,245,.6)}
+.c8-syssheet__tabs{position:absolute;left:0;right:0;bottom:0;height:83px;display:flex;justify-content:space-around;padding-top:8px;background:rgba(28,28,30,.94);box-shadow:inset 0 .5px 0 rgba(255,255,255,.15);font:500 10px/12px -apple-system,Pretendard,sans-serif;color:rgba(235,235,245,.6)}
+.c8-syssheet__tabs span{display:flex;flex-direction:column;align-items:center;gap:4px}
+.c8-syssheet__tabs span::before{content:"";width:26px;height:22px;border-radius:5px;background:currentColor;opacity:.8}
+.c8-syssheet__tabs span.is-on{color:#0A84FF}
+/* ===== /hidden_B 올리기 몫 ===== */

@@ -1,0 +1,22 @@
+{"type":"object","additionalProperties":false,
+ "required":["basic","jobs","headline","tags","resume","portfolio","cover_pick","missing","questions"],
+ "properties":{
+  "basic":{"type":"object","additionalProperties":false,"required":["name_ko","name_en","region","links"],
+    "properties":{"name_ko":{"$ref":"#/$defs/f"},"name_en":{"$ref":"#/$defs/f"},"region":{"$ref":"#/$defs/f"},
+      "links":{"type":"array","items":{"$ref":"#/$defs/f"}}}},
+  "jobs":{"type":"array","maxItems":8,"items":{"$ref":"#/$defs/f"}},
+  "headline":{"$ref":"#/$defs/f"},
+  "tags":{"type":"array","items":{"type":"string"}},
+  "resume":{"type":"array","items":{"type":"object","additionalProperties":false,
+     "required":["kind","title","org","period","value","evidence","confidence"],
+     "properties":{"kind":{"type":"string","enum":["학력","경력","수상","자격"]},"title":{"type":"string"},"org":{"type":"string"},"period":{"type":"string"},"value":{"type":"string"},"evidence":{"type":"string"},"confidence":{"type":"number"}}}},
+  "portfolio":{"type":"array","items":{"type":"object","additionalProperties":false,
+     "required":["source_file","format","title","description","keywords","is_representative","evidence","confidence"],
+     "properties":{"source_file":{"type":"string"},"format":{"type":"string","enum":["이미지","영상","PDF","장문","유튜브","오디오"]},"title":{"type":"string"},"description":{"type":"string"},"keywords":{"type":"array","items":{"type":"string"}},"is_representative":{"type":"boolean"},"evidence":{"type":"string"},"confidence":{"type":"number"}}}},
+  "cover_pick":{"type":"object","additionalProperties":false,"required":["source_file","reason"],"properties":{"source_file":{"type":"string"},"reason":{"type":"string"}}},
+  "missing":{"type":"array","items":{"type":"string"}},
+  "questions":{"type":"array","items":{"type":"string"}}
+ },
+ "$defs":{"f":{"type":"object","additionalProperties":false,"required":["value","evidence","confidence"],
+   "properties":{"value":{"type":"string"},"evidence":{"type":"string"},"confidence":{"type":"number"}}}}
+}

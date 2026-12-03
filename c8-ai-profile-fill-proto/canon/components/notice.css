@@ -1,0 +1,41 @@
+
+
+.c8n-alert{width:100%;border-radius:20px;background:var(--bgSurface);box-shadow:inset 0 0 0 1px var(--uiLine10);overflow:hidden;color:var(--textPrimary)}
+/* AlertViews.swift OneButton/TwoButton — 글 묶음 사이 4 · 위 40 · 아래 37 · 가로 여백은 코드에 없음 */
+.c8n-alert__body{padding:40px 0 37px;display:flex;flex-direction:column;gap:4px;text-align:center}
+.c8n-alert__body.is-image{padding:26px 0 26px;align-items:center} /* TwoButtonImageAlertView 위 26 아래 26 */
+.c8n-alert__img{width:40px;height:40px;border-radius:50%;background:var(--bgElevated) center/cover}
+.c8n-alert__title{font:var(--font-bodyLgBold);letter-spacing:var(--tracking-bodyLgBold);color:var(--textPrimary)} /* 알림창 하나(유실장 s57 157662) */
+.c8n-alert__desc{font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textSecondary)}
+.c8n-alert__custom{padding:28px 16px;display:flex;flex-direction:column;gap:6px;text-align:center;font:var(--font-bodySm);color:var(--textSecondary)} /* 앱 자체 알럿 — 상자만 같고 안쪽 배치는 View마다 다름(글만 옮김) */
+.c8n-alert__custom b{font:var(--font-bodyMdBoldTight);color:var(--textPrimary)}
+/* Toast.swift:99~272 — 바탕 bgInverse · 모서리 32 · 위아래 20 · 좌우 24 · 아이콘 24 상자 · 아이콘과 글 사이 8 · 글과 단추 사이 12
+   글 = textInverse · 단추 없으면 bodyMdBold · 있으면 bodyMdBoldTight · 테두리 1: 단추 없으면 textInverse 10% · 있으면 toastBorder
+   그림자 toastShadow: 단추 없으면 반경 8 x4 y8 · 있으면 반경 16 x0 y8 · 화면 좌우 최소 16(ToastLayout.sideMargin) */
+.c8n-toast{display:inline-flex;align-items:center;gap:12px;max-width:358px;box-sizing:border-box;padding:20px 24px;border-radius:32px;background:var(--bgInverse);color:var(--textInverse);
+  box-shadow:inset 0 0 0 1px rgba(24,24,24,.1),4px 8px 16px var(--toastShadow);font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold)}
+.c8n-toast.has-btn{width:358px;box-shadow:inset 0 0 0 1px var(--toastBorder),0 8px 32px var(--toastShadow);font:var(--font-bodyMdBoldTight);letter-spacing:var(--tracking-bodyMdBoldTight)}
+.c8n-toast__main{display:flex;align-items:flex-start;gap:8px;flex:1;min-width:0}
+.c8n-toast__icon{flex:0 0 24px;height:24px;display:grid;place-items:center}
+.c8n-toast__text{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden} /* maxLineCount 4 */
+.c8n-toast__btn{flex:none;padding:8px 12px;border-radius:999px;background:var(--bgSurface);color:var(--textPrimary);font:var(--font-labelMd);letter-spacing:var(--tracking-labelMd)}
+/* 위젯 — QuickUploadWidget.swift · 바탕 bgBase · 타일 bgWidgetTile #F0F0F0 · 타일 글 textWidgetTile #111111 */
+.c8n-home{width:390px;height:844px;position:relative;overflow:hidden;background:linear-gradient(160deg,#3a3f52,#1c1f2b 55%,#2b2133);color:#fff;font-family:-apple-system,Pretendard,sans-serif}
+.c8n-widget{position:absolute;border-radius:22px;background:var(--bgBase);overflow:hidden;box-sizing:border-box;padding:16px} /* 위젯 바깥 모서리·안쪽 여백 = iOS 시스템(짐작 22 · 16) */
+.c8n-wtile{background:#F0F0F0;color:#111111;font:600 14px/1.2 Pretendard,sans-serif;box-sizing:border-box}
+.c8n-wlabel{position:absolute;left:0;right:0;text-align:center;font:500 12px/1 -apple-system,sans-serif;color:#fff;opacity:.9}
+/* 배지 알럿 — VerifiedUserAlertView.swift · BetaBadgeDetailAlertView.swift(모서리 20 · 위아래 30 · 좌우 20 · 그림 50 + 브랜드색 30% 빛 12 · 사이 6 · 글 사이 2 · 단추 48)
+   BetaBadgeIntroAlertView.swift(폭 295 · 모서리 26 · 위아래 26 · 좌우 20 · 제목 bodyLgBold · 단추 bgBrand 알약 60 · 글 textInverse · 위아래 12) */
+.c8n-badge__body{padding:30px 20px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.c8n-badge__img{width:50px;height:50px;filter:drop-shadow(0 0 12px rgba(7,237,33,.3))}
+.c8n-badge__txt{display:flex;flex-direction:column;gap:2px}
+.c8n-badge__t{font:var(--font-bodyMdBoldTight);letter-spacing:var(--tracking-bodyMdBoldTight);color:#fff;height:24px;line-height:24px}
+.c8n-badge__d{font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textPrimary)}
+.c8n-badge__btn{height:48px;display:grid;place-items:center;border-top:1px solid var(--bgRaised);font:var(--font-bodySmTightBold);color:#fff}
+.c8n-intro{width:295px;border-radius:26px;background:var(--bgSurface);box-shadow:inset 0 0 0 1px var(--uiLine10);padding:26px 20px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center}
+.c8n-intro__txt{display:flex;flex-direction:column;gap:4px;margin:6px 0 16px}
+.c8n-intro__btn{align-self:stretch;padding:12px 40px;border-radius:60px;background:var(--bgBrand);color:var(--textInverse);font:var(--font-bodySmTightBold)}
+.c8n-sys{background:rgba(30,30,30,.82);backdrop-filter:blur(24px);border-radius:14px;color:#fff}
+.c8n-alert__btns{box-sizing:content-box;height:48px;display:flex;border-top:1px solid var(--bgRaised);font:var(--font-bodySmTightBold);letter-spacing:var(--tracking-bodySmTightBold)}
+.c8n-alert__btns span{flex:1;display:grid;place-items:center;color:#fff}
+.c8n-alert__btns span.is-cancel{color:var(--textSecondary);border-right:1px solid var(--bgRaised)}

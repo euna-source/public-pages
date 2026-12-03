@@ -1,0 +1,292 @@
+/* 크리에이터클럽 iOS 부품 — 처음 열 때(시작·권한·동의·가입·커버 만들기)
+   App/Cre8orClub/Sources/View · Features/Join · Features/ConfigureProfile
+   값은 tokens.css 변수 · 코드가 숫자를 직접 쓰면 그대로 + 파일:줄 */
+
+/* 시작 영상 — SplashView (App/.../Splash/SplashView.swift:44~52) · Splash.mp4(1500×3248, 약 2초)를 꽉 채워 재생(.resizeAspectFill)
+   그림은 영상 1.9초 장면을 뽑은 것 */
+.c8-splash{position:absolute;inset:0;background:#000;overflow:hidden}
+.c8-splash img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 큰 단추(바닥 한 개) — UIComponents ActionButtonView .fullWidthProminent (ActionButtonView.swift:102~109,141~161)
+   높이 52 · 모서리 12 · 글 16 굵게 · 자간 -0.3 · .primary = bgBrand + textInverse (ActionButtonStyle.swift:18~46) */
+.c8-action-button{height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  background:var(--bgBrand);color:var(--textInverse);font:700 16px/1 Pretendard,-apple-system,sans-serif;letter-spacing:-0.3px}
+
+/* 권한 안내 — PermissionView (App/.../PermissionView.swift) */
+.c8-permission{position:absolute;top:47px;bottom:34px;left:0;right:0;display:flex;flex-direction:column}
+.c8-permission__title{padding:72px 26px 0;white-space:pre-line} /* 31~39 */
+.c8-permission__sub{padding:30px 26px 0;font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold)} /* 41~47 */
+.c8-permission__items{padding:20px 26px 0;display:flex;flex-direction:column;gap:20px} /* 49~57 */
+.c8-permission__item{display:flex;align-items:flex-start;gap:12px} /* 74~91 */
+.c8-permission__item img{width:24px;height:24px;flex:none;display:block}
+.c8-permission__item b{display:block;font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold)}
+.c8-permission__item p{font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textSecondary);white-space:pre-line}
+.c8-permission__notes{margin-top:auto;padding:0 26px;color:var(--textSecondary)} /* 59~65 */
+/* 점 줄 — dotLabel (93~110) · 점 4×4 위로 8 · 글 caption12 · 점 자리 4 + 사이 8 */
+.c8-dot-note{position:relative;padding-left:12px;font:var(--font-caption12);letter-spacing:var(--tracking-caption12);white-space:pre-line} /* 짐작: 사이 8 = HStack 기본 간격 */
+.c8-dot-note::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:currentColor}
+.c8-permission__start{padding:32px 16px 6px} /* 67~72 · 아래 고정 단추 칸 16/40(유실장 s57 판정 L) */
+
+/* 개인정보 동의 창 — PersonalInfoUsageAgreementView (App/.../PersonalInfoUsageAgreementView.swift:26~82)
+   뒤 = 검정 50% · 창 = 좌우 40 · bgSurface · 모서리 20 · 테두리 흰색 10% */
+.c8-agree-dim{position:absolute;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;padding:47px 40px 34px;z-index:4}
+.c8-agree-card{width:100%;border-radius:20px;background:var(--bgSurface);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);text-align:center;overflow:hidden}
+.c8-agree-card__title{padding-top:36px;font:var(--font-bodyLgBold);letter-spacing:var(--tracking-bodyLgBold)}
+.c8-agree-card__body{padding-top:8px;font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textPrimary);white-space:pre-line}
+.c8-agree-card__link{padding-top:8px;font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textPrimary);text-decoration:underline}
+.c8-agree-card__line{height:1px;margin-top:26px;background:rgba(255,255,255,.1)}
+.c8-agree-card__ok{height:48px;line-height:48px;font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold);line-height:48px;color:var(--textBrand)}
+
+/* 가입 첫 화면 — JoinLandingView (Features/Join/Sources/View/Current/JoinLandingView.swift:47~62) */
+.c8-join{position:absolute;top:47px;bottom:34px;left:0;right:0;display:flex;flex-direction:column}
+.c8-join__hero{padding:40px 26px 0;font:var(--font-displayXlg);letter-spacing:var(--tracking-displayXlg);color:var(--textBrand);white-space:pre-line}
+.c8-join__buttons{margin-top:auto;padding:0 12px 16px;display:flex;flex-direction:column;gap:12px} /* 154~179 */
+/* 로그인 단추 — loginButton (181~195) · 위아래 14 · 좌우 20 · 아이콘과 글 사이 8 · bgRaised · 모서리 12 · 글 bodyMdBoldTight 70% */
+.c8-login-button{padding:14px 20px;border-radius:12px;background:var(--bgRaised);display:flex;align-items:center;gap:8px}
+.c8-login-button img{width:24px;height:24px;display:block;flex:none}
+.c8-login-button span{font:var(--font-bodyMdBoldTight);letter-spacing:var(--tracking-bodyMdBoldTight);color:var(--textPrimary);opacity:.7} /* 짐작: 글색 지정 없음 → 어두운 모드 기본 흰색을 textPrimary로 */
+/* 도움 링크 — helpButton (197~216) · 위 30 · 아래 40 · 사이 3 · 높이 21 · bodySmBold */
+.c8-help-link{margin:30px 0 40px;height:21px;display:flex;align-items:center;justify-content:center;gap:3px;font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold);color:var(--textPrimary)}
+.c8-help-link img{width:16px;height:16px;display:block}
+
+/* 커버 만들기 직업 입력 — ConfigureProfileCoverProfessionInputView (ConfigureProfileCoverProfessionViews.swift:77~112)
+   최소 높이 48(ConfigureProfileCoverLayoutMetrics.swift:24) · 빈 칸이면 돋보기 34pt · 40×40 · 왼쪽 2 · contentOnMediaSecondary 20% */
+.c8-cover-search{min-height:48px;display:flex;align-items:center}
+.c8-cover-search__icon{width:40px;height:40px;margin-left:2px;display:grid;place-items:center;color:rgba(136,136,136,.2)}
+.c8-cover-search__icon svg{width:31px;height:31px;display:block} /* 짐작: SF Symbol magnifyingglass 34pt의 그림 크기 */
+
+/* ── 2026-10-11 추가: 가입 흐름(이메일 · 약관 · 인증번호 · 비밀번호) ─────────────
+   머리 = UIComponents BackButtonNavigationBarView · CloseButtonNavigationBarView (높이 58 · 좌우 16 · mainHeaderIconGlass)
+   → my.css 의 c8-bar · c8-glass-btn 을 같이 쓴다. 큰 단추 = my.css c8-btn--full(상태 셋 포함). 시트 = my.css c8-dim · c8-sheet */
+
+/* 가입 화면 몸통 — EmailLoginView.swift:44 · VerifyEmailView.swift:35 · ConfigPasswordView.swift:40 (VStack · 바탕 bgBase) */
+.c8-jbody{position:absolute;top:47px;bottom:34px;left:0;right:0;display:flex;flex-direction:column}
+/* 작은 가입 제목 — Join/Component/JoinTitle.swift:28~40 SmallJoinTitleView · headingMdBold · 왼쪽 26 · 위 16 */
+.c8-jtitle{padding:16px 26px 0;white-space:pre-line}
+/* 밑줄 입력칸(prominent) — UIC/Component/UnderlineTextFieldView.swift:92~128 · 높이 40 · 26 굵게 · 밑줄 2
+   초점 있음 = 글 textPrimary · 밑줄 borderBrand / 없음 = 글 textSecondary · 밑줄 borderDefault / 틀림 = borderDanger · 커서 iconBrand */
+.c8-jfield{margin:0 26px;height:40px;display:flex;flex-direction:column;justify-content:space-between}
+.c8-jfield__text{font:700 26px/36px Pretendard,-apple-system,sans-serif;color:var(--textSecondary);display:flex;align-items:center;white-space:nowrap} /* 짐작: 줄 높이 36(코드는 .font만) */
+.c8-jfield__line{height:2px;background:var(--borderDefault)}
+.c8-jfield.is-focus .c8-jfield__text{color:var(--textPrimary)}
+.c8-jfield.is-focus .c8-jfield__line{background:var(--borderBrand)}
+.c8-jfield.is-error .c8-jfield__line{background:var(--borderDanger)}
+.c8-jcaret{width:2px;height:31px;background:var(--iconBrand);margin-left:1px} /* 짐작: 시스템 커서 굵기·길이 */
+/* 비밀번호 칸 — UIC/Component/SecureUnderlineTextFieldView.swift:41~96 · prominent 높이 54 · 글 displayMd · 눈 아이콘 closed_eye · 밑줄 규칙은 위와 같음 */
+.c8-jfield--secure{height:54px}
+.c8-jfield--secure .c8-jfield__text{font:var(--font-displayMd);letter-spacing:var(--tracking-displayMd);justify-content:space-between}
+.c8-jfield--secure .c8-jfield__text img{width:36px;height:36px;display:block}
+/* 도움 글 — Join/Component/InputHelperText.swift · 위 8 · 좌우 26 · bodySm · 틀림 textDanger / 보통 textSecondary */
+.c8-jhelp{padding:8px 26px 0;font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textSecondary)}
+.c8-jhelp.is-error{color:var(--textDanger)}
+/* 비밀번호 조건 줄 — ConfigPasswordView.swift:108~116 · 166~178 · 위 12 · 좌우 26 · 줄 사이 2 · check_green(템플릿) + bodySm · 사이 2
+   색 = 맞음 textBrand / 아직 textSecondary (ConfigPasswordViewModel.swift:236~246) */
+.c8-jrules{padding:12px 26px 0;display:flex;flex-direction:column;gap:2px}
+.c8-jrule{display:flex;align-items:center;gap:2px;font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textSecondary)}
+.c8-jrule.is-ok{color:var(--textBrand)}
+.c8-jrule img{width:20px;height:20px;display:block}
+/* 바닥 단추 자리 — EmailLoginView.swift:106~112 · ConfigPasswordView.swift:132~136 (좌우 20 · 아래 20) */
+.c8-jfoot{margin-top:auto;padding:0 16px 6px} /* 아래 고정 단추 칸 16/40(유실장 s57 판정) — 옛값 0 20px 20px */
+
+/* 인증번호 칸 — VerifyEmailView.swift:48~75 · 좌우 26 · 위 40 · 칸 여섯(사이 12) · 칸과 시간 사이 14
+   숫자 displayMd 높이 36 · 숫자-밑줄 6 · 밑줄 2 borderBrand(틀림 borderDanger · 시간 끝 borderDefault)
+   남은 시간 bodyMd textSecondary 폭 35 오른쪽 정렬(끝나면 grayScale33) */
+.c8-otp{padding:40px 26px 0;display:flex;align-items:flex-end;gap:14px}
+.c8-otp__cells{flex:1;display:flex;gap:12px}
+.c8-otp__cell{flex:1;display:flex;flex-direction:column;gap:6px}
+.c8-otp__cell b{height:36px;display:grid;place-items:center;font:var(--font-displayMd);letter-spacing:var(--tracking-displayMd);color:var(--textPrimary)}
+.c8-otp__cell i{height:2px;background:var(--borderBrand)}
+.c8-otp__time{width:35px;text-align:right;font:var(--font-bodyMd);letter-spacing:var(--tracking-bodyMd);color:var(--textSecondary)}
+/* 앱 숫자판 — UIC/Component/Input/NumberPad/CustomNumberPadView.swift:32~64 · 3열 · 줄 사이 7 · 칸 높이 46 · 모서리 5 · bgSubtle
+   숫자 displayMd textPrimary · 빈 칸·지우기 칸은 투명 · 지우기 = backspace 그림 · 아래 40 (VerifyEmailView.swift:90~103) */
+.c8-numpad{margin-top:auto;padding-bottom:40px;display:grid;grid-template-columns:repeat(3,1fr);column-gap:8px;row-gap:7px} /* 짐작: 열 사이 8 = GridItem 기본 간격 */
+.c8-numpad span{height:46px;border-radius:4px;background:var(--bgSubtle);display:grid;place-items:center;font:var(--font-displayMd);letter-spacing:var(--tracking-displayMd);color:var(--textPrimary)}
+.c8-numpad span.is-clear{background:none}
+.c8-numpad img{width:117px;height:46px;display:block}
+
+/* 약관 동의 시트 — UIC/Component/TermsOfUse/TermsOfUseAgreementBottomSheetView.swift:51~188 · 높이 450(EmailLoginView.swift:126) · 바탕 bgSurface */
+.c8-terms{height:450px;display:flex;flex-direction:column}
+/* 시트 제목 — title 94~108 · bodyLgBold · close_26 · 좌우 20 · 위 23 */
+.c8-terms__title{padding:21px 20px 0;justify-content:space-between} /* 글자는 제목 줄 부품(c8-title-row--sm --tight) */
+.c8-terms__title img{width:26px;height:26px;display:block}
+/* 전체 동의 — agreeAll 110~133 · 높이 52 · 바깥 좌우 20 · 위 30 · 안 좌우 20 · bgRaised 모서리 12 · 선 uiLine10 1(1 안쪽) · 글 bodyMdBoldTight */
+.c8-terms__all{margin:30px 20px 0;height:52px;padding:0 20px;border-radius:12px;background:var(--bgRaised);box-shadow:inset 0 0 0 1px var(--bgRaised),inset 0 0 0 2px var(--uiLine10);display:flex;align-items:center;gap:8px;font:var(--font-bodyMdBoldTight);letter-spacing:var(--tracking-bodyMdBoldTight);color:var(--textPrimary)}
+.c8-terms img.c8-toggle{width:20px;height:20px;display:block;flex:none} /* ToggleControlView = control_on/off 20 */
+/* 약관 줄 — buttons 135~154 · agreeButton 156~188 · 목록 위 4 · 줄 위 16 · 줄-구분선 16 · 구분선 bgRaised 1(좌우 20)
+   줄 좌우 20 · 제목 bodyMdBoldTight textPrimary 왼쪽 8 · 필수/선택 bodySm textSecondary 왼쪽 4 · 「보기」 bodySmBold */
+.c8-terms__list{flex:1;min-height:0;padding-top:4px}
+.c8-terms__row{margin-top:16px;padding:0 20px;display:flex;align-items:center;font:var(--font-bodyMdBoldTight);letter-spacing:var(--tracking-bodyMdBoldTight);color:var(--textPrimary)}
+.c8-terms__row span{margin-left:8px}
+.c8-terms__row em{margin-left:4px;font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);font-style:normal;color:var(--textSecondary)}
+.c8-terms__row u{margin-left:auto;text-decoration:none;font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold)}
+.c8-terms__div{margin:16px 20px 0;height:1px;background:var(--bgRaised)}
+.c8-terms__foot{padding:0 20px 32px}
+
+/* ── 2026-10-11 추가(2): 튜토리얼 · 아이디·이름 · 자기소개 키워드 · 2단계 인증 로그인 · 점검 ───────── */
+
+/* 튜토리얼 글 흐름 — TutorialIntroView (Features/Join/Sources/Tutorial/Current/TutorialIntroView.swift:33~99)
+   바탕 검정 · 글 그림 A~H(각 344×215 · Join/Resources/Media.xcassets/Tutorial)를 사이 0으로 세로로 이어 붙임
+   지금 단계 그림이 안전영역 가운데(y 428.5)에 오도록 단계마다 위로 215씩 밀림(57줄 offset 215×3.5 − step×215)
+   투명도: 지금 1 · 한 칸 옆 .4 · 그 밖 .1 (135~144) · 첫 단계(step 0)에는 A만 보임(43~55) */
+.c8-tutorial{position:absolute;inset:0;background:#000;overflow:hidden}
+.c8-tutorial__stack{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center} /* top = 321 − 215×step (인라인) */
+.c8-tutorial__stack img{height:215px;width:auto;display:block}
+/* 닫기 — 84~98 · 안전영역 위 높이 52 줄의 오른쪽 · 좌우 16 · close_white_24 원래 색(유리 없음) · 마지막 영상에서는 사라짐 */
+.c8-tutorial__close{position:absolute;top:47px;right:0;height:52px;padding:0 16px;display:flex;align-items:center;z-index:2}
+.c8-tutorial__close img{width:24px;height:24px;display:block}
+/* 안내 글 — 74~83 · 안전영역 바닥 · bodyMdBoldTight · 투명도 .8 · 첫 단계에서 약 3.3초 뒤 나타나고 한 번 누르면 사라짐 */
+.c8-tutorial__hint{position:absolute;left:0;right:0;bottom:34px;text-align:center;font:var(--font-bodyMdBoldTight);letter-spacing:var(--tracking-bodyMdBoldTight);color:var(--textPrimary);opacity:.8;z-index:2} /* 짐작: 글색 지정 없음 → 어두운 모드 기본 흰색 */
+
+/* 튜토리얼 끝 영상 — TutorialCompletionView (TutorialCompletionView.swift:32~47) · Join/Resources/Tutorial.mp4(1080×2338 · 12초) 꽉 채움
+   12초 뒤 바닥에 큰 단추(ActionButtonView .primary = my.css c8-btn--full) · 사방 20 · 안전영역 위 */
+.c8-tutorial-end{position:absolute;inset:0;background:#000;overflow:hidden}
+.c8-tutorial-end img{width:100%;height:100%;object-fit:cover;display:block}
+.c8-tutorial-end__foot{position:absolute;left:16px;right:16px;bottom:40px;z-index:2} /* «안내» 틀 · 아래 고정 단추 칸 16/40(유실장 s57 새 틀 판정 · 판정 L) */
+
+/* 가입 단계 제목 — Join/Component/JoinTitle.swift:42~57 JoinStepTitleView · 위 20 · 좌우 26 · 제목 headingMdBold · 사이 8 · 설명 bodyMd textSecondary */
+.c8-jsteptitle{padding:16px 26px 0;display:flex;flex-direction:column;gap:8px}
+.c8-jsteptitle__title{font:var(--font-headingMdBold);letter-spacing:var(--tracking-headingMdBold);color:var(--textPrimary)}
+.c8-jsteptitle__desc{font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textSecondary)}
+/* 밑줄 입력칸 regular — UIC/Component/UnderlineTextFieldView.swift:96~118 · 높이 37 · 18 굵게 · 밑줄·색 규칙은 c8-jfield와 같음 */
+.c8-jfield--regular{height:37px}
+.c8-jfield--regular .c8-jfield__text{font:700 18px/24px Pretendard,-apple-system,sans-serif} /* 짐작: 줄 높이 24(코드는 .font만) */
+.c8-jfield--regular .c8-jcaret{height:22px} /* 짐작: 시스템 커서 길이 */
+
+/* 자기소개 키워드 고르기 칸 — ProfileExpressionKeywordGridView (ConfigureProfile/Sources/ProfileExpression/ProfileExpressionComponents.swift:281~309)
+   줄 사이 2 · 줄 높이 48 · displayXlg · 고름 contentOnMediaPrimary · 안 고름 textDisabled · 한 줄(넘치면 0.8배까지 줄임)
+   화면 틀 = ProfileExpressionView: 좌우 16 · 첫 칸 위 137 = 닫기 위 57 + 지름 42 + 38(ScrollEditingVisibilityPolicy.swift:28~34)
+   단계 제목·설명 = upload.css c8-editflow-title + c8-editflow-helper.is-tertiary (ProfileExpressionComponents.swift:25~44) · 제목과 칸 사이 32(ProfileExpressionView.swift:338) */
+.c8-kwgrid{display:flex;flex-direction:column;gap:2px}
+.c8-kwgrid__item{height:48px;display:flex;align-items:center;white-space:nowrap;font:var(--font-displayXlg);letter-spacing:var(--tracking-displayXlg);color:var(--textDisabled)}
+.c8-kwgrid__item.is-selected{color:var(--contentOnMediaPrimary)}
+/* 실행 단추 최소 폭 120 — EditingFlowPrimaryActionButtonLayout.minimum(width:120) (ProfileExpressionViewModel.swift:207 · View+PresentationEffectsAndEditingFlow.swift:1183~1194) */
+.c8-cta--min120{min-width:120px}
+
+/* 2단계 인증 로그인 바닥 — TwoFactorAuthEmailLoginView.swift:98~114 · 큰 단추 사방 20 · 바로 아래 숫자판(아래 여백 없음 · 안전영역 바닥에 붙음)
+   제목 = c8-jtitle · 칸 = c8-otp · 숫자판 = c8-numpad 를 같이 쓴다 */
+.c8-2fa-foot{margin-top:auto}
+.c8-2fa-foot__btn{padding:20px}
+.c8-2fa-foot .c8-numpad{margin-top:0;padding-bottom:0}
+
+/* 점검 안내 — MaintenanceView (App/Cre8orClub/Sources/View/MaintenanceView/MaintenanceView.swift:21~69)
+   세로 가운데 · 좌우 32 · 그림 묶음-시간 카드 26 · 그림-글 8 · 그림 60(maintenance) · 제목-설명 4 · 가운데 정렬 */
+.c8-maint{position:absolute;top:47px;bottom:34px;left:32px;right:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center}
+.c8-maint__head{display:flex;flex-direction:column;align-items:center;gap:12px}
+.c8-maint__head img{width:64px;height:64px;display:block;object-fit:contain}
+.c8-maint__text{display:flex;flex-direction:column;gap:8px}
+.c8-maint__title{} /* «안내» 틀 제목 20/700(유실장 s57 새 틀 판정 · 앱 코드 displayLg 32 .white → 개발 넘김) */
+.c8-maint__desc{font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textSecondary);white-space:pre-line}
+/* 점검 시간 카드 — 50~69 · 위아래 15 · 좌우 24 · 흰 5% · 테두리 흰 10% 1(가운데 선이라 자른 뒤 안쪽 .5만 보임) · 모서리 16 · 사이 4
+   제목 bodyMdBold textBrand · 시간 bodySmBold 흰색 */
+.c8-maint__card{align-self:stretch;padding:15px 24px;border-radius:16px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;gap:4px}
+.c8-maint__card b{font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold);color:var(--textBrand)}
+.c8-maint__card span{font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold);color:#fff}
+
+/* ===== 2026-10-11 빈칸 채우기(first-expression-images · -description · -edit) ===== */
+/* 자기소개 이미지 줄 — ProfileExpressionImageEditorView (ProfileExpressionComponents.swift:59~123)
+   가로 스크롤 · 칸 90×90 · 사이 16 · 위아래 2 (LayoutPolicy 11~23 · 98·119줄) — 폭 358을 넘으면 오른쪽이 잘림 */
+.c8-pe-imgrow{display:flex;gap:16px;padding:2px 0;overflow:hidden}
+/* 사진 칸 — ProfileExpressionImageTileView 164~200 + ProfileExpressionImageContentView 202~241
+   모서리 12 · 사진 없을 때·불러오는 동안 bgSurface(215·229줄) */
+.c8-pe-tile{position:relative;width:90px;height:90px;flex:none}
+.c8-pe-tile__img{width:90px;height:90px;border-radius:12px;background:var(--bgSurface);display:block}
+/* 지우기 X — 176~192 · 원 24 · contentOnMediaPrimary 86% · xmark 12 bold contentOnMediaCard · 칸 오른쪽 위에서 2 안쪽(padding 2 · 누르는 자리 44) */
+.c8-pe-tile__x{position:absolute;top:2px;right:2px;width:24px;height:24px;border-radius:50%;background:rgba(245,245,245,.86);display:grid;place-items:center}
+.c8-pe-tile__x svg{width:12px;height:12px;display:block} /* 짐작: SF Symbol xmark 손 그림 */
+/* 불러오는 칸 — ProfileExpressionLoadingImageTileView 243~254 · ShimmerSkeletonView(모서리 12 · bgRaised · 빛 줄 lineOverlayDefault 폭 70%) + 스피너 20 */
+.c8-pe-tile--loading{border-radius:12px;background:var(--bgRaised);overflow:hidden;display:grid;place-items:center}
+.c8-pe-tile--loading::before{content:"";position:absolute;top:0;bottom:0;left:10px;width:63px;background:linear-gradient(to right,rgba(255,255,255,0),var(--lineOverlayDefault),rgba(255,255,255,0))} /* 1.2초마다 왼→오 흐름 · 멈춘 장면 */
+.c8-pe-tile--loading img{position:relative;width:20px;height:20px;display:block}
+/* 더하기 칸 — ProfileExpressionAddImageTileView 256~279 · bgSurface · 테두리 1 lineOverlaySubtle · plus 30 regular contentOnMediaSecondary */
+.c8-pe-tile--add{border-radius:12px;background:var(--bgSurface);box-shadow:inset 0 0 0 1px var(--lineOverlaySubtle);display:grid;place-items:center}
+.c8-pe-tile--add svg{width:26px;height:26px;display:block} /* 짐작: SF Symbol plus 30pt 손 그림 */
+/* 고른 키워드 목록(접힌 단계) — ProfileExpressionKeywordSelectedListView 311~327 · 사이 4 · 줄 48 · displayXlg · contentOnMediaPrimary */
+.c8-pe-selected{display:flex;flex-direction:column;gap:4px}
+.c8-pe-selected span{height:48px;display:flex;align-items:center;white-space:nowrap;font:var(--font-displayXlg);letter-spacing:var(--tracking-displayXlg);color:var(--contentOnMediaPrimary)}
+/* 단계 사이 64 — ProfileExpressionLayoutPolicy.stepTitleSpacing (12줄) */
+.c8-pe-gap{height:64px}
+/* 화면 밖으로 밀린 단계 — 보이는 비율 0.3 아래면 투명도 0.3 (ScrollEditingVisibilityPolicy.swift:14~15·104~122) */
+.c8-pe-faded{opacity:.3}
+/* 수정 머리 — ProfileExpressionEditHeaderView 46~57 · headingLg · textPrimary · 오른쪽 정렬 · 아래 48(ProfileExpressionView.swift:250~255) */
+.c8-pe-edit-head{font:var(--font-headingLg);letter-spacing:var(--tracking-headingLg);color:var(--textPrimary);text-align:right;white-space:pre-line}
+/* 자기소개 글 입력 — ProfileExpressionDescriptionInputView 329~398 · headingLg · 줄 높이 33.6 · contentOnMediaPrimary · 글자 수와 사이 8 */
+.c8-pe-desc{display:flex;flex-direction:column;gap:8px}
+.c8-pe-desc .c8-char-count{margin-top:0}
+/* 단추 위 안내 — ProfileExpressionView.swift:227~236 · labelMd · textSecondary · 가운데 · 단추 위끝에서 26 위 */
+.c8-pe-blocking{position:absolute;left:0;right:0;top:-26px;text-align:center;font:var(--font-labelMd);letter-spacing:var(--tracking-labelMd);color:var(--textSecondary)}
+/* 이미지 고르기 상자(사진 없을 때) — ProfileExpressionImageSelectorCardView (ProfileExpressionComponents.swift:125~162)
+   좌우 16 · 최소 높이 86 · 아이콘-글 12 · photo 23 semibold(26 칸) contentOnMediaPrimary · «이미지» bodyLgBold contentOnMediaPrimary · 안내 bodySm textDisabled
+   모서리 12 · bgSurface · 테두리 1 lineOverlaySubtle */
+.c8-pe-picker{min-height:86px;padding:0 16px;display:flex;align-items:center;gap:12px;border-radius:12px;background:var(--bgSurface);box-shadow:inset 0 0 0 1px var(--lineOverlaySubtle)}
+.c8-pe-picker svg{width:26px;height:26px;flex:none;display:block} /* 짐작: SF Symbol photo 손 그림 */
+.c8-pe-picker b{display:block;font:var(--font-bodyLgBold);letter-spacing:var(--tracking-bodyLgBold);color:var(--contentOnMediaPrimary)}
+.c8-pe-picker span{display:block;font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textDisabled)}
+/* 글자 수 초과 경고 줄 — 한 줄 소개 ConfigureProfileCoverTaglineViews.swift:131~143 · 자기소개 글 ProfileExpressionComponents.swift:373~381
+   info.circle.fill 14 bold + 사이 2 + bodySmBold · textDanger · 글 아래 8 */
+.c8-over{display:flex;align-items:center;gap:2px;margin-top:8px;font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold);color:var(--textDanger)}
+.c8-over svg{width:14px;height:14px;flex:none;display:block} /* 짐작: SF Symbol info.circle.fill 손 그림 */
+/* iOS 한글 키보드(두벌식) 근사 — 전부 짐작: 화면 아래 336(자판 291 + 아래 줄 45) · 어두운 모드 · 앱 코드에 값 없음 */
+.c8-kb{position:absolute;left:0;right:0;bottom:0;height:336px;z-index:40;background:#2B2B2B;padding:8px 3px 0;box-sizing:border-box;font-family:-apple-system,Pretendard,sans-serif}
+.c8-kb__row{display:flex;justify-content:center;gap:6px;margin-bottom:11px}
+.c8-kb__k{width:33px;height:42px;border-radius:5px;background:#6B6B6B;color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.c8-kb__k.is-fn{background:#474747;font-size:16px}
+.c8-kb__k.is-w{width:45px}
+.c8-kb__k.is-space{flex:1;max-width:186px;font-size:16px}
+.c8-kb__k.is-ret{width:92px;font-size:16px}
+.c8-kb__foot{display:flex;justify-content:space-between;padding:4px 22px 0;color:#d0d0d0;font-size:22px}
+
+/* ===== 2026-10-11 숨은 화면 D (도우미 D · 접두 c8-hd) — 앱 공통·가입·프로필 꾸미기에서 아직 안 그린 시트·덮개·상태 화면 ===== */
+/* 뒤에 깔린 원래 화면(이미 그린 화면을 복사) — 시트·덮개·알림 아래 */
+.c8-hd-host{position:absolute;inset:0}
+/* 업데이트 알림 — NormalUpdateAlertView · UIComponents/Sources/Component/Alert/AppAlerts/NormalUpdateAlertView.swift:25~82 (틀 = setting.css c8-alert-dim · c8-alert)
+   제목 bodyLgBold 위 26 좌우 20 · 설명 상자 bodySm textSecondary 안쪽 12×13 · bgRaised 모서리 12 · 위 12 · 구분선 위 27 · 단추 48 bodySmTightBold · 가운데 세로선 48 */
+.c8-hd-upd__title{padding:40px 20px 0;white-space:pre-line;color:var(--textPrimary);font:var(--font-bodyLgBold);letter-spacing:var(--tracking-bodyLgBold)}
+.c8-hd-upd__box{margin:12px 20px 0;padding:12px 13px;border-radius:12px;background:var(--bgRaised);white-space:pre-line;color:var(--textSecondary);font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm)}
+.c8-hd-upd__line{margin-top:24px;height:1px;background:var(--bgRaised)}
+/* iOS 시스템 큰 시트(.sheet · large) 근사 — 전부 짐작: 위 57 · 모서리 38 · 어두운 모드 바탕 #1C1C1E · 뒤 어둡기 40% */
+.c8-hd-sysdim{position:absolute;inset:0;background:rgba(0,0,0,.4);z-index:25}
+.c8-hd-syssheet{position:absolute;left:0;right:0;top:57px;bottom:0;border-radius:38px 38px 0 0;background:#1C1C1E;z-index:26;overflow:hidden;color:#fff;font-family:-apple-system,"SF Pro Text",Pretendard,sans-serif}
+/* 시스템 메일 쓰기 — MailView(MFMailComposeViewController) · UIComponents/Sources/Component/CommonBridge/MailView.swift:35~43 · 받는 사람만 넣음(support@cre8orclub.com) · 모양 전부 짐작(iOS 기본) */
+.c8-hd-mail__bar{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.c8-hd-mail__cancel{font:400 17px/22px -apple-system,Pretendard,sans-serif;color:#0A84FF}
+.c8-hd-mail__send{width:30px;height:30px;border-radius:50%;background:#0A84FF;display:grid;place-items:center}
+.c8-hd-mail__send svg{width:14px;height:14px}
+.c8-hd-mail__title{padding:2px 16px 12px;font:700 28px/34px -apple-system,Pretendard,sans-serif;letter-spacing:.36px}
+.c8-hd-mail__row{margin-left:16px;padding:11px 16px 11px 0;border-bottom:.5px solid rgba(84,84,88,.65);display:flex;gap:6px;font:400 15px/20px -apple-system,Pretendard,sans-serif;color:#8E8E93}
+.c8-hd-mail__row b{font-weight:400;color:#0A84FF}
+.c8-hd-mail__body{padding:16px;font:400 15px/20px -apple-system,Pretendard,sans-serif;color:#fff}
+/* 노크 용건 고르기 — KnockTypeSelectionView · SharedFeature/Capability/SharedMemberAction/Sources/Knock/KnockTypeSelectionView.swift:17~185
+   바탕 bgBase 위 dim70 · 칩 사이 16 · 목록 여백 좌우 20 위아래 24 · 칩 displayMd textPrimary · 안쪽 20×12 · 안 고름 = 테두리 lineOverlayStrong 1 · 고름 = 용건 색 채움
+   아래 단추 줄: 사이 8 · 여백 16 · 높이 60 · bodyLgBold · 캡슐 */
+.c8-hd-knock{position:absolute;inset:0;background:var(--bgBase)}
+.c8-hd-knock::before{content:"";position:absolute;inset:0;background:var(--dim70)}
+.c8-hd-knock__list{position:absolute;left:0;right:0;top:47px;bottom:126px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px 20px;box-sizing:border-box}
+.c8-hd-knock__chip{padding:12px 20px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--lineOverlayStrong);color:var(--textPrimary);font:var(--font-displayMd);letter-spacing:var(--tracking-displayMd);white-space:nowrap}
+.c8-hd-knock__chip.is-on{box-shadow:none}
+.c8-hd-knock__btn{flex:1;height:60px;border-radius:999px;display:grid;place-items:center;color:var(--textSecondary);font:var(--font-bodyLgBold);letter-spacing:var(--tracking-bodyLgBold)}
+/* iOS 26 유리 = HELPERS 21번 값(c8-glass26) · 노크하기 켜짐 = bgBrand 물든 유리(.regular.tint(bgBrand)) — 물든 정도는 짐작 */
+.c8-hd-knock__btn.is-primary-on{color:var(--actionPrimaryText);background:rgba(7,237,33,.85);box-shadow:inset 0 .5px 0 rgba(255,255,255,.35),0 2px 8px rgba(0,0,0,.25)}
+/* My 탭 불러오는 중 — ProfileDetailPlaceholderHeaderView · Features/My/Sources/CommonMy/Profile/Components/ProfileDetailPlaceholderHeaderView.swift:22~41
+   머리 높이 58 · 오른쪽 여백 16 · 설정 아이콘 gear_24_gray(template · iconPrimary) 24 · 유리 원 = 24 + 9×2 */
+.c8-hd-myph{height:58px;display:flex;align-items:center;justify-content:flex-end;padding-right:16px}
+.c8-hd-myph__gear{width:42px;height:42px;border-radius:50%;display:grid;place-items:center}
+.c8-hd-myph__gear img{width:24px;height:24px}
+/* PDF 카드 오류 — DocumentModuleErrorView · SharedFeature/Core/SharedMedia/Sources/DocumentModuleUIView.swift:416~460
+   pdf_error 50 · 사이 8 · labelSm(11) 줄 18 · 글 rgb(0.4,0.4,0.4)=#666 · 가운데 · 뒤 = bgRaised(PDFView·컬렉션 바탕) */
+.c8-hd-docerr{position:absolute;inset:0;background:var(--bgRaised);display:flex;align-items:center;justify-content:center}
+.c8-hd-docerr__box{display:flex;flex-direction:column;align-items:center;gap:8px}
+.c8-hd-docerr__box img{width:50px;height:50px}
+.c8-hd-docerr__box p{margin:0;white-space:pre;text-align:center;color:#666666;font:var(--font-labelSm);line-height:18px;letter-spacing:var(--tracking-labelSm)}
+/* 리스펙트 빈 자리 — RespectListEmptyStateView · UIComponents/Sources/Component/Feed/RespectListEmptyStateView.swift:21~33
+   respect_gray_inactive 64 · 아래 12 · bodyMdBold textPrimary · 시트 머리 «리스펙트를 남긴 크리에이터» bodyLgBold 좌우 16 높이 40 · 손잡이 자리 22 */
+.c8-hd-resp__empty{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.c8-hd-resp__empty img{width:64px;height:64px}
+.c8-hd-resp__empty b{margin-top:12px;color:var(--textPrimary);font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold)}
+/* 내 댓글 더보기 — MyCommentOptionBottomSheetView → MyCommentOptionSheetView · UIComponents/Sources/Component/BottomSheet/MyCommentOptionSheetView.swift:17~39
+   위 22 · 좌우 12 · 줄 45 · bottomsheetRowBackground 모서리 16 · 아래 8 · SheetActionRowView(trash_26_white template · textPrimary · 좌우 13 · 사이 9 · bodySmBold) */
+.c8-hd-mycm{padding:22px 12px 8px}
+.c8-hd-mycm__row{height:45px;padding:0 13px;border-radius:16px;background:var(--bottomsheetRowBackground);display:flex;align-items:center;gap:9px;color:var(--textPrimary);font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold)}
+.c8-hd-mycm__row img{width:26px;height:26px}
+.c8-hd-upd__btns{position:relative;display:flex;height:48px;font:var(--font-bodySmTightBold);letter-spacing:var(--tracking-bodySmTightBold)}
+.c8-hd-upd__btns span{flex:1;display:grid;place-items:center}
+.c8-hd-upd__btns i{position:absolute;left:50%;top:0;width:1px;height:48px;margin-left:-.5px;background:var(--bgRaised)}

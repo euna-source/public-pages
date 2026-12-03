@@ -1,0 +1,420 @@
+
+
+.c8-disc-glassbtn--close img{width:20px;height:20px}
+.c8-disc-nav__title{position:absolute;left:56px;right:56px;text-align:center;color:var(--textPrimary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 팔로우 동그라미 — UIComponents CardFollowIconButton.swift (feed: 판 24 · 원 20 · 더하기 11 / card: 판 20 · 원 14.5 · 더하기 8)
+   더하기는 원을 뚫어(blendMode .destinationOut) 뒤 바탕이 비친다 → SVG mask 로 같은 효과 */
+.c8-disc-follow{width:24px;height:24px;display:grid;place-items:center;flex:none}
+.c8-disc-follow svg{width:20px;height:20px}
+.c8-disc-follow--card{width:20px;height:20px}
+.c8-disc-follow--card svg{width:14.5px;height:14.5px}
+
+/* ── Discovery 홈 피드 ─────────────────────────────── */
+
+/* 피드 판 — Discovery/Feed/Table/Controller/HomeFeedTableViewController.swift:167·183 (배경 bgBase · 위 인셋 = 안전영역 + 헤더 58)
+   iOS 26: 피드가 상태막대·헤더 밑까지 흐르고 헤더는 배경 없이 얹힘(HomeSectionView.swift:264~282 · HomeFeedHeaderView.swift:137~156) */
+.c8-disc-feed{position:absolute;inset:0;overflow:hidden;background:var(--bgBase)}
+.c8-disc-feed__edge{position:absolute;left:0;right:0;top:0;height:105px;background:linear-gradient(var(--bgBase) 45%,rgba(18,18,18,0));pointer-events:none} /* 짐작: iOS 26 scroll edge effect(시스템 흐림) 자리 */
+.c8-disc-homehead{position:absolute;left:0;right:0;top:47px}
+
+/* 카드 묶음(스택) — Feed/Cards/Portfolio/HomeFeedDiscoveryPortfolioCell.swift:22~25 (폭 = 화면 − 40 · 높이 = 폭 × 4/3 · 왼쪽 20)
+   뒷장 — Feed/CardStack/HomeFeedCardStackTransitionController.swift:21~27 (한 장마다 x 7 · y 6 밀림 · 최대 2장 · 검은 막 .45 · 앞장 그림자 검정 .5 · 8,8 · 반경 5) */
+.c8-disc-stack{position:absolute;left:20px;width:350px;height:466.67px}
+.c8-disc-stack__rear{position:absolute;inset:0;border-radius:32px;background:var(--bgRaised);overflow:hidden}
+.c8-disc-stack__rear::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.c8-disc-stack__rear--1{transform:translate(7px,6px)}
+.c8-disc-stack__rear--2{transform:translate(14px,12px)}
+
+/* 디스커버리 카드 본체 — Feed/Cards/DiscoveryCardBorder.swift:11~29 (모서리 32 · 테두리 1 · 흰색 .5→.1 비스듬한 그라디언트)
+   바탕 bgRaised — HomeFeedDiscoveryPortfolioCardSurfaceView.swift:267 */
+.c8-disc-card{position:absolute;inset:0;border-radius:32px;overflow:hidden;background:var(--bgRaised);box-shadow:8px 8px 10px rgba(0,0,0,.5)}
+.c8-disc-card::after{content:"";position:absolute;inset:0;border-radius:32px;padding:1px;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.5) 7%,rgba(255,255,255,.1) 55%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+
+/* 포트폴리오 카드 글 블록 — Feed/Cards/Portfolio/HomeFeedDiscoveryPortfolioCardOverlayView.swift:28~79·177~237
+   사진 위 겹침: 위 48 · 좌우아래 20 · 제목↔액션바 12 · 제목 headingLgTight 2줄
+   바탕 그라디언트: 투명 6.373% → .75 @25% → .9 @100% (색을 못 뽑으면 어둠 = 검정으로 그림) */
+.c8-disc-pcard__text{position:absolute;left:0;right:0;bottom:0;padding:48px 20px 20px;display:flex;flex-direction:column;gap:12px;
+  background:linear-gradient(rgba(0,0,0,0) 6.373%,rgba(0,0,0,.75) 25%,rgba(0,0,0,.9) 100%)}
+.c8-disc-pcard__title{font:var(--font-headingLgTight);letter-spacing:var(--tracking-headingLgTight);color:var(--primitiveWhite);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* 카드 액션바 — Feed/Cards/DiscoveryCardActionBarView.swift:52~69(Layout) · 81~89(body)
+   왼쪽 반응 묶음(사이 12) ↔ 오른쪽 작성자 묶음(최소 24 · 오른쪽 정렬) · 아이콘 24 · 아이콘↔숫자 4 · 숫자 bodySmBold */
+.c8-disc-abar{display:flex;align-items:center;gap:24px}
+.c8-disc-abar__reacts{display:flex;align-items:center;gap:12px;flex:none}
+.c8-disc-abar__react{display:flex;align-items:center;gap:4px;font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold)}
+.c8-disc-abar__react img{width:24px;height:24px}
+/* 유리 캡슐(리스펙트) — 같은 파일 GlassCapsule 294~ : 좌우 20 · 위아래 12 · 채움 검정 .3 · 테두리 흰색 .35 0.8 · 그림자 검정 .25 반경 1.2 y 1.6 · 글자 흰색 */
+.c8-disc-abar__react--glass{padding:12px 20px;border-radius:var(--radius-pill);background:rgba(0,0,0,.3);box-shadow:inset 0 0 0 .8px rgba(255,255,255,.35),0 1.6px 2.4px rgba(0,0,0,.25);color:#fff}
+.c8-disc-abar__writer{flex:1;min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:4px}
+/* 작성자 두 줄(stacked) — 줄 사이 −4 · 이름 bodySmBold · 직업 bodySmTight · 오른쪽 정렬 */
+.c8-disc-abar__names{display:flex;flex-direction:column;align-items:flex-end;gap:0;min-width:0}
+.c8-disc-abar__name{font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.c8-disc-abar__job{font:var(--font-bodySmTight);letter-spacing:var(--tracking-bodySmTight);margin-top:-4px;white-space:nowrap}
+.c8-disc-abar__name:has(.c8-bdg-vip)+.c8-disc-abar__job{margin-top:-2.9px} /* 뮤즈 이름 아래 직업: 두 줄 글자 사이 iOS 13.9 + 2 = 15.9px */
+
+/* 영감 카드 — Feed/Cards/HomeFeedDiscoveryInspirationCardSurfaceView.swift:107~115(색) · 214~290(본체)
+   바탕 = 영감 색(sub*) · 안쪽 20 · 본문↔액션바 16(Spacer) · 본문 글자 = Inspiration/InspirationBodyTextStyle.swift:32~42
+   (보이는 글자 ≤56 displayXlg 7줄 · 57~120 displayMd 10줄 · 그 위 headingLg 10줄) · 본문 색 textPrimary */
+.c8-disc-icard{position:absolute;inset:0;border-radius:32px;overflow:hidden;padding:20px;display:flex;flex-direction:column;gap:16px}
+.c8-disc-icard::after{content:"";position:absolute;inset:0;border-radius:32px;padding:1px;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.5) 7%,rgba(255,255,255,.1) 55%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.c8-disc-icard__body{flex:1;color:var(--textPrimary);font:var(--font-displayXlg);letter-spacing:var(--tracking-displayXlg);overflow:hidden}
+
+/* 추천 크리에이터 묶음 — Feed/Cards/Recommended/HomeFeedRecommendedCreatorsView.swift:35~51(값) · 85~153(본체)
+   위아래 22(= 28 − 셀 몫 6 · DiscoveryCardSpacing.swift:25) · 제목 칩 높이 50 · 칩↔카드 8 · 카드 높이 272 · 카드 사이 12 · 좌우 20
+   카드 폭 = (화면 − 20 − 12×2 − 화면×0.08) ÷ 2 = 157.4 (390 기준) */
+.c8-disc-rec{position:absolute;left:0;right:0;padding:22px 0;display:flex;flex-direction:column;gap:8px}
+.c8-disc-rec__chip{align-self:flex-start;margin-left:20px;height:50px;padding:8px 12px 8px 16px;border-radius:var(--radius-pill);background:var(--bgBrand);color:var(--textInverse);display:flex;align-items:center;gap:4px;font:var(--font-headingLg);letter-spacing:var(--tracking-headingLg);white-space:nowrap}
+.c8-disc-rec__chip img{width:24px;height:24px}
+.c8-disc-rec__row{display:flex;gap:12px;padding-left:20px;overflow:hidden}
+
+/* 크리에이터 카드 — Feed/Cards/Recommended/DiscoveryCreatorCardView.swift:26~33(값) · 53~78(본체) · 129~146(리스펙트 태그) · 166~217(정보)
+   모서리 24 · 아래 그라디언트 높이 102(투명→검정 .7) · 정보 안쪽 12 · 글자 흰색 + 그림자 검정 .3 반경 1 y 1
+   사진 없을 때 기본 그림 Profile_Unknown */
+.c8-disc-ccard{position:relative;flex:none;width:157.4px;height:272px;border-radius:24px;overflow:hidden;background:var(--bgElevated)}
+.c8-disc-ccard__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c8-disc-ccard__grad{position:absolute;left:0;right:0;bottom:0;height:102px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.7))}
+.c8-disc-ccard__info{position:absolute;left:0;right:0;bottom:0;padding:12px;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.3)}
+.c8-disc-ccard__line{display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden}
+.c8-disc-ccard__ko{font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold)}
+.c8-disc-ccard__nick{font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm)}
+.c8-disc-ccard__job{font:var(--font-labelSm);letter-spacing:var(--tracking-labelSm);overflow:hidden;text-overflow:ellipsis}
+/* 리스펙트 태그 — 좌우 6 · 위아래 2 · 검정 · 모서리 4 · 별 16 · 사이 2 · labelSm 흰색 */
+.c8-disc-ccard__tag{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:2px;padding:2px 6px;border-radius:4px;background:#000;color:#fff;font:var(--font-labelSm);letter-spacing:var(--tracking-labelSm)}
+.c8-disc-ccard__tag img{width:16px;height:16px}
+.c8-disc-dhead__scrim{position:absolute;left:0;right:0;top:0;height:104px;background:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,0));pointer-events:none}
+.c8-disc-writer__avatar{width:22px;height:22px;border-radius:50%;object-fit:cover;background:var(--bgElevated);flex:none}
+.c8-disc-writer__names{display:flex;align-items:center;gap:2px;min-width:0}
+.c8-disc-writer__name{font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold)}
+.c8-disc-writer__job{font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm)}
+.c8-disc-writer__follow{width:20px;height:20px;flex:none}
+.c8-disc-dbar__respect{height:60px;padding:0 24px 0 20px;display:flex;align-items:center;gap:4px;border-radius:var(--radius-pill);color:var(--iconPrimary);font:var(--font-bodyLgBold);letter-spacing:var(--tracking-bodyLgBold)}
+.c8-disc-dbar__respect img{width:28px;height:28px}
+.c8-disc-dbar__btns{display:flex;gap:8px}
+.c8-disc-glass{background:rgba(32,32,32,.55);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 0 0 .8px rgba(255,255,255,.18),0 1.6px 2.4px rgba(0,0,0,.25)} /* 짐작: 시스템 유리 */
+
+/* 영감 상세 카드 — Inspiration/InspirationDetailQuoteCard.swift:40~93(본체) · 290~334(InspirationDetailCardLayout)
+   바탕 = 영감 색(InspirationBGTypePresentation+DetailBackground.swift) · 좌우 16 · 작성자 줄 위 = 9 + 21 − 11 = 19(+안전영역) · 작성자↔본문 32
+   작성자 줄 오른쪽 비움 = 42 + 12 − 16 = 38 · 본문 글자 = 카드와 같은 규칙(InspirationBodyTextStyle) · 본문↔반응 최소 32 */
+.c8-disc-qcard{position:absolute;inset:0;padding:66px 16px 0}
+.c8-disc-qcard__body{margin-top:32px;color:var(--textPrimary);font:var(--font-displayXlg);letter-spacing:var(--tracking-displayXlg)}
+.c8-disc-qcard__author{padding-right:38px}
+/* 반응 줄 — 같은 파일 179~255 · 아이콘 28 · 아이콘↔숫자 2 · 숫자 bodyLgBold · 첫 아이콘 왼쪽 24 · 숫자 끝↔다음 아이콘 36
+   제자리가 화면 아래면 바닥에 떠 있음: 바닥에서 20 + 안전영역 34 = 54 */
+.c8-disc-qreact{position:absolute;left:24px;right:24px;bottom:54px;height:28px;display:flex;align-items:center;gap:36px}
+.c8-disc-qreact__btn{display:flex;align-items:center;gap:2px;color:var(--textPrimary);font:var(--font-bodyLgBold);letter-spacing:var(--tracking-bodyLgBold)}
+.c8-disc-qreact__btn img,.c8-disc-qreact__more{width:28px;height:28px}
+.c8-disc-qreact__more{margin-left:auto}
+
+/* ── 영감 목록 ─────────────────────────────────────── */
+
+/* 영감 글 카드 — SharedFeature/Surface/SharedInspiration/Sources/Inspiration/CommonInspirationComponentView.swift:158~285
+   위 말풍선 그림(insp_blue_top 을 색만 바꿔 씀) · 머리 높이 40(FeedHeaderView isInspirationTop) · 본문 bodyMd 흰색 자간 −0.3 줄 23
+   본문↔반응 12 · 반응 줄 높이 40 · 아이콘 28 · 사이 16 · 숫자 bodySmTightBold · 아래 말풍선 꼬리(insp_blue_bottom) · 좌우 16 · 위 12 */
+.c8-disc-icomp{position:relative;color:var(--subBlue)}
+.c8-disc-icomp__deco{display:block;width:100%}
+.c8-disc-icomp__deco--top{margin-bottom:-1px}
+.c8-disc-icomp__deco--bottom{margin-top:-1px}
+.c8-disc-icomp__fill{background:currentColor}
+.c8-disc-icomp__text{padding:12px 16px 0;display:flex;flex-direction:column;gap:12px}
+.c8-disc-icomp__body{font:400 16px/23px Pretendard,-apple-system,sans-serif;letter-spacing:-.3px;color:#fff} /* 코드: bodyMd 글꼴에 kern −0.3 · lineHeight 23 직접 지정 (CommonInspirationComponentView.swift:186~194) */
+.c8-disc-icomp__react{height:40px;display:flex;align-items:center;gap:16px}
+.c8-disc-icomp__react span{display:flex;align-items:center;gap:4px;font:var(--font-bodySmTightBold);letter-spacing:var(--tracking-bodySmTightBold);color:var(--iconPrimary)}
+.c8-disc-icomp__react img{width:28px;height:28px}
+.c8-disc-icomp__share{margin-left:auto}
+
+/* 피드 머리(영감 위) — UIComponents/Sources/Component/Feed/FeedHeaderView.swift:136~193
+   안쪽 16 · 높이 40 · 사진 40(오른쪽 14) · 이름줄 사이 4 · 날짜 labelMd · 팔로우 테두리 상자(좌우 12 위아래 4 · 모서리 4 · 오른쪽 8) · 옵션 44 */
+.c8-disc-fhead{height:40px;padding:0 16px;display:flex;align-items:center}
+.c8-disc-fhead__names{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.c8-disc-fhead__line{display:flex;gap:4px;white-space:nowrap;color:var(--textPrimary)}
+.c8-disc-fhead__date{font:var(--font-labelMd);letter-spacing:var(--tracking-labelMd);color:#fff}
+.c8-disc-fhead__follow{padding:4px 12px;border:1px solid #fff;border-radius:4px;margin-right:8px;font:var(--font-labelMd);letter-spacing:var(--tracking-labelMd);color:#fff;white-space:nowrap}
+.c8-disc-fhead__cfg{width:44px;height:44px;display:grid;place-items:center;margin-right:-10px}
+.c8-disc-fhead__cfg img{width:24px;height:24px}
+
+/* 영감 올리기 둥근 단추 — Inspiration/InspirationListView.swift:74~115 (지름 60 · 오른쪽 22 · 아래로 11 · 색 iconBrand · 그림 검정) */
+.c8-disc-fab{position:absolute;right:22px;bottom:23px;width:60px;height:60px;border-radius:50%;background:var(--iconBrand);display:grid;place-items:center} /* 짐작: 바닥 = 안전영역 34 − 11 */
+.c8-disc-fab img{width:28px;height:33px} /* 그림 원래 크기 28×33(@3x 84×99) */
+
+/* ── Muse 한 마디 ──────────────────────────────────── */
+
+/* 한 마디 상자 — MuseComments/MuseCommentListView.swift:133~187
+   안쪽 16 · 줄 사이 7 · 모서리 20 · 바탕 rgb(.2,.2,.2) = #333 (코드가 색을 직접 씀 · 176~177) · 테두리 흰색 .1(1 안쪽)
+   이름·직업 bodyMdBold 흰색 · 내용 bodySmTight 흰색 · 오른쪽 아래 inspiration_me 그림(x +6.5 · y −0.5) */
+.c8-disc-muse{position:relative;padding:16px;border-radius:20px;background:#333;display:flex;flex-direction:column;gap:7px;color:#fff}
+.c8-disc-muse::before{content:"";position:absolute;inset:1px;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);pointer-events:none}
+.c8-disc-muse__head{display:flex;align-items:center;gap:1px;font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold);white-space:nowrap}
+.c8-disc-muse__more{margin-left:auto;color:rgba(255,255,255,.6)}
+.c8-disc-muse__text{font:var(--font-bodySmTight);letter-spacing:var(--tracking-bodySmTight)}
+.c8-disc-muse__me{position:absolute;right:-6.5px;bottom:.5px;width:32px;height:32px} /* 그림 원래 크기 32 */
+
+/* ── 2026-10-11 도우미 추가(시트·덮개 · 기준 origin/develop 7e5eae86e) ───────────── */
+
+/* 리스펙트 한마디 고르기 덮개 — Discovery/Feed/Respect/DiscoveryRespectPhraseSheetView.swift:24~44(값) · 107~241(본체)
+   윈도우에 얹는 덮개(HomeFeedTableViewController.swift:1885~1895) → 탭바까지 덮음 · 딤 검정 .95 · 딤은 눌러도 안 닫힘
+   목록: 위 23 · 좌우 20 · 알약이 남는 높이를 똑같이 나눔(최소 12) · 목록↔CTA 47 · CTA 좌우 16 · 아래 16 · 사이 10 · 높이 60 */
+.c8-disc-phrase{position:absolute;inset:0;background:rgba(0,0,0,.95);z-index:30}
+.c8-disc-phrase__list{position:absolute;left:0;right:0;top:47px;bottom:157px;padding:23px 20px 0;display:flex;flex-direction:column;align-items:center;justify-content:space-between} /* 아래 157 = 안전영역 34 + 16 + CTA 60 + 47 */
+/* 한마디 알약 — 글자 displayMd 흰색(DiscoveryRespectPhrase.swift:46) · 좌우 20 · 위아래 12 · 테두리 1
+   고를 수 있음 = 흰색 .2 테두리 · 켜짐 = 서버 색 채움(테두리 0) · 잠김 = 흰색 .08 테두리 · 글자 .3 */
+.c8-disc-phrase__pill{padding:12px 20px;border-radius:var(--radius-pill);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);color:#fff;font:var(--font-displayMd);letter-spacing:var(--tracking-displayMd);white-space:nowrap}
+.c8-disc-phrase__pill.is-selected{box-shadow:none}
+.c8-disc-phrase__pill.is-locked{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:rgba(255,255,255,.3)}
+.c8-disc-phrase__cta{position:absolute;left:16px;right:16px;bottom:50px;display:flex;gap:10px} /* 50 = 안전영역 34 + 16 */
+.c8-disc-phrase__btn{flex:1;height:60px;border-radius:var(--radius-pill);display:grid;place-items:center;background:var(--iconDisabled);color:var(--textSecondary);font:var(--font-bodyLgBold);letter-spacing:var(--tracking-bodyLgBold)}
+.c8-disc-phrase__btn.is-on{background:var(--iconBrand);color:#000} /* 켜진 CTA 글자 = .black 고정(222~217행) */
+
+/* 바닥 시트(iOS 26 시스템 시트) — UIComponents Modal.swift baseChrome 229~233 (iOS 26은 모서리·배경 지정 없음 · 끌개 보임)
+   finder.css c8-sheet와 같은 값(재욱 판) · 짐작: 떠 있는 시트 가장자리 8 · 모서리 38 · 유리 · 뒤 어둡기 */
+.c8-disc-sheet{position:absolute;left:8px;right:8px;bottom:8px;border-radius:38px;background:rgba(30,30,30,.78);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);box-shadow:inset 0 .5px 0 rgba(255,255,255,.2),inset 0 0 0 .5px rgba(255,255,255,.08);z-index:26;overflow:hidden}
+/* 큰 시트(.large) — 짐작: iOS 26 large는 화면 폭 그대로 · 위 = 상태 막대 아래 10 · 위 모서리 38 */
+.c8-disc-sheet--large{left:0;right:0;bottom:0;top:57px;border-radius:38px 38px 0 0}
+
+/* 콘텐츠 주인 메뉴 — UIComponents Modal/ContentOwnerActionMenuView.swift:34~39(위 22) · ActionMenuContent.swift:100~252
+   묶음 카드: bottomsheetRowBackground · 모서리 16 · 좌우 12 · 줄 높이 45 · 줄 안 좌우 16 · 아이콘↔글자 9 · 글자 bodySmBold textPrimary
+   줄 사이 선 = DividerView(bgRaised 1 · DividerView.swift:20~22) · 아래 8 */
+.c8-disc-actmenu{padding:22px 0 8px}
+.c8-disc-actmenu__card{margin:0 12px;border-radius:16px;background:var(--bottomsheetRowBackground)}
+
+/* Muse 한 마디 남기기 시트 — MuseComments/Sheets/MuseCommentInputBottomSheetView.swift:33~102
+   바탕 bgSurface(안전영역까지) · 좌우 20 · 머리 위 26 · 제목 bodyMdBold 흰색 · 설명 bodySm textPrimary · 사이 4 · 닫기 = SF Symbol xmark iconSecondary
+   입력 상자: 흰색 .05 · 모서리 12 · 위아래 16 · 글자 bodySmTight 흰색 · 안쪽 12 · 안내 글 textDisabled(x 19 · y 20)
+   단추: ActionButtonView .fullWidthProminent(높이 52 · 모서리 12 · Pretendard Bold 16 · 자간 −0.3) · 위아래 16 */
+.c8-disc-museinput{position:absolute;inset:0;padding:0 20px;background:var(--bgSurface);display:flex;flex-direction:column}
+.c8-disc-museinput__head{padding-top:26px;display:flex;align-items:flex-start;gap:8px}
+.c8-disc-museinput__titles{flex:1;display:flex;flex-direction:column;gap:4px}
+.c8-disc-museinput__title{font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold);color:#fff}
+.c8-disc-museinput__desc{font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textPrimary)}
+.c8-disc-museinput__close{width:20px;height:20px;flex:none;color:var(--iconSecondary)} /* 짐작: SF Symbol xmark 기본 크기(본문 17 기준) */
+.c8-disc-museinput__box{position:relative;flex:1;margin:16px 0;border-radius:12px;background:rgba(255,255,255,.05)}
+.c8-disc-museinput__placeholder{position:absolute;left:31px;top:32px;font:var(--font-bodySmTight);letter-spacing:var(--tracking-bodySmTight);color:var(--textDisabled)} /* 안쪽 12 + offset 19 · 12 + 20 */
+.c8-disc-museinput__caret{position:absolute;left:17px;top:20px;width:2px;height:18px;border-radius:2px;background:var(--iconBrand)} /* .tint(iconBrand) · 짐작: TextEditor 글 시작 자리 */
+.c8-disc-actionbtn{height:52px;margin:16px 0;border-radius:12px;display:grid;place-items:center;font:700 16px/1 Pretendard,-apple-system,sans-serif;letter-spacing:-.3px;background:var(--bgBrand);color:var(--textInverse)} /* ActionButtonView.swift:102~109·141~160 — 크기별 글자라 토큰 밖(코드 주석) */
+.c8-disc-actionbtn.is-disabled{background:var(--actionDisabledBg);color:var(--actionDisabledText)} /* 단추 52 끔 상태 = 토큰(유실장 판정 ① · 크리스 157783) */ /* .disable = bgSubtle .95 · 흰색 .3 (ActionButtonStyle.swift) */
+
+/* 시스템 키보드 — 앱 코드가 아님 · 짐작: 390×844 한글 2벌식 · 높이 336(홈 막대 자리 포함) · 색은 iOS 어두운 키보드 근사 */
+.c8-disc-keyboard{position:absolute;left:0;right:0;bottom:0;height:336px;padding:8px 3px 0;background:rgba(43,43,43,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:40;display:flex;flex-direction:column;gap:11px}
+.c8-disc-keyboard__row{display:flex;justify-content:center;gap:6px;padding:0 3px}
+.c8-disc-keyboard__row span{flex:0 0 33px;height:42px;border-radius:5px;background:#6b6b6b;color:#fff;display:grid;place-items:center;font:400 22px/1 -apple-system,sans-serif;box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.c8-disc-keyboard__row span.is-fn{flex:0 0 42px;background:#464646;font-size:16px}
+.c8-disc-keyboard__row span.is-wide{flex:1;font-size:16px}
+
+/* 상세를 열 수 없음 — Features/DetailBrowse/Sources/DetailBrowseUnavailableSessionView.swift:11~23
+   시스템 ContentUnavailableView(문구 3개는 코드 값) + 왼쪽 위 «뒤로» 글자 단추(위 16 · 왼쪽 16 · 안전영역 무시 → 상태 막대와 겹침)
+   짐작: 시스템 모양 값(아이콘 48 · 제목 22 굵게 · 설명 15 · 회색 = 시스템 secondary) · 글자 단추 색 = 앱 .tint(iconBrand)(Cre8orClubApp.swift:262) */
+.c8-disc-unavail{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 40px;text-align:center} /* 짐작: 배경 지정 없음 → 시스템 배경(어두운 모드 검정) */
+.c8-disc-unavail__icon{width:48px;height:48px;color:rgba(235,235,245,.6);margin-bottom:4px}
+.c8-disc-unavail__title{font:700 22px/28px -apple-system,"SF Pro Display",Pretendard,sans-serif;color:#fff}
+.c8-disc-unavail__desc{font:500 15px/20px -apple-system,"SF Pro Text",Pretendard,sans-serif;color:rgba(235,235,245,.6)}
+.c8-disc-unavail__back{position:absolute;left:16px;top:16px;font:400 17px/22px -apple-system,"SF Pro Text",Pretendard,sans-serif;color:var(--iconBrand);z-index:4}
+
+/* 카드 팔로우 동그라미 — 팔로잉 상태(UIComponents CardFollowIconButton.swift:76 · 원 iconBrand · 체크를 뚫음) */
+.c8-disc-follow--on circle{fill:var(--iconBrand)}
+
+/* ── 팀 작업 (패트릭 도우미 2026-10-11 · 접두 c8-dtm) ── */
+/* TeamWorkBadgeView · UIComponents/Sources/Component/Chip/TeamWorkBadgeView.swift:12~37 — 글 bodySmTightBold actionPrimaryText · 바탕 actionPrimaryBg · 여백 2/4 · 모서리 4 · 제목과 간격 8 */
+.c8-dtm-badge{align-self:flex-start;display:inline-block;padding:2px 4px;border-radius:4px;background:var(--actionPrimaryBg);color:var(--actionPrimaryText);font:var(--font-bodySmTightBold);letter-spacing:var(--tracking-bodySmTightBold)}
+.c8-dtm-titlerow{display:flex;flex-direction:column;gap:8px} /* CreatorContentHeaderView.titleRow · CreatorContentHeaderView.swift:123~136 */
+/* FeedDetailTeamLineView · Features/Home/Sources/FeedDetail/FeedDetailTeamLineView.swift:52~143 — 사진 22(테두리 0.44 lineOverlaySubtle) · 사진~팀명 8 · 가운뎃점 좌우 2 · 이름~외 N명 2 · 글~⊕ 상자 4 · ⊕ 글리프 14.44 / 상자 20 */
+.c8-dtm-line{display:flex;align-items:center;white-space:nowrap;color:var(--textPrimary)}
+.c8-dtm-line__team{display:flex;align-items:center;gap:8px}
+.c8-dtm-line__img{width:22px;height:22px;border-radius:50%;background:var(--bgSubtle) center/cover;box-shadow:inset 0 0 0 .44px var(--lineOverlaySubtle);flex:none}
+.c8-dtm-line__teamname{font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold);color:var(--textBrand)}
+.c8-dtm-line__dot{font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);padding:0 2px}
+.c8-dtm-line__who{display:flex;align-items:center;gap:4px}
+.c8-dtm-line__names{display:flex;align-items:center;gap:2px}
+.c8-dtm-line__name{font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold)}
+.c8-dtm-line__more{font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm)}
+.c8-dtm-line__plus{width:20px;height:20px;display:grid;place-items:center;flex:none}
+.c8-dtm-line__plus img{width:14.4443px;height:14.4443px}
+/* TeamParticipantsLayerView · Features/Home/Sources/TeamParticipants/TeamParticipantsLayerView.swift:48~186 — 바탕 bgRaised · 모서리 32 · 테두리 1 lineOverlaySubtle · 그림자 검정 50% 반경 10(blur 20) x10 y10 · 줄 64 · 좌우 20 · 사이 12 · 다섯 줄까지 보임 */
+.c8-dtm-layer{position:absolute;left:16px;right:16px;background:var(--bgRaised);border-radius:32px;box-shadow:0 0 0 1px var(--lineOverlaySubtle),10px 10px 20px rgba(0,0,0,.5);overflow:hidden;z-index:20}
+.c8-dtm-layer__row{height:64px;padding:0 20px;display:flex;align-items:center;gap:12px;box-sizing:border-box}
+.c8-dtm-layer__who{flex:1;min-width:0;display:flex;flex-direction:column}
+.c8-dtm-layer__name{font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold);color:var(--textPrimary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c8-dtm-layer__job{font:var(--font-bodySmTight);letter-spacing:var(--tracking-bodySmTight);color:var(--textPrimary);opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* followButton · :140~166 — 높이 34 · 좌우 16 · 캡슐 · 팔로우 = bgBrand/textInverse · 팔로잉 = bgSubtle/textSecondary */
+.c8-dtm-follow{height:34px;padding:0 16px;border-radius:var(--radius-pill);display:grid;place-items:center;flex:none;background:var(--bgBrand);color:var(--textInverse);font:var(--font-bodySmTightBold);letter-spacing:var(--tracking-bodySmTightBold)}
+.c8-dtm-follow--on{background:var(--bgSubtle);color:var(--textSecondary)}
+
+/* ── 패트릭 도우미 2026-10-11 · 시트 3장(discovery-portfolio-owner-sheet · discovery-muse-manage · discovery-other-inspiration-option) ── */
+/* ActionMenuContent 둘째 묶음 사이 8 — UIComponents/Sources/Component/Modal/ActionMenuContent.swift:105~108 */
+.c8-dsx-secgap{height:8px}
+/* ActionMenuItem role .destructive = textDanger · .active = textBrand · .pending = textSecondary — ActionMenuContent.swift:241~252 */
+.c8-dsx-row--danger{color:var(--textDanger)}
+/* MuseCommentManageBottomSheetView.header — MuseCommentManageBottomSheetView.swift:36~41·67~83 (위 26 · 좌우 20 · 아래 16 · bodyMdBold 흰색 · xmark iconSecondary) */
+.c8-dsx-mhead{display:flex;align-items:flex-start;justify-content:space-between;padding:26px 20px 16px}
+.c8-dsx-mhead__title{font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold);color:#fff}
+.c8-dsx-mhead__close{width:17px;height:17px;margin-top:3px;color:var(--iconSecondary)} /* 짐작: SF Symbol xmark 기본 크기(body 17) */
+/* ActionMenuItem rowStyle .leadingCard — ActionMenuContent.swift:174·180~193 (바깥 좌우 16 · 안 좌우 20 · 위아래 18 · 모서리 12 · bottomsheetRowBackground · bodySmTightBold) · 줄 사이 8(:154~157) */
+.c8-dsx-lcards{padding:0 4px 8px;display:flex;flex-direction:column;gap:8px} /* .padding(.horizontal, 4) MuseCommentManageBottomSheetView.swift:43 · 아래 8 ActionMenuContent.swift:117 */
+.c8-dsx-lcard{margin:0 16px;padding:18px 20px;border-radius:12px;background:var(--bottomsheetRowBackground);font:var(--font-bodySmTightBold);letter-spacing:var(--tracking-bodySmTightBold);color:var(--textPrimary)}
+
+/* ── 디스커버리 카드 상태 (패트릭 도우미 2026-10-11 · 접두 c8-dcs) ── */
+/* DiscoveryProfileCardView · Features/Home/Sources/Discovery/Feed/Cards/Profile/DiscoveryProfileCardView.swift:11~270 — 바탕 bgBase · 모서리 32 · 안쪽 위아래 64 좌우 56 · 구멍 206 · 사진~이름 16 */
+.c8-dcs-pcard{position:absolute;inset:0;border-radius:32px;overflow:hidden;background:var(--bgBase);box-shadow:8px 8px 10px rgba(0,0,0,.5)} /* 그림자 = 카드 묶음 공통(.c8-disc-card와 같은 값) */
+.c8-dcs-pcard__hole{position:absolute;left:72px;top:64px;width:206px;height:206px;border-radius:50%;overflow:hidden;background:var(--bgElevated) center/cover} /* 짐작: 구멍 모양은 5종(원·둥근 사각·물결 사각·스캘럽 원·네잎)을 돌아가며 바뀜(ProfileCardMaskShapeLibrary.swift:11) — 여기선 첫 모양 원 */
+.c8-dcs-pcard__arrow{position:absolute;left:213.8px;top:205.8px;width:68px;height:68px;display:grid;place-items:center} /* 중심 = 구멍 중심에서 (103/√2, 103/√2) · :33~35 */
+.c8-dcs-pcard__arrow span{width:51px;height:51px;border-radius:50%;background:var(--bgRaised);box-shadow:inset 0 0 0 1px var(--lineOverlaySubtle);display:grid;place-items:center}
+.c8-dcs-pcard__arrow svg{width:20.4px;height:17.9px;color:var(--iconPrimary)} /* SF Symbol arrow.right 손그림(짐작) */
+.c8-dcs-pcard__id{position:absolute;left:56px;right:56px;top:286px;text-align:center;white-space:nowrap}
+.c8-dcs-pcard__name{font:var(--font-headingLg);letter-spacing:var(--tracking-headingLg);color:var(--textBrand)}
+.c8-dcs-pcard__nick{font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold);color:var(--textPrimary)}
+.c8-dcs-pcard__cap{font:var(--font-bodyMd);letter-spacing:var(--tracking-bodyMd);color:var(--textSecondary)}
+.c8-dcs-pcard__headline{position:absolute;left:56px;right:56px;bottom:64px;text-align:center;font:var(--font-bodyMd);letter-spacing:var(--tracking-bodyMd);color:var(--textSecondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* OneButtonAlertView · UIComponents/Sources/Component/AlertViews.swift:15~74 — 제목 bodyLgBold · 설명 bodySm textSecondary · 사이 4 · 위 40 아래 37 · 단추 48 bodySmTightBold · 위 구분선. 틀(어둡기·모서리·바탕) = AlertContainerModifier(setting.css .c8-alert-dim/.c8-alert) */
+.c8-dcs-alert__body{padding:40px 16px 37px;display:flex;flex-direction:column;gap:4px;text-align:center}
+.c8-dcs-alert__title{font:var(--font-bodyLgBold);letter-spacing:var(--tracking-bodyLgBold);color:var(--textPrimary)}
+.c8-dcs-alert__desc{font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textSecondary)}
+.c8-dcs-alert__body:not(:has(.c8-dcs-alert__title)){padding:41px 16px 37px} /* 설명만: 글자 위 43 · 글자→단추 위 선 40 · 단추 칸까지 41(유실장 s57 157662 ⑤⑥) */
+.c8-dcs-alert__btn{box-sizing:content-box;height:48px;display:grid;place-items:center;border-top:1px solid var(--bgRaised);color:var(--textPrimary);font:var(--font-bodySmTightBold);letter-spacing:var(--tracking-bodySmTightBold)} /* 구분선 = DividerView 1 · bgRaised(UIComponents DividerView.swift:21) */
+/* DiscoveryCardBadgeLayerView · Portfolio/DiscoveryCardBadgeLayerView.swift:15~69 + DiscoveryCardBadge.swift:39~145 — 자리·크기 = 카드 박스 비율 · 카드 밖으로 넘침(삐져나옴) · 터치 안 받음 */
+.c8-dcs-badges{position:absolute;inset:0;pointer-events:none;z-index:4}
+.c8-dcs-badge{position:absolute;transform:translate(-50%,-50%)}
+/* 팀 작업 카드 작성자 두 줄 · DiscoveryCardActionBarView.swift:184~231·364~377 — 팀 이름 bodySmBold / 올린 사람 bodySm + «외 N명» bodySm(사이 2) · 두 줄 사이 −4 · ⊕ 글리프 14.44 / 상자 24 */
+.c8-dcs-team{display:flex;flex-direction:column;align-items:flex-end;gap:0;min-width:0}
+.c8-dcs-team__name{font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold)}
+.c8-dcs-team__who{display:flex;gap:2px;margin-top:-4px;font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm)}
+.c8-dcs-plus{width:24px;height:24px;display:grid;place-items:center;flex:none}
+.c8-dcs-plus img{width:14.4443px;height:14.4443px}
+
+/* ── 신고·차단 (패트릭 도우미 2026-10-11 · 접두 c8-drp) ── */
+/* ReportReasonListContentView · UIComponents/Sources/Component/Accuse/AccuseReasonBottomSheetViews.swift:315~449 — 머리 위 23 · 좌우 20 · 아래 12 · 사이 12 · 줄 44(사이 8 · bodySmTight textSecondary · 아래 DividerView) · 확인 단추 여백 20 */
+.c8-drp-head{padding:20px 20px 12px;display:flex;flex-direction:column;gap:12px}
+.c8-drp-head__row{min-height:27px;justify-content:space-between} /* 글자는 제목 줄 부품(c8-title-row--sm --tight) */
+.c8-drp-head__row img{width:24px;height:24px}
+.c8-drp-head__desc{font:var(--font-bodySmTight);letter-spacing:var(--tracking-bodySmTight);color:var(--textPrimary)}
+.c8-drp-head__link{font:var(--font-bodySmTight);letter-spacing:var(--tracking-bodySmTight);color:var(--textBrand);text-decoration:underline}
+.c8-drp-item{height:44px;margin:0 20px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--bgRaised);font:var(--font-bodySmTight);letter-spacing:var(--tracking-bodySmTight);color:var(--textSecondary)}
+.c8-drp-item img{width:20px;height:20px}
+/* ReportAttachmentTileRowView · UIComponents/Sources/Component/Report/ReportAttachmentTileRowView.swift:18~61 — 위아래 12 · 사이 8 · 타일 76 모서리 12 bgSubtle · 최대 4장 */
+.c8-drp-attach{padding:12px 0;display:flex;flex-direction:column;gap:8px}
+.c8-drp-attach__head{padding:0 20px;display:flex;gap:4px;font:var(--font-bodySmTight);letter-spacing:var(--tracking-bodySmTight);color:var(--textTertiary)}
+.c8-drp-attach__head b{font:var(--font-bodySmTightBold);letter-spacing:var(--tracking-bodySmTightBold);color:var(--textPrimary)}
+.c8-drp-attach__tile{margin:6px 20px 0;width:76px;height:76px;border-radius:12px;background:var(--bgSubtle);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:var(--font-labelSm);letter-spacing:var(--tracking-labelSm);color:var(--textSecondary)}
+.c8-drp-attach__tile img{width:24px;height:24px}
+.c8-drp-confirm{margin:20px;height:52px;border-radius:12px;display:grid;place-items:center;background:var(--bgBrand);color:var(--textInverse);font:700 16px/1 Pretendard,-apple-system,sans-serif} /* ActionButtonView(.fullWidthProminent) 52 · 모서리 12 · 16 bold · ActionButtonView.swift:108·158~161 · ActionButtonStyle.swift:20~40 */
+.c8-drp-confirm--off{background:var(--actionDisabledBg);color:var(--actionDisabledText)} /* 단추 52 끔 = 토큰(유실장 판정 ① · 깐깐이 157854) */
+/* ReportTextEditorModalView · UIComponents/Sources/Component/Report/ReportTextEditorModalView.swift:36~98 — 머리 52 · 닫기 왼쪽 16 · «신고 하기» 오른쪽 20 bodySmTightBold(켜짐 textBrand / 꺼짐 textDisabled) · 가운데 «직접 입력» bodyLgBold · 본문 좌우 15 bodySm · 자리표시 textDisabled(왼 5 위 8) */
+.c8-drp-editor__head{position:relative;height:52px;display:flex;align-items:center;justify-content:space-between}
+.c8-drp-editor__head img{margin-left:16px;width:24px;height:24px}
+.c8-drp-editor__title{position:absolute;left:0;right:0;text-align:center;font:var(--font-bodyLgBold);letter-spacing:var(--tracking-bodyLgBold);color:var(--textPrimary);pointer-events:none}
+.c8-drp-editor__submit{margin-right:20px;font:var(--font-bodySmTightBold);letter-spacing:var(--tracking-bodySmTightBold);color:var(--textDisabled)}
+.c8-drp-editor__body{padding:8px 15px 0 20px;font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textDisabled)}
+/* TwoButtonImageAlertView · UIComponents/Sources/Component/AlertViews.swift:199~332 — 사진 40 원 · 사이 4 · 위아래 26 · 단추 48(취소 textSecondary · 확인 흰색) · 가운데 세로 구분선 */
+.c8-drp-ialert__body{padding:24px 16px 37px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.c8-drp-ialert__img{width:40px;height:40px;margin-bottom:8px;border-radius:50%;background:var(--bgElevated) center/cover}
+/* ToastView · UIComponents/Sources/Component/Toast.swift:92~274 — 바탕 bgInverse(토스트 창은 다크 고정) · 모서리 32 · 테두리 1 textInverse 10% · 위아래 20 좌우 24 · 글 bodyMdBold textInverse · 그림자 toastShadow 8 (4,8) · 아래 = 안전영역 + 8(OverWindowPresenter.swift:65·120~127) */
+.c8-drp-toast{position:absolute;left:50%;transform:translateX(-50%);bottom:42px;max-width:358px;box-sizing:border-box;padding:20px 24px;border-radius:32px;background:var(--bgInverse);box-shadow:inset 0 0 0 1px rgba(24,24,24,.1),4px 8px 16px var(--toastShadow);color:var(--textInverse);font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold);white-space:nowrap;z-index:60} /* 다크 고정 값: bgInverse #F5F5F5 · textInverse #181818 (tokens.css 다크) */
+
+/* ══ 2026-10-11 숨은 화면 A(discovery) — 도우미 hidden_A · develop 7e5eae86ea ══ */
+/* 시트 공통: 바탕·모서리는 위 .c8-disc-sheet(유리 · 짐작) 그대로. 높이는 각 화면 style 에 코드 detents 값 */
+.c8-dsa-row--brand{color:var(--textBrand)} /* ActionMenuItem role .active · ActionMenuContent.swift:245~246 */
+.c8-dsa-row--pending{color:var(--textSecondary)} /* role .pending · ActionMenuContent.swift:247~248 */
+.c8-dsa-row--off{opacity:.4} /* isDisabled · ActionMenuContent.swift:172~173 */
+/* 댓글 시트 — SharedFeed/.../Comment/CommonCommentBottomSheetView.swift:79~181 · 머리 FeedCommentBottomSheetViews.swift:31~50
+   위 14 · 머리 위 9 좌우 20 아래 6 · «댓글» bodyLgBold 높이 27 · 수 bodyLgBold textSecondary · 사이 6 · 닫기 close_26(iconPrimary) */
+.c8-dsa-csheet{display:flex;flex-direction:column;height:100%;padding-top:14px;box-sizing:border-box}
+.c8-dsa-clist{flex:1;min-height:0;overflow:hidden;padding-bottom:6px} /* ScrollView .padding(.bottom, 6) :142 */
+.c8-dsa-cempty{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px} /* FeedCommentEmptyStateView Spacer 위아래 · 사이 4 */
+.c8-dsa-cempty b{font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold);color:var(--textPrimary)} /* 빈 상태 하나(유실장 s57 157611) */
+.c8-dsa-cempty span{font:var(--font-labelMdRegular);letter-spacing:var(--tracking-labelMdRegular);color:var(--textSecondary)}
+.c8-dsa-composer-wrap{padding-bottom:12px} /* CommentInputBar .padding(.bottom, 12) :153 */
+/* 댓글 좋아요 — FeedCommentRowView.swift:205~215 (heart_filled + 수 bodySmTightBold · 사이 3 · 누름 textDanger / 안 누름 textDisabled) */
+.c8-dsa-like{margin-left:auto;display:flex;align-items:center;gap:3px;font:var(--font-bodySmTightBold);letter-spacing:var(--tracking-bodySmTightBold);color:var(--textDisabled)}
+.c8-dsa-like.is-on{color:var(--textDanger)}
+.c8-dsa-like img{width:24px;height:24px;display:block}
+/* 리스펙트 시트 머리·줄 — RespectListBottomSheetView.swift:19~126 · AllRespectUserBottomSheetLayout.swift:12~19 · RespectUserRowView.swift:38~70
+   끌개 자리 22 · 머리 높이 40 좌우 16 bodyLgBold · 목록 위 12 아래 48 좌우 16 · 줄 사이 6 · 줄 높이 52 · 원 40 · 사이 12
+   이름 줄 높이 21 labelMdBold(색 지정 없음 → 시스템 기본 흰색) · 인증 verified_check_12 사이 4 · 직업 labelMdRegular textSecondary 높이 21 */
+.c8-dsa-rsheet{padding-top:22px}
+.c8-dsa-rlist{padding:12px 16px 48px;display:flex;flex-direction:column;gap:6px}
+.c8-dsa-rrow{height:52px;display:flex;align-items:flex-start;gap:12px}
+.c8-dsa-rrow__col{flex:1;min-width:0}
+.c8-dsa-rrow__name{height:21px;display:flex;align-items:center;gap:4px;font:var(--font-labelMdBold);letter-spacing:var(--tracking-labelMdBold);color:#fff;white-space:nowrap}
+.c8-dsa-rrow__name>img{width:12px;height:12px;display:block}
+.c8-dsa-rrow__job{height:21px;font:var(--font-labelMdRegular);letter-spacing:var(--tracking-labelMdRegular);color:var(--textSecondary);white-space:nowrap}
+/* 뮤즈 이름 — VIPNicknameTextView.swift:24~38 (날개 vip_*_wing_13 · 글 rgb(255,237,145) Pretendard Bold 13 · 자간 -0.3 · 날개 y +1.6 · 왼 날개 뒤 2) */
+.c8-dsa-vip{display:inline-flex;align-items:center;font:700 13px/20.8px Pretendard,-apple-system,sans-serif;letter-spacing:-.3px;color:var(--vipTextGoldLight)}
+.c8-dsa-vip img{height:17.7px;width:auto;display:block;position:relative;top:1.6px}
+.c8-dsa-vip img:first-child{margin-right:2px}
+/* 리스펙트 없음 — RespectListEmptyStateView.swift:21~33 (respect_gray_inactive 64 · 아래 12 · bodyMdBold textPrimary) */
+.c8-dsa-rempty{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.c8-dsa-rempty img{width:64px;height:64px;display:block}
+.c8-dsa-rempty b{margin-top:12px;font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold);color:var(--textPrimary)}
+/* 첫 조회 실패 — CommonAllRespectUserBottomSheetView.swift:71~85 (사이 12 · bodyMdBold textPrimary · «다시 시도» bodySmTightBold textBrand) */
+.c8-dsa-rfail{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.c8-dsa-rfail b{font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold);color:var(--textPrimary)}
+.c8-dsa-rfail span{font:var(--font-bodySmTightBold);letter-spacing:var(--tracking-bodySmTightBold);color:var(--textBrand)}
+/* 시스템 공유 시트 — UIActivityViewController(ActivityView.swift:123~154) · 모양은 iOS 가 그림. 아래 값 전부 짐작: iOS 26 공유 시트 */
+.c8-dsa-share{position:absolute;left:0;right:0;bottom:0;height:470px;border-radius:38px 38px 0 0;background:#1C1C1E;z-index:26;overflow:hidden;padding:22px 16px 0;box-sizing:border-box} /* 짐작: 시스템 시트 */
+.c8-dsa-share__head{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:.5px solid rgba(255,255,255,.12)}
+.c8-dsa-share__thumb{width:48px;height:48px;border-radius:10px;background:var(--bgElevated);flex:none}
+.c8-dsa-share__txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font:600 15px/20px -apple-system,Pretendard,sans-serif;color:#fff}
+.c8-dsa-share__txt span{font:400 13px/18px -apple-system,Pretendard,sans-serif;color:rgba(235,235,245,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c8-dsa-share__x{width:30px;height:30px;border-radius:50%;background:rgba(118,118,128,.24);display:grid;place-items:center;color:rgba(235,235,245,.6);flex:none}
+.c8-dsa-share__apps{display:flex;gap:18px;padding:18px 4px;border-bottom:.5px solid rgba(255,255,255,.12)}
+.c8-dsa-share__app{width:60px;display:flex;flex-direction:column;align-items:center;gap:6px;font:400 11px/13px -apple-system,Pretendard,sans-serif;color:rgba(235,235,245,.6)}
+.c8-dsa-share__app i{width:60px;height:60px;border-radius:14px;background:var(--bgElevated)}
+.c8-dsa-share__list{margin-top:16px;border-radius:12px;background:rgba(118,118,128,.18);overflow:hidden}
+.c8-dsa-share__row{height:48px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;font:400 17px/22px -apple-system,Pretendard,sans-serif;color:#fff;border-bottom:.5px solid rgba(255,255,255,.12)}
+.c8-dsa-share__row:last-child{border-bottom:none}
+.c8-dsa-share__row svg{width:22px;height:22px}
+/* 상세 넘겨보기 스켈레톤 — ShimmerSkeletonView.swift:31~70 (칸 bgRaised · 빛 lineOverlayDefault 투명→진함→투명 · 폭 max(칸×0.7, 60) · 1.2초 왼→오 반복 · 실패면 멈춤) */
+.c8-dsa-sk{display:block;background:var(--bgRaised);position:relative;overflow:hidden;border-radius:5px} /* 줄 = RoundedRectangle(cornerRadius: 5) */
+.c8-dsa-sk.is-round{border-radius:50%}
+.c8-dsa-sk.is-rect{border-radius:0}
+.c8-dsa-sk.is-anim::after{content:"";position:absolute;top:0;bottom:0;left:-100%;width:70%;min-width:60px;background:linear-gradient(90deg,rgba(255,255,255,0),var(--lineOverlayDefault),rgba(255,255,255,0));animation:c8-dsa-shine 1.2s linear infinite}
+@keyframes c8-dsa-shine{from{left:-100%}to{left:100%}}
+.c8-dsa-psk__who{display:flex;align-items:center;gap:8px}
+.c8-dsa-psk__text{padding:16px;display:flex;flex-direction:column;gap:12px}
+.c8-dsa-psk__acts{height:52px;display:flex}
+.c8-dsa-psk__acts>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.c8-dsa-psk__cmts{padding:16px;display:flex;flex-direction:column;gap:18px}
+.c8-dsa-psk__cmt{display:flex;align-items:flex-start;gap:10px}
+.c8-dsa-psk__cmt>div{flex:1;display:flex;flex-direction:column;gap:8px}
+/* 영감 상세 스켈레톤 — InspirationDetailView.swift:603~697 · InspirationDetailQuoteCard.swift:290~323
+   판 바탕 bgSurface · 최소 높이 창 높이 · 좌우 16 · 위 = 9 + 42/2 − 22/2 + 안전영역 47 = 66 · 아래 20 · 원 22 · 사이 8 · 본문 위 32 · 줄 사이 12 · 액션 원 28 · 사이 36 · 수 사이 2 · 액션 줄 좌우 24−16=8 */
+.c8-dsa-isk{min-height:844px;box-sizing:border-box;padding:66px 16px 20px;background:var(--bgSurface);display:flex;flex-direction:column}
+.c8-dsa-isk__who{display:flex;align-items:center;gap:8px}
+.c8-dsa-isk__body{padding-top:32px;display:flex;flex-direction:column;gap:12px}
+.c8-dsa-isk__acts{margin-top:auto;padding:0 8px;display:flex;align-items:center;gap:36px}
+.c8-dsa-isk__act{display:flex;align-items:center;gap:2px}
+/* 포트폴리오 상세 · 댓글 0개 — FeedDetailView.swift:725~760 · FeedDetailCommentLayout.swift:10~29 · FeedDetailCommentHeaderView.swift:13~26
+   머리 높이 43 · 좌우 16 · 위아래 8 · 사이 6 · bodyLgBold · 빈 자리 높이 148 · 입력창 위 0 아래 16 */
+/* 시스템 ProgressView — SwiftUI 기본 원형(iOS 활동 표시 .medium) · 크기 20·살 8개·회색은 짐작 */
+.c8-dsa-progress{width:20px;height:20px;display:block;color:#8E8E93;animation:c8-dsa-pspin 1s steps(8) infinite} /* 짐작: iOS 시스템 활동 표시 */
+@keyframes c8-dsa-pspin{to{transform:rotate(360deg)}}
+.c8-dsa-gate{position:absolute;inset:0;display:grid;place-items:center;z-index:2} /* SheetLoadStateModifier.swift:85~91 · 내용 투명 + 가운데 ProgressView */
+.c8-dsa-hidden{opacity:0} /* content.opacity(isRevealed ? 1 : 0) :86 */
+/* 시트 조회 실패 — UIComponents/Sources/Component/BottomSheet/SheetFailureStateView.swift:30~51
+   사이 16 · 위아래 32 · 글 bodySm textSecondary · «다시 시도» bodySmBold textPrimary · 좌우 20 · 높이 40 · 캡슐 bgElevated */
+.c8-dsa-sfail{padding:32px 0;display:flex;flex-direction:column;align-items:center;gap:16px}
+.c8-dsa-sfail span{font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textSecondary)}
+.c8-dsa-sfail b{height:40px;padding:0 20px;display:flex;align-items:center;border-radius:var(--radius-pill);background:var(--bgElevated);font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold);color:var(--textPrimary)}
+/* ── 배지 예시(2026-10-11 · 보통 화면에 뮤즈·GOAT·인증·베타를 섞어 넣음) ──────────────── */
+/* 뮤즈 금색 링 — UserCircleView.swift:54~69 (vipGoldLight → vipGoldMedium → vipGoldLight 대각선 · 굵기 size≤30 ? 1.2 : 2.5 · 흰 10% 테두리 대신)
+   아바타 바탕이 사진(인라인 background)이라 링은 ::after 로 얹음 */
+.c8-bdg-ring{position:relative;box-shadow:none!important}
+.c8-bdg-ring::after{content:"";position:absolute;inset:0;border-radius:50%;padding:2.5px;background:linear-gradient(135deg,var(--vipGoldLight),var(--vipGoldMedium),var(--vipGoldLight));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.c8-bdg-ring--s::after{padding:1.2px} /* size ≤ 30 (댓글 30 · 영감 상세 22) */
+/* 뮤즈 이름 — VIPNicknameTextView.swift:24~38 (날개 vip_*_wing_13 @3x 32×53 → 10.67×17.67 · 글 rgb(1,.93,.57)=#FFED91 Pretendard Bold 13(호출부가 크기 주면 그 값) · 자간 -0.3 · 날개 y +1.6 · 왼 날개 뒤 2)
+   .c8-dsa-vip 와 같은 값 — 둘레 규칙(댓글 머리 img 24 등)에 안 밀리게 !important */
+/* VIP 배지 규칙은 components.css 한 곳 — 유실장 s57 판정 2 */
+/* 인증·베타 — verified_check_12 @3x 52×51 · beta_badge_16 @3x 57×65 · 원래 크기(resizable 없음) */
+.c8-bdg-v12{width:17.33px!important;height:17px!important;margin:0!important;display:block;flex:none}
+.c8-bdg-beta{width:19px!important;height:21.67px!important;margin:0!important;display:block;flex:none}
+/* FeedHeaderView.swift:110~112 verified_check_icon(@3x 69 → 23) .frame(16,16) — resizable 없어 그림 23이 16 틀 밖으로 넘침 */
+.c8-bdg-vicon{width:23px!important;height:23px!important;margin:-3.5px!important;display:block;flex:none}
+/* GOAT 줄 — FeedDescriptionContentView.swift:71~79 (goat_badge 높이 17 scaledToFit · 아래 VStack 사이 4) */
+.c8-bdg-goatrow{display:block;margin-bottom:4px}
+.c8-bdg-goat{height:17px;width:auto;display:block}
+.c8-disc-sheet--large:has(> .c8-drp-confirm){display:flex;flex-direction:column}.c8-disc-sheet--large > .c8-drp-confirm{margin:auto 28px 40px;flex:none}
+.c8-drp-ialert__btns{box-sizing:content-box;height:48px;display:flex;border-top:1px solid var(--bgRaised);font:var(--font-bodySmTightBold);letter-spacing:var(--tracking-bodySmTightBold)}
+.c8-drp-ialert__btns span{flex:1;display:grid;place-items:center;color:#fff}
+.c8-drp-ialert__btns span:first-child{color:var(--textSecondary);border-right:1px solid var(--bgRaised)}
