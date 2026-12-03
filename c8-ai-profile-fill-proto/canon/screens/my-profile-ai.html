@@ -299,7 +299,7 @@ with(C8M){
   var media={"work/photo_02.png":"../assets/sample/work_02.webp","work/photo_04.png":"../assets/sample/work_04.webp","work/photo_08.png":"../assets/sample/work_08.webp","릴스_골목드로잉.mp4":"../../media/reel_cover.png"};
   function $(s){return document.querySelector(s)}
   var nm=$('.c8-phead__name .c8-bdg-vip'); if(nm){ nm.childNodes.forEach(function(n){ if(n.nodeType===3&&n.textContent.trim()) n.textContent=D.basic.name_ko.value; }); }
-  var job=$('.c8-phead__job'); if(job) job.innerHTML=D.jobs.map(function(j){return j.value}).join(' · ')+'<span class="ai-mark">AI 초안</span>';
+  var job=$('.c8-phead__job'); if(job){ job.textContent=D.jobs.map(function(j){return j.value}).join(' · '); var mk=document.createElement('span'); mk.className='ai-mark'; mk.textContent='AI 초안'; job.appendChild(mk); }
   var hl=$('.c8-phead__headline'); if(hl) hl.textContent=D.headline.value;
   var tg=$('.c8-phead__tags'); if(tg) tg.textContent=D.tags.slice(0,3).map(function(t){return '#'+t.replace(/\s/g,'')}).join('  ');
   var tabs=document.querySelectorAll('.c8-subtabs__tab'); if(tabs[0]) tabs[0].textContent='포폴 '+D.portfolio.length;

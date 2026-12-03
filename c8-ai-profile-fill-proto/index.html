@@ -184,7 +184,7 @@ chk('지역',D.basic.region.value,D.basic.region.evidence,D.basic.region.confide
 D.jobs.forEach(function(j,i){chk('직업 '+(i+1),j.value,j.evidence,j.confidence)});
 chk('한 줄 소개',D.headline.value,D.headline.evidence,D.headline.confidence);
 D.resume.forEach(function(r){chk(r.kind+(r.period?' · '+r.period:''),r.title,r.evidence,r.confidence)});
-D.portfolio.forEach(function(p){chk('포트폴리오 · '+p.format,p.title,p.evidence,p.confidence)});
+D.portfolio.forEach(function(p){chk('포트폴리오 · '+p.format,(p.title&&p.description)?p.title:'',p.evidence,p.confidence)});
 document.getElementById('needN').textContent=flagged.length;
 document.getElementById('review').innerHTML='<div class="grab"></div><h3>확인할 칸 '+flagged.length+'개</h3><p class="sub">나머지 '+ok+'칸은 자료와 맞아 그대로 둬요. 공개 전까지 나만 볼 수 있어요.</p>'+
   '<div class="lbl">물어볼 것</div>'+D.questions.map(function(q){return '<div class="q">'+esc(q)+'</div>'}).join('')+
