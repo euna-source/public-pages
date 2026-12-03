@@ -1403,8 +1403,8 @@
     "slug": "c8-hof-tree-2026",
     "mode": "main",
     "url": "https://euna-source.github.io/public-pages/c8-hof-tree-2026/",
-    "last_kind": "new",
-    "last_sha256": "340532b308d623a055aa1828916e9103ae7c8e1b520272c15d94694952f67329",
-    "timestamp": "2026-12-03T13:59:44.009971Z"
+    "last_kind": "redeploy",
+    "last_sha256": "e4c6429d2693c8f31f8418c46eb42cee0e61adebe970d75d8349abd297c14f9b",
+    "timestamp": "2026-12-03T14:03:34.617841Z"
   }
 }

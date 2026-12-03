@@ -131,7 +131,7 @@ body.pre .bar,body.pre .head{opacity:0;pointer-events:none}
   display:flex;flex-direction:column;justify-content:center;cursor:pointer;transition:border-color .35s cubic-bezier(.22,1,.36,1),opacity .35s;opacity:.55}
 .cc.mid{opacity:1}
 .cc.on{border-color:rgba(185,154,96,.75);box-shadow:inset 0 0 0 1px rgba(185,154,96,.18)}
-.cc .ck{font-family:var(--en);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#B99A60;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc .ck{font-family:var(--en);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--rank-gold);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cc .cn{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.3;color:var(--title-c);margin:4px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cc .cb{font-size:14px;color:#cfc6b6;margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cc .ci{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#9f988c;margin:6px 0 0}
@@ -2181,6 +2181,7 @@ window.HOF = {
   emojiCount:function(){ var n = 0; PTS.forEach(function(p){ if (EMO.test(p.ch)) n++; }); LABELS.forEach(function(l){ Array.from(l.txt).forEach(function(c){ if (EMO.test(c)) n++; }); }); return n; },
   fps:function(ms){ return new Promise(function(res){ var n = 0, t0 = performance.now(); (function f(){ n++; if (performance.now() - t0 < ms) requestAnimationFrame(f); else res(Math.round(n * 1000 / (performance.now() - t0))); })(); }); },
   snowCount:function(){ return SNOW.length; },
+  pile:function(){ var mx = 0, im = 0; for (var k = 0; k < PILE_N; k++) if (PH[k] > mx){ mx = PH[k]; im = k; } var c = PH[Math.round((PILE_N - 1) / 2)]; return {maxPx:+mx.toFixed(1), centerPx:+c.toFixed(1), peakAtR0:+(Math.abs(im / (PILE_N - 1) * 2 - 1) * PILE_SPAN).toFixed(2), treeSnow:+treeSnowAmt().toFixed(2), dwell:+dwell.toFixed(1)}; },
   snow:function(sec){ dwell = sec; var cap = capAt(sec); for (var k = 0; k < PILE_N; k++) PH[k] = cap * PSHAPE[k]; renderPile(); return cap; },
   car:function(k){ carTo(k, true); select(carList[k], {fromCar:true}); },
   state:function(){ return {running:running, waiting:waiting, T:curT(), rot:rot, dwell:dwell, pileMax:Math.max.apply(null, Array.prototype.slice.call(PH)), focus:focus && focus.name, carIdx:carIdx, mode:mode, listKind:listKind}; }
