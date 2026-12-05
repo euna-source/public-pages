@@ -1,0 +1,151 @@
+<!doctype html><html lang="ko"><head>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>사례 회차 글꼴 비교 — 네이버 글꼴 4안</title>
+<link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/nanum-square-neo.css">
+<link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/nanum-barun-gothic.css">
+<link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
+<style>
+:root{--bg:#fff;--fg:#16181b;--muted:#6b7078;--line:#e6e8eb;--soft:#f5f6f7;
+--accent:#2f6f6a;--accent-soft:#e8f1f0;--accent-fg:#fff;--tag:#eceef0;}
+@media (prefers-color-scheme:dark){:root{--bg:#141618;--fg:#eceef0;--muted:#9aa0a8;--line:#2a2e33;
+--soft:#1c1f22;--accent:#7cc0b8;--accent-soft:#1c2b2a;--accent-fg:#0f1a19;--tag:#262a2e;}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);
+font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:640px;margin:0 auto;padding:22px 14px 32px}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.lead{font-size:20.33px;line-height:1.45;font-weight:700;letter-spacing:-.015em;margin:0 0 14px;padding:0 2px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px 14px 14px;margin:0 0 14px;scroll-margin-top:60px}
+.card-head{display:flex;gap:8px;align-items:flex-start;margin:0}
+.card-head .no{font-weight:800;color:var(--accent);font-size:12.33px;line-height:1.6;font-variant-numeric:tabular-nums}
+.card h2{font-size:16.33px;line-height:1.4;margin:0;font-weight:700;letter-spacing:-.01em}
+.card .hook{font-size:11.33px;line-height:1.45;color:var(--muted);margin:1px 0 0;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 12px}
+.chip{font-size:9.83px;line-height:1.4;padding:2px 7px;border-radius:999px;background:var(--soft);color:var(--muted);font-style:normal}
+.chip.view{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.key{margin:0 0 14px;padding:11px 13px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:4px 12px 12px 4px;
+font-size:15.83px;line-height:1.5;font-weight:700;letter-spacing:-.015em}
+.key-label{display:block;font-size:9.33px;line-height:1.4;font-weight:700;color:var(--accent);letter-spacing:.04em;margin:0 0 3px}
+details.quiz{margin:0 0 14px;border:1.5px dashed var(--accent);border-radius:12px;background:var(--bg)}
+details.quiz summary{cursor:pointer;list-style:none;padding:10px 13px;line-height:1.45;font-weight:700;color:var(--accent);font-size:12.83px}
+details.quiz summary::-webkit-details-marker{display:none}
+details.quiz summary::before{content:"▸ ";}
+details.quiz[open] summary::before{content:"▾ ";}
+details.quiz .hint{display:block;font-size:10.33px;font-weight:500;color:var(--muted);margin-top:2px}
+details.quiz .key{margin:0 10px 10px}
+.row{margin:0 0 10px;font-size:13.33px}
+.row p{margin:0}
+.row .lb{display:inline-block;font-size:9.83px;line-height:1.5;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:0 6px;border-radius:4px;margin-right:6px;vertical-align:1px}
+.row strong{font-weight:700;color:var(--fg)}
+.tag{display:inline-block;font-size:8.83px;line-height:1.5;padding:0 6px;margin-right:5px;border-radius:4px;background:var(--tag);color:var(--muted);font-weight:600;vertical-align:1px}
+.ask{margin:12px 0 0;padding:9px 12px;border-radius:10px;background:var(--soft);font-size:12.33px;line-height:1.55}
+.ask .lb{display:block;font-size:9.33px;line-height:1.4;font-weight:700;color:var(--muted);margin:0 0 2px}
+border-bottom:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.06);
+display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;
+-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+text-decoration:none;color:var(--muted);font-size:11.83px;font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px}
+@media (min-width:700px){main{padding-top:48px}.lead{font-size:25.33px}.card{padding:24px 26px 22px}}
+@media (max-width:559px){main{padding-left:16px;padding-right:16px}.card{border:0;border-top:8px solid var(--soft);border-radius:0;padding:18px 0 8px;margin:0 -16px 0;padding-left:16px;padding-right:16px}}
+body{font-synthesis:none}
+.intro{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;font-size:13px;color:var(--muted);margin:0 0 18px;padding:0 2px}
+.sample{margin:0 0 34px}
+.nametag{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;font-size:26px;font-weight:800;line-height:1.2;margin:0 0 2px;padding:10px 12px;background:var(--fg);color:var(--bg);border-radius:10px}
+.who{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;font-size:12px;color:var(--muted);margin:4px 2px 12px}
+/* A 나눔스퀘어 네오 */
+.f-A{font-family:'NanumSquareNeo',sans-serif}
+.f-A :is(.lead,.card h2,.key,.key-label,.lb,.row strong,.tag,.chip.view,details.quiz summary){font-family:'NanumSquareNeoBold',sans-serif}
+.f-A :is(.card-head .no){font-family:'NanumSquareNeoExtraBold',sans-serif}
+/* B 나눔바른고딕 */
+.f-B{font-family:'NanumBarunGothic',sans-serif}
+.f-B :is(.lead,.card h2,.key,.key-label,.lb,.row strong,.tag,.chip.view,details.quiz summary,.card-head .no){font-family:'NanumBarunGothicBold',sans-serif}
+/* C 마루부리 */
+.f-C{font-family:'MaruBuri',serif}
+.f-C :is(.lead,.card h2,.key,.key-label,.lb,.row strong,.tag,.chip.view,details.quiz summary,.card-head .no){font-family:'MaruBuriBold',serif}
+/* D 조합: 제목·키 포인트·한 줄 결론 = 네오 굵게, 본문 = 바른고딕 */
+.f-D{font-family:'NanumBarunGothic',sans-serif}
+.f-D :is(.lb,.row strong,.tag,.chip.view){font-family:'NanumBarunGothicBold',sans-serif}
+.f-D :is(.lead,.card h2,.key,.key-label){font-family:'NanumSquareNeoBold',sans-serif}
+.f-D :is(.card-head .no){font-family:'NanumSquareNeoExtraBold',sans-serif}
+</style></head><body><main>
+<p class="intro">같은 내용(한 줄 결론 + 03 배민신춘문예 카드)을 글꼴만 바꿔 네 번 보여 줘요. 크기·색은 지금 미리보기와 같아요. 글꼴은 모두 네이버 공식 웹폰트예요.</p>
+<section class="sample f-A"><p class="nametag">A 나눔스퀘어 네오</p><p class="who">전부 나눔스퀘어 네오 (굵은 곳은 Bold)</p>
+<h1 class="lead">다섯 모두 「사 주세요」 대신 손님이 직접 해 볼 일(가기·<wbr>자랑하기·<wbr>쓰기·<wbr>쉬기·<wbr>서약하기)을 내밀었고, 그 행동 수가 곧 성과로 남았어요.</h1>
+<article class="card">
+<div class="card-head"><span class="no">03</span><div><h2>배달의민족 「배민신춘문예」</h2>
+<p class="hook">손님이 쓰는 광고 문구</p>
+</div></div>
+<div class="chips">
+<span class="chip">한국</span>
+<span class="chip">2015~</span>
+<span class="chip view">⑰ 주인공 바꾸기</span>
+<span class="chip view">⑯ 놀이로 바꾸기</span>
+</div>
+<blockquote class="key"><span class="key-label">키 포인트</span>신춘문예라는 진지한 형식에 음식 드립을 얹어, 손님이 배민식 말장난을 직접 짓게 했다.</blockquote>
+<div class="row"><p><span class="lb">결정적 장면</span>음식을 주제로 한 시를 공모하고 총상금으로 통닭 500마리를 걸었다(<a href="https://www.sidae.com/article/2015032513458036790" target="_blank" rel="noopener">시대신문</a>).</p></div>
+<div class="row"><p><span class="lb">왜 통했나</span><span class="tag">해석</span> 말맛 놀이가 유행하던 한국 온라인 문화에서, 브랜드 말투를 손님이 따라 쓰게 만들었다. 공모전의 권위와 치킨 상품의 가벼움이 부딪혀 참여 문턱이 낮았다.</p></div>
+<div class="row"><p><span class="lb">성공의 증거</span>1회 일주일 동안 <strong>17,594개</strong> 작품 응모, 2회는 <strong>약 5만 8천 편</strong>(<a href="https://www.sedaily.com/article/11553784" target="_blank" rel="noopener">서울경제</a>).</p></div>
+<div class="ask"><span class="lb">기억할 질문</span>우리 브랜드 말투를 손님이 흉내 내고 싶게 할 수 있을까?</div>
+</article>
+</section>
+<section class="sample f-B"><p class="nametag">B 나눔바른고딕</p><p class="who">전부 나눔바른고딕 (굵은 곳은 Bold)</p>
+<h1 class="lead">다섯 모두 「사 주세요」 대신 손님이 직접 해 볼 일(가기·<wbr>자랑하기·<wbr>쓰기·<wbr>쉬기·<wbr>서약하기)을 내밀었고, 그 행동 수가 곧 성과로 남았어요.</h1>
+<article class="card">
+<div class="card-head"><span class="no">03</span><div><h2>배달의민족 「배민신춘문예」</h2>
+<p class="hook">손님이 쓰는 광고 문구</p>
+</div></div>
+<div class="chips">
+<span class="chip">한국</span>
+<span class="chip">2015~</span>
+<span class="chip view">⑰ 주인공 바꾸기</span>
+<span class="chip view">⑯ 놀이로 바꾸기</span>
+</div>
+<blockquote class="key"><span class="key-label">키 포인트</span>신춘문예라는 진지한 형식에 음식 드립을 얹어, 손님이 배민식 말장난을 직접 짓게 했다.</blockquote>
+<div class="row"><p><span class="lb">결정적 장면</span>음식을 주제로 한 시를 공모하고 총상금으로 통닭 500마리를 걸었다(<a href="https://www.sidae.com/article/2015032513458036790" target="_blank" rel="noopener">시대신문</a>).</p></div>
+<div class="row"><p><span class="lb">왜 통했나</span><span class="tag">해석</span> 말맛 놀이가 유행하던 한국 온라인 문화에서, 브랜드 말투를 손님이 따라 쓰게 만들었다. 공모전의 권위와 치킨 상품의 가벼움이 부딪혀 참여 문턱이 낮았다.</p></div>
+<div class="row"><p><span class="lb">성공의 증거</span>1회 일주일 동안 <strong>17,594개</strong> 작품 응모, 2회는 <strong>약 5만 8천 편</strong>(<a href="https://www.sedaily.com/article/11553784" target="_blank" rel="noopener">서울경제</a>).</p></div>
+<div class="ask"><span class="lb">기억할 질문</span>우리 브랜드 말투를 손님이 흉내 내고 싶게 할 수 있을까?</div>
+</article>
+</section>
+<section class="sample f-C"><p class="nametag">C 마루부리</p><p class="who">전부 마루부리 (굵은 곳은 Bold)</p>
+<h1 class="lead">다섯 모두 「사 주세요」 대신 손님이 직접 해 볼 일(가기·<wbr>자랑하기·<wbr>쓰기·<wbr>쉬기·<wbr>서약하기)을 내밀었고, 그 행동 수가 곧 성과로 남았어요.</h1>
+<article class="card">
+<div class="card-head"><span class="no">03</span><div><h2>배달의민족 「배민신춘문예」</h2>
+<p class="hook">손님이 쓰는 광고 문구</p>
+</div></div>
+<div class="chips">
+<span class="chip">한국</span>
+<span class="chip">2015~</span>
+<span class="chip view">⑰ 주인공 바꾸기</span>
+<span class="chip view">⑯ 놀이로 바꾸기</span>
+</div>
+<blockquote class="key"><span class="key-label">키 포인트</span>신춘문예라는 진지한 형식에 음식 드립을 얹어, 손님이 배민식 말장난을 직접 짓게 했다.</blockquote>
+<div class="row"><p><span class="lb">결정적 장면</span>음식을 주제로 한 시를 공모하고 총상금으로 통닭 500마리를 걸었다(<a href="https://www.sidae.com/article/2015032513458036790" target="_blank" rel="noopener">시대신문</a>).</p></div>
+<div class="row"><p><span class="lb">왜 통했나</span><span class="tag">해석</span> 말맛 놀이가 유행하던 한국 온라인 문화에서, 브랜드 말투를 손님이 따라 쓰게 만들었다. 공모전의 권위와 치킨 상품의 가벼움이 부딪혀 참여 문턱이 낮았다.</p></div>
+<div class="row"><p><span class="lb">성공의 증거</span>1회 일주일 동안 <strong>17,594개</strong> 작품 응모, 2회는 <strong>약 5만 8천 편</strong>(<a href="https://www.sedaily.com/article/11553784" target="_blank" rel="noopener">서울경제</a>).</p></div>
+<div class="ask"><span class="lb">기억할 질문</span>우리 브랜드 말투를 손님이 흉내 내고 싶게 할 수 있을까?</div>
+</article>
+</section>
+<section class="sample f-D"><p class="nametag">D 조합</p><p class="who">제목·키 포인트·한 줄 결론은 나눔스퀘어 네오 Bold, 본문은 나눔바른고딕</p>
+<h1 class="lead">다섯 모두 「사 주세요」 대신 손님이 직접 해 볼 일(가기·<wbr>자랑하기·<wbr>쓰기·<wbr>쉬기·<wbr>서약하기)을 내밀었고, 그 행동 수가 곧 성과로 남았어요.</h1>
+<article class="card">
+<div class="card-head"><span class="no">03</span><div><h2>배달의민족 「배민신춘문예」</h2>
+<p class="hook">손님이 쓰는 광고 문구</p>
+</div></div>
+<div class="chips">
+<span class="chip">한국</span>
+<span class="chip">2015~</span>
+<span class="chip view">⑰ 주인공 바꾸기</span>
+<span class="chip view">⑯ 놀이로 바꾸기</span>
+</div>
+<blockquote class="key"><span class="key-label">키 포인트</span>신춘문예라는 진지한 형식에 음식 드립을 얹어, 손님이 배민식 말장난을 직접 짓게 했다.</blockquote>
+<div class="row"><p><span class="lb">결정적 장면</span>음식을 주제로 한 시를 공모하고 총상금으로 통닭 500마리를 걸었다(<a href="https://www.sidae.com/article/2015032513458036790" target="_blank" rel="noopener">시대신문</a>).</p></div>
+<div class="row"><p><span class="lb">왜 통했나</span><span class="tag">해석</span> 말맛 놀이가 유행하던 한국 온라인 문화에서, 브랜드 말투를 손님이 따라 쓰게 만들었다. 공모전의 권위와 치킨 상품의 가벼움이 부딪혀 참여 문턱이 낮았다.</p></div>
+<div class="row"><p><span class="lb">성공의 증거</span>1회 일주일 동안 <strong>17,594개</strong> 작품 응모, 2회는 <strong>약 5만 8천 편</strong>(<a href="https://www.sedaily.com/article/11553784" target="_blank" rel="noopener">서울경제</a>).</p></div>
+<div class="ask"><span class="lb">기억할 질문</span>우리 브랜드 말투를 손님이 흉내 내고 싶게 할 수 있을까?</div>
+</article>
+</section>
+</main></body></html>
