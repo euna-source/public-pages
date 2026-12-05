@@ -32,7 +32,7 @@ a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;text-d
 .toc .no{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);font-size:10.5px;min-width:20px}
 .toc .br{font-weight:600}
 .toc .vw{margin-left:auto;font-size:10.5px;color:var(--muted);text-align:right}
-.card{border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;margin:0 0 20px;scroll-margin-top:calc(56px + env(safe-area-inset-top,0px))}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;margin:0 0 20px;scroll-margin-top:calc(48px + env(safe-area-inset-top,0px))}
 .card-head{display:flex;gap:8px;align-items:flex-start;margin:0}
 .card-head .no{font-weight:800;color:var(--accent);font-size:10.5px;line-height:2;font-variant-numeric:tabular-nums}
 .card h2{font-size:15px;line-height:1.35;margin:0;font-weight:700;letter-spacing:-.01em}
@@ -218,15 +218,16 @@ if(l<sl+8||r>sl+w-8){nav.scrollTo({left:Math.max(0,l-(w-a.offsetWidth)/2),behavi
 function set(id){if(id===cur)return;cur=id;links.forEach(function(a){
 var on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);
 if(on){a.setAttribute('aria-current','true');show(a);}else{a.removeAttribute('aria-current');}});}
-function pick(){var line=nav.offsetHeight+window.innerHeight*0.35,id=null;
+function pick(){var line=nav.offsetHeight+8,id=null;
 cards.forEach(function(c){if(c.getBoundingClientRect().top<=line)id=c.id;});
 if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2&&cards.length)id=cards[cards.length-1].id;
 set(id);}
 if('IntersectionObserver' in window){var th=[];for(var i=0;i<=20;i++)th.push(i/20);
 var io=new IntersectionObserver(pick,{threshold:th});cards.forEach(function(c){io.observe(c);});}
-window.addEventListener('scroll',function(){if(!('IntersectionObserver' in window))pick();},{passive:true});
+var raf=0;window.addEventListener('scroll',function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;pick();});},{passive:true});
+window.addEventListener('resize',pick);
 links.forEach(function(a){a.addEventListener('click',function(){set(a.getAttribute('href').slice(1));});});
 pick();
 })();
 </script></body></html>
-<!-- case-daily-build:20261206021755-7864 -->
+<!-- case-daily-build:20261206022234-14306 -->
