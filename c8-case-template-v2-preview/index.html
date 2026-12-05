@@ -32,7 +32,7 @@ a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;text-d
 .toc .no{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);font-size:10.5px;min-width:20px}
 .toc .br{font-weight:600}
 .toc .vw{margin-left:auto;font-size:10.5px;color:var(--muted);text-align:right}
-.card{border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;margin:0 0 20px;scroll-margin-top:60px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;margin:0 0 20px;scroll-margin-top:calc(56px + env(safe-area-inset-top,0px))}
 .card-head{display:flex;gap:8px;align-items:flex-start;margin:0}
 .card-head .no{font-weight:800;color:var(--accent);font-size:10.5px;line-height:2;font-variant-numeric:tabular-nums}
 .card h2{font-size:15px;line-height:1.35;margin:0;font-weight:700;letter-spacing:-.01em}
@@ -59,10 +59,16 @@ details.quiz .key{margin:0 8px 8px}
 .ask .lb{display:block;font-size:9px;line-height:1.35;font-weight:700;color:var(--muted);margin:0 0 2px}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.case-nav{position:sticky;top:0;z-index:20;background:var(--bg);margin:0 -14px 14px;padding:0 14px;
+.case-nav{display:none}
+.js .case-nav{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--bg);margin:0;
+padding:env(safe-area-inset-top,0px) max(8px,calc((100vw - 640px)/2 + 8px),env(safe-area-inset-right,0px)) 0 max(8px,calc((100vw - 640px)/2 + 8px),env(safe-area-inset-left,0px));
 border-bottom:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.06);
 display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;
--webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;
+transform:translateY(-100%);opacity:0;visibility:hidden;
+transition:transform .22s ease,opacity .22s ease,visibility 0s linear .22s}
+.js .case-nav.show{transform:none;opacity:1;visibility:visible;transition:transform .22s ease,opacity .22s ease,visibility 0s}
+@media (prefers-reduced-motion:reduce){.js .case-nav,.js .case-nav.show{transition:none}}
 .case-nav::-webkit-scrollbar{display:none}
 .case-nav a{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 11px;
 text-decoration:none;color:var(--muted);font-size:10.5px;font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px}
@@ -76,7 +82,16 @@ strong{font-weight:700}
 mark{background:#9ff0d4;color:var(--fg);font-weight:700;padding:0 2px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 @media (prefers-color-scheme:dark){mark{background:rgba(94,234,200,.30)}}
 footer{font-size:9px;color:var(--muted);text-align:center;margin-top:16px}
-@media (max-width:559px){main{padding-left:16px;padding-right:16px}.case-nav{margin:0 -16px 0;padding:0 8px}.card{border:0;border-top:10px solid var(--soft);border-radius:0;padding:20px 0 18px;margin:0 -16px 0;padding-left:16px;padding-right:16px}}
+.kicker .issue-link{margin-left:auto;color:var(--accent);font-weight:600;text-decoration:none}
+.issue-nav{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin:20px 0 0;padding:0}
+.issue-nav a{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;
+font-size:12px;font-weight:600;text-decoration:none;color:var(--accent);background:var(--bg)}
+.issue-nav a.all{background:var(--accent-soft);border-color:transparent}
+.week{margin:0 0 20px;padding:14px;border-radius:14px;background:var(--accent-soft)}
+.week h2{font-size:15px;line-height:1.35;margin:0 0 8px;font-weight:700;color:var(--accent)}
+.week ol{margin:0;padding-left:18px;font-size:12px;line-height:1.6}
+.week li{margin:0 0 4px}
+@media (max-width:559px){main{padding-left:16px;padding-right:16px}.card{border:0;border-top:10px solid var(--soft);border-radius:0;padding:20px 0 18px;margin:0 -16px 0;padding-left:16px;padding-right:16px}}
 @media (min-width:700px){main{padding-top:48px}.lead{font-size:22px}.card{padding:20px 22px 18px}}
 </style></head><body><main>
 <header><p class="kicker"><b>마케팅 근력 시험호</b><span>2026-12-05</span></p>
@@ -182,6 +197,15 @@ footer{font-size:9px;color:var(--muted);text-align:center;margin-top:16px}
 </main><script>
 (function(){
 var nav=document.querySelector('.case-nav');if(!nav)return;
+document.documentElement.classList.add('js');
+var toc=document.querySelector('.toc');
+function vis(on){nav.classList.toggle('show',on);if(on){nav.removeAttribute('aria-hidden');}else{nav.setAttribute('aria-hidden','true');}}
+vis(false);
+if(toc&&'IntersectionObserver' in window){
+new IntersectionObserver(function(es){es.forEach(function(e){vis(!e.isIntersecting&&e.boundingClientRect.bottom<=0);});}).observe(toc);
+}else{
+var chk=function(){vis(!toc||toc.getBoundingClientRect().bottom<=0);};window.addEventListener('scroll',chk,{passive:true});chk();
+}
 var links=[].slice.call(nav.querySelectorAll('a'));
 var cards=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}).filter(Boolean);
 var cur=null;
