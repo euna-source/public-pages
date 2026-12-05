@@ -715,8 +715,8 @@
     "slug": "c8-case-template-v2-preview",
     "mode": "main",
     "url": "https://euna-source.github.io/public-pages/c8-case-template-v2-preview/",
-    "last_kind": "new",
-    "last_sha256": "31218784dde02fdc4dfef08435bfaae6aa7f2eb45b83360be2832741a6d67e36",
-    "timestamp": "2026-12-05T15:09:48.485154Z"
+    "last_kind": "redeploy",
+    "last_sha256": "178c10b6e751c763907384d44e2bd716c799f5d51a31ef2ed5b6a3a03277d325",
+    "timestamp": "2026-12-05T16:12:56.967499Z"
   }
 }

@@ -30,7 +30,7 @@ a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;text-d
 .toc .no{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);font-size:14px;min-width:20px}
 .toc .br{font-weight:600}
 .toc .vw{margin-left:auto;font-size:13.5px;color:var(--muted);text-align:right}
-.card{border:1px solid var(--line);border-radius:14px;padding:16px 14px 14px;margin:0 0 14px;scroll-margin-top:12px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px 14px 14px;margin:0 0 14px;scroll-margin-top:60px}
 .card-head{display:flex;gap:8px;align-items:flex-start;margin:0}
 .card-head .no{font-weight:800;color:var(--accent);font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums}
 .card h2{font-size:19px;line-height:1.4;margin:0;font-weight:700;letter-spacing:-.01em}
@@ -55,8 +55,20 @@ details.quiz .key{margin:0 10px 10px}
 .tag{display:inline-block;font-size:11.5px;line-height:1.5;padding:0 6px;margin-right:5px;border-radius:4px;background:var(--tag);color:var(--muted);font-weight:600;vertical-align:1px}
 .ask{margin:12px 0 0;padding:9px 12px;border-radius:10px;background:var(--soft);font-size:15px;line-height:1.55}
 .ask .lb{display:block;font-size:12px;line-height:1.4;font-weight:700;color:var(--muted);margin:0 0 2px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.case-nav{position:sticky;top:0;z-index:20;background:var(--bg);margin:0 -14px 14px;padding:0 14px;
+border-bottom:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.06);
+display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;
+-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+.case-nav::-webkit-scrollbar{display:none}
+.case-nav a{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 11px;
+text-decoration:none;color:var(--muted);font-size:14.5px;font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px}
+.case-nav a .no{font-variant-numeric:tabular-nums;font-weight:800}
+.case-nav a.on{color:var(--accent);border-bottom-color:var(--accent)}
+.case-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 footer{font-size:12.5px;color:var(--muted);text-align:center;margin-top:16px}
-@media (max-width:559px){main{padding-left:16px;padding-right:16px}.card{border:0;border-top:8px solid var(--soft);border-radius:0;padding:18px 0 8px;margin:0 -16px 0;padding-left:16px;padding-right:16px}}
+@media (max-width:559px){main{padding-left:16px;padding-right:16px}.case-nav{margin:0 -16px 0;padding:0 8px}.card{border:0;border-top:8px solid var(--soft);border-radius:0;padding:18px 0 8px;margin:0 -16px 0;padding-left:16px;padding-right:16px}}
 @media (min-width:700px){main{padding-top:48px}.lead{font-size:28px}.card{padding:24px 26px 22px}}
 </style></head><body><main>
 <header><p class="kicker"><b>마케팅 근력 시험호</b><span>2026-12-05</span></p>
@@ -72,6 +84,13 @@ footer{font-size:12.5px;color:var(--muted);text-align:center;margin-top:16px}
 <li><a href="#case-4"><span class="no">04</span><span class="br">REI</span><span class="vw">⑤ 금기 깨기</span></a></li>
 <li><a href="#case-5"><span class="no">05</span><span class="br">팔라우</span><span class="vw">⑲ 의식 만들기</span></a></li>
 </ol></header>
+<nav class="case-nav" aria-label="사례 바로가기">
+<a href="#case-1" data-case="1"><span class="no">1</span><span>버거킹</span></a>
+<a href="#case-2" data-case="2"><span class="no">2</span><span>스포티파이</span></a>
+<a href="#case-3" data-case="3"><span class="no">3</span><span>배달의민족</span></a>
+<a href="#case-4" data-case="4"><span class="no">4</span><span>REI</span></a>
+<a href="#case-5" data-case="5"><span class="no">5</span><span>팔라우</span></a>
+</nav>
 <article class="card" id="case-1">
 <div class="card-head"><span class="no">01</span><div><h2>버거킹 「Whopper Detour」</h2>
 </div></div>
@@ -152,4 +171,25 @@ footer{font-size:12.5px;color:var(--muted);text-align:center;margin-top:16px}
 <div class="ask"><span class="lb">기억할 질문</span>손님이 반드시 거치는 절차를 약속의 순간으로 바꿀 수 있을까?</div>
 </article>
 <footer>마케팅 근력 시험호 · 2026-12-05</footer>
-</main></body></html>
+</main><script>
+(function(){
+var nav=document.querySelector('.case-nav');if(!nav)return;
+var links=[].slice.call(nav.querySelectorAll('a'));
+var cards=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}).filter(Boolean);
+var cur=null;
+function show(a){var l=a.offsetLeft,r=l+a.offsetWidth,sl=nav.scrollLeft,w=nav.clientWidth;
+if(l<sl+8||r>sl+w-8){nav.scrollTo({left:Math.max(0,l-(w-a.offsetWidth)/2),behavior:'smooth'});}}
+function set(id){if(id===cur)return;cur=id;links.forEach(function(a){
+var on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);
+if(on){a.setAttribute('aria-current','true');show(a);}else{a.removeAttribute('aria-current');}});}
+function pick(){var line=nav.offsetHeight+window.innerHeight*0.35,id=null;
+cards.forEach(function(c){if(c.getBoundingClientRect().top<=line)id=c.id;});
+if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2&&cards.length)id=cards[cards.length-1].id;
+set(id);}
+if('IntersectionObserver' in window){var th=[];for(var i=0;i<=20;i++)th.push(i/20);
+var io=new IntersectionObserver(pick,{threshold:th});cards.forEach(function(c){io.observe(c);});}
+window.addEventListener('scroll',function(){if(!('IntersectionObserver' in window))pick();},{passive:true});
+links.forEach(function(a){a.addEventListener('click',function(){set(a.getAttribute('href').slice(1));});});
+pick();
+})();
+</script></body></html>
