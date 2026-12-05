@@ -670,5 +670,13 @@
     "last_kind": "new",
     "last_sha256": "fafdd2641a999d4d5a9d8d634110470095bb28e6200c80d4f0781b4414518041",
     "timestamp": "2026-12-05T06:52:49.680056Z"
+  },
+  "c8-case-daily-plan-v2-261205": {
+    "slug": "c8-case-daily-plan-v2-261205",
+    "mode": "main",
+    "url": "https://euna-source.github.io/public-pages/c8-case-daily-plan-v2-261205/",
+    "last_kind": "new",
+    "last_sha256": "1ec4db2a8b34be8441104917f466447d2cc4794457c5c320156d86ca1a44e843",
+    "timestamp": "2026-12-05T11:25:00.281040Z"
   }
 }
