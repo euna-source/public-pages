@@ -734,5 +734,13 @@
     "last_kind": "redeploy",
     "last_sha256": "9cb561634f69d0aac4adf0a260fa1a619bc1a346a79d235cbcf40fd2a02dccf8",
     "timestamp": "2026-12-05T17:23:40.176670Z"
+  },
+  "c8-case-261206-x": {
+    "slug": "c8-case-261206-x",
+    "mode": "main",
+    "url": "https://euna-source.github.io/public-pages/c8-case-261206-x/",
+    "last_kind": "new",
+    "last_sha256": "14180834e10fcc1746bd7ac1032922d5a51b8a0fb72cd7243de22392d3734e01",
+    "timestamp": "2026-12-06T06:54:05.083121Z"
   }
 }
