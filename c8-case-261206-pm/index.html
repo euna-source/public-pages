@@ -96,7 +96,7 @@ font-size:12px;font-weight:600;text-decoration:none;color:var(--accent);backgrou
 
 .photo{margin:0 0 8px}
 .photo[hidden]{display:none}
-.photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--soft)}
+.photo img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;border-radius:10px;background:#f2f2f2}
 .photo figcaption{font-size:9px;line-height:1.35;color:var(--muted);margin:3px 2px 0}
 .photo figcaption a{color:var(--muted)}
 
@@ -310,4 +310,4 @@ links.forEach(function(a){a.addEventListener('click',function(){set(a.getAttribu
 pick();
 })();
 </script></body></html>
-<!-- case-daily-build:20261206174255-62098 -->
+<!-- case-daily-build:20261206174752-88082 -->
