@@ -1454,5 +1454,13 @@
     "last_kind": "new",
     "last_sha256": "9e2effa2b57d2f56e3c0c13e942147dcfad349165b27f393536ed6d93d707e13",
     "timestamp": "2026-12-07T01:30:30.628970Z"
+  },
+  "c8-case-naming-preview-a": {
+    "slug": "c8-case-naming-preview-a",
+    "mode": "main",
+    "url": "https://euna-source.github.io/public-pages/c8-case-naming-preview-a/",
+    "last_kind": "new",
+    "last_sha256": "6ce26eeedc0553e8631123172f1e70032a6f5b1756db0631c2daca62037ab26a",
+    "timestamp": "2026-12-07T02:59:52.122766Z"
   }
 }
