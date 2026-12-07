@@ -1379,9 +1379,9 @@
     "slug": "kisas-profanity-notice-v01",
     "mode": "main",
     "url": "https://euna-source.github.io/public-pages/kisas-profanity-notice-v01/",
-    "last_kind": "new",
-    "last_sha256": "9b9bb7cf69ce54bf0c71f0ea94e5c735fbfb6401fd065b76360671a164e21893",
-    "timestamp": "2026-12-02T23:37:58.867590Z"
+    "last_kind": "redeploy",
+    "last_sha256": "15bb8c89dec0ec6be54554b4a8041b7b73457c3d355163e5b887c02a2d9375ec",
+    "timestamp": "2026-12-07T00:50:20.392562Z"
   },
   "c8-app-post-261203": {
     "slug": "c8-app-post-261203",
