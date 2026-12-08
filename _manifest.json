@@ -1470,5 +1470,13 @@
     "last_kind": "new",
     "last_sha256": "f22c3e7a49ebf24b8a39d5d21c814725aa91f02b0684faf40b21415989ad8c21",
     "timestamp": "2026-12-07T03:00:00.525410Z"
+  },
+  "c8-app-post-261208": {
+    "slug": "c8-app-post-261208",
+    "mode": "main",
+    "url": "https://euna-source.github.io/public-pages/c8-app-post-261208/",
+    "last_kind": "new",
+    "last_sha256": "321e780b932c5267960f17932b80226ce91a0f1da917a3bb6d61cb7e81eba942",
+    "timestamp": "2026-12-08T01:10:08.015463Z"
   }
 }
