@@ -1486,5 +1486,13 @@
     "last_kind": "new",
     "last_sha256": "7ce05e6c90253bc8acaa0cdb4650148b1be94b7a13b8b2ddd1b795b123a8d5c0",
     "timestamp": "2026-12-09T01:08:53.120268Z"
+  },
+  "kisas-schedule-date-sim": {
+    "slug": "kisas-schedule-date-sim",
+    "mode": "main",
+    "url": "https://euna-source.github.io/public-pages/kisas-schedule-date-sim/",
+    "last_kind": "new",
+    "last_sha256": "2c3aae6d06f526f43b2b3588161d20269b633a6a725cea90ddcee30826a4e3a7",
+    "timestamp": "2026-12-09T09:54:19.020988Z"
   }
 }

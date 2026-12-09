@@ -1,0 +1,293 @@
+/* 서체 — 폴더 안 Pretendard 원본을 건다(맥스 2026-10-14 · 패트릭 §15). 컴퓨터에 Pretendard가 안 깔려 있어도 같은 글꼴.
+   앱 Typography.swift가 400~900을 써서 여섯 벌 다 건다(800·900이 없으면 브라우저가 700을 굵게 흉내 냄). */
+@font-face{font-family:Pretendard;font-weight:400;font-style:normal;font-display:block;src:url("../assets/app/_other/DesignSystem/Pretendard-Regular.otf") format("opentype")}
+@font-face{font-family:Pretendard;font-weight:500;font-style:normal;font-display:block;src:url("../assets/app/_other/DesignSystem/Pretendard-Medium.otf") format("opentype")}
+@font-face{font-family:Pretendard;font-weight:600;font-style:normal;font-display:block;src:url("../assets/app/_other/DesignSystem/Pretendard-SemiBold.otf") format("opentype")}
+@font-face{font-family:Pretendard;font-weight:700;font-style:normal;font-display:block;src:url("../assets/app/_other/DesignSystem/Pretendard-Bold.otf") format("opentype")}
+@font-face{font-family:Pretendard;font-weight:800;font-style:normal;font-display:block;src:url("../assets/app/_other/DesignSystem/Pretendard-ExtraBold.otf") format("opentype")}
+@font-face{font-family:Pretendard;font-weight:900;font-style:normal;font-display:block;src:url("../assets/app/_other/DesignSystem/Pretendard-Black.otf") format("opentype")}
+@font-face{font-family:"TossFace";font-style:normal;font-display:block;src:url("../assets/app/_other/DesignSystem/TossFaceFontMac.ttf") format("truetype")} /* s69 좋아요 이모지 — 앱 DesignSystem에 든 토스페이스(크리스 161252 «토스 이모지») */
+@font-face{font-family:"Ria Sans";font-weight:700;font-style:normal;font-display:block;src:url("../assets/app/_other/DesignSystem/RiaSans-Bold.otf") format("opentype")}
+@font-face{font-family:"Ria Sans";font-weight:800;font-style:normal;font-display:block;src:url("../assets/app/_other/DesignSystem/RiaSans-ExtraBold.otf") format("opentype")}
+@font-face{font-family:Tossface;font-display:block;src:url("../assets/app/_other/DesignSystem/TossFaceFontMac.ttf") format("truetype");unicode-range:U+00A9,U+00AE,U+203C,U+2049,U+2122,U+2139,U+2194-21AA,U+231A-23FF,U+24C2,U+25AA-25FE,U+2600-27BF,U+2934-2935,U+2B05-2B55,U+3030,U+303D,U+3297,U+3299,U+FE0F,U+200D,U+1F000-1FAFF,U+E0020-E007F}
+/* 크리에이터클럽 iOS 디자인 토큰 — 이름 = 앱 코드 이름 그대로.
+   색: DesignSystem/Resources/Colors.xcassets 밝은 판 값이 기본(키사스 화이트톤 2026-11-17 크리스).
+   포인트 색은 쨍한 파랑 #2F5BFF(흰 글자 대비 5.2:1), 진한 쪽 #1F3FD6, 옅은 바탕 #EBF0FF, 어두운 바탕 위 밝은 파랑 #8EA8FF. 초4~중3 대상이라 키사스 블루 #002147(kisas.co.kr)보다 밝게 고름(2026-11-17 크리스 "너무 탁해").
+   사진·영상 위(contentOnMedia*, surfaceMedia*, overlay*)와 토스트 바탕은 어두운 값 그대로.
+   글자: DesignSystem/Sources/Tokens/Typography.swift figmaSpec (크기 · 줄 높이 = 크기×% · 자간 = 크기×%)
+   크기: DesignSystem/Sources/Tokens/LayoutMetrics.swift · 모서리: 공통 토큰 없음(코드 빈도값) */
+:root {
+  --actionDisabledBg: #EBEBEB;
+  --actionDisabledText: #888888;
+  --actionPrimaryBg: #2F5BFF;
+  --actionPrimaryBgHover: #1F3FD6;
+  --actionPrimaryText: #FFFFFF;
+  --actionSecondaryBg: #EBEBEB;
+  --actionSecondaryBgHover: #D9D9D9;
+  --actionSecondaryText: #26304F;
+  --backgroundSecondary: #F5F5F5;
+  --bgBase: #FFFFFF;
+  --bgBase72: rgba(255,255,255,0.72);
+  --bgBase90: rgba(255,255,255,0.9); /* s69 크리스 161376 «좀더 불투명해야겠다 엄지가 안보이네» — 카드 위 좋아요 단추 흰 유리 */
+  --bgBrand: #2F5BFF;
+  --bgBrandSubtle: #EBF0FF;
+  --bgDanger: #FF3333;
+  --bgDangerSubtle: #FEE2E2;
+  --bgElevated: #D9D9D9;
+  --bgNeutral: #444444; /* c8c-swift DesignSystem bgNeutral.colorset 0.267 (밝기 판 따로 없음 · 2026-10-27) */
+  --bgElevated35: rgba(217,217,217,0.35);
+  --bgElevated72: rgba(217,217,217,0.72);
+  --bgInverse: #1B2238;
+  --bgOverlaySubtle: rgba(27,34,56,0.05);
+  --bgRaised: #C8C8C8;
+  --bgSubtle: #EBEBEB;
+  --bgSuccess: #10B981;
+  --bgSuccessSubtle: #D1FAE5;
+  --bgSurface: #F5F5F5;
+  --bgWarning: #EAB308;
+  --bgWarningSubtle: #FEF9C3;
+  --bgWidgetTile: #F0F0F0;
+  --borderBrand: #2F5BFF;
+  --borderDanger: #FF3333;
+  --borderDefault: #D9D9D9;
+  --borderFocus: #2F5BFF;
+  --borderStrong: #C8C8C8;
+  --borderSubtle: #EBEBEB;
+  --bottomsheetDivider: rgba(27,34,56,0.1);
+  --bottomsheetRowBackground: rgba(27,34,56,0.04);
+  --brand200: #C9D5FF;
+  --brand800: #1F3FD6;
+  --contentOnMediaBrand: #8EA8FF;
+  --contentOnMediaCard: #121212;
+  --contentOnMediaPrimary: #F5F5F5;
+  --contentOnMediaPrimary44: rgba(245,245,245,0.44);
+  --contentOnMediaPrimary68: rgba(245,245,245,0.68);
+  --contentOnMediaSecondary: #888888;
+  --contentOnMediaTertiary: #D9D9D9;
+  --dim70: rgba(27,34,56,0.7);
+  --gray200: #D9D9D9;
+  --grayScale33: #3A4462;
+  --iconBrand: #2F5BFF;
+  --iconDisabled: #C8C8C8;
+  --iconInformation: #5B74DA;
+  --iconInverse: #FFFFFF;
+  --iconLike: #DC2626;
+  --iconLoading: #FC5555;
+  --iconPrimary: #3A4462;
+  --iconSecondary: #666666;
+  --lineDefault: #26304F;
+  --lineOverlayDefault: rgba(27,34,56,0.16); /* s59 크리스 161062 «16/10 으로 하자» (옛 0.1) */
+  --lineOverlayStrong: rgba(27,34,56,0.2);
+  --lineOverlaySubtle: rgba(27,34,56,0.10); /* s59 크리스 161062 (옛 0.06) */
+  --overlayDimSoft: rgba(27,34,56,0.4);
+  --overlayDimStrong: rgba(0,0,0,0.6);
+  --overlayGradientTop: rgba(0,0,0,0.7);
+  --primitiveWhite: #FFFFFF;
+  --subBlue: #4F6EF7;
+  --subCoral: #FF5E4A;
+  --subGreen: #12B76A;
+  --subPink: #F25CB0;
+  --subYellow: #E59A00;
+  --surfaceMedia: #000000;
+  --surfaceMedia06: rgba(0,0,0,0.06);
+  --surfaceMedia72: rgba(0,0,0,0.72);
+  --surfaceOnMediaCard: #FFFFFF;
+  --textBrand: #2F5BFF;
+  --textDanger: #DC2626;
+  --textDisabled: #888888;
+  --textInverse: #F5F5F5;
+  --textLink: #2F5BFF;
+  --textPrimary: #26304F;
+  --textSecondary: #444444;
+  --textSuccess: #059669;
+  --textTertiary: #666666;
+  --textWarning: #CA8A04;
+  --textWidgetTile: #1B2238;
+  --toastActionText: #8EA8FF;
+  --toastBorder: rgba(255,255,255,0.1);
+  --toastBorderBrand: #2F5BFF;
+  --toastFailureIcon: #F87171;
+  --toastShadow: rgba(27,34,56,0.4);
+  --toastSuccessIcon: #8EA8FF;
+  --toastSurface: rgba(18,18,18,0.8);
+  --toastSurfaceBrand: #2F5BFF;
+  --uiLine10: rgba(0,0,0,0.1);
+  --uiLine5: rgba(0,0,0,0.05);
+  --vipGoldLight: #FFE793;
+  --vipGoldLight20: rgba(255,231,147,0.2);
+  --vipGoldMedium: #C59F35;
+  --vipGoldShadow: #856409;
+  --vipGoldShadow20: rgba(133,100,9,0.2);
+  --vipTextGoldBase: #E5CD52;
+  --vipTextGoldBright: #FFFBD4;
+  --vipTextGoldDeep: #C0AD47;
+  --vipTextGoldLight: #FFEE92;
+  --vipTextGoldMuted: #EEE19A;
+  --font-displayXxlg: 700 90px/108px Pretendard, -apple-system, sans-serif;
+  --tracking-displayXxlg: -1.8px;
+  --font-displayXlg: 700 40px/48px Pretendard, -apple-system, sans-serif;
+  --tracking-displayXlg: -0.8px;
+  --font-displayXlgExbold: 900 40px/48px Pretendard, -apple-system, sans-serif;
+  --tracking-displayXlgExbold: -0.8px;
+  --font-displayLg: 700 32px/38.4px Pretendard, -apple-system, sans-serif;
+  --tracking-displayLg: -0.64px;
+  --font-displayLgExbold: 800 32px/38.4px Pretendard, -apple-system, sans-serif;
+  --tracking-displayLgExbold: 0px;
+  --font-displayLgBlack: 900 32px/38.4px Pretendard, -apple-system, sans-serif;
+  --tracking-displayLgBlack: -0.32px;
+  --font-displayMd: 700 28px/37.8px Pretendard, -apple-system, sans-serif;
+  --tracking-displayMd: -0.56px;
+  --font-displayMdExbold: 800 28px/37.8px Pretendard, -apple-system, sans-serif;
+  --tracking-displayMdExbold: 0px;
+  --font-displayMdTight: 700 28px/33.6px Pretendard, -apple-system, sans-serif;
+  --tracking-displayMdTight: -0.56px;
+  --font-headingLg: 600 24px/33.6px Pretendard, -apple-system, sans-serif;
+  --tracking-headingLg: -0.48px;
+  --font-headingLgBold22: 700 22px/35.2px Pretendard, -apple-system, sans-serif;
+  --tracking-headingLgBold22: -0.66px;
+  --font-headingLgExbold: 800 24px/28.8px Pretendard, -apple-system, sans-serif;
+  --tracking-headingLgExbold: -0.72px;
+  --font-headingLgTight: 600 24px/28.8px Pretendard, -apple-system, sans-serif;
+  --tracking-headingLgTight: -0.48px;
+  --font-headingMd: 600 20px/28px Pretendard, -apple-system, sans-serif;
+  --tracking-headingMd: -0.4px;
+  --font-headingMdBold: 700 20px/28px Pretendard, -apple-system, sans-serif;
+  --tracking-headingMdBold: -0.4px;
+  --font-bodyLg: 400 18px/27px Pretendard, -apple-system, sans-serif;
+  --tracking-bodyLg: -0.54px;
+  --font-bodyLgBold: 700 18px/27px Pretendard, -apple-system, sans-serif;
+  --tracking-bodyLgBold: -0.54px;
+  --font-bodyMd: 400 16px/24px Pretendard, -apple-system, sans-serif;
+  --tracking-bodyMd: -0.48px;
+  --font-bodyMdBold: 700 16px/24px Pretendard, -apple-system, sans-serif;
+  --tracking-bodyMdBold: -0.48px;
+  --font-bodyMdBoldTight: 700 16px/21.6px Pretendard, -apple-system, sans-serif;
+  --tracking-bodyMdBoldTight: -0.48px;
+  --font-bodySm: 400 14px/21px Pretendard, -apple-system, sans-serif;
+  --tracking-bodySm: -0.42px;
+  --font-bodySmBold: 700 14px/21px Pretendard, -apple-system, sans-serif;
+  --tracking-bodySmBold: -0.28px;
+  --font-bodySmTight: 400 14px/18.2px Pretendard, -apple-system, sans-serif;
+  --tracking-bodySmTight: -0.42px;
+  --font-bodySmTightBold: 700 14px/18.2px Pretendard, -apple-system, sans-serif;
+  --tracking-bodySmTightBold: -0.42px;
+  --font-labelLg: 500 15px/21px Pretendard, -apple-system, sans-serif;
+  --tracking-labelLg: -0.45px;
+  --font-labelMd: 500 13px/18.2px Pretendard, -apple-system, sans-serif;
+  --tracking-labelMd: -0.39px;
+  --font-labelMdBold: 700 13px/20.8px Pretendard, -apple-system, sans-serif;
+  --tracking-labelMdBold: -0.39px;
+  --font-labelMdRegular: 400 13px/20.8px Pretendard, -apple-system, sans-serif;
+  --tracking-labelMdRegular: -0.39px;
+  --font-labelSm: 500 11px/15.95px Pretendard, -apple-system, sans-serif;
+  --tracking-labelSm: -0.33px;
+  --font-labelSmBold: 700 11px/12.1px Pretendard, -apple-system, sans-serif;
+  --tracking-labelSmBold: -0.33px;
+  --font-caption12: 400 12px/19.2px Pretendard, -apple-system, sans-serif;
+  --tracking-caption12: -0.36px;
+  --header-height: 58px; /* LayoutMetrics.swift:28 headerHeight */
+  --header-icon-size: 24px; /* LayoutMetrics.swift:29 headerIconSize */
+  --header-icon-padding: 9px; /* LayoutMetrics.swift:31 headerIconPadding */
+  --header-horizontal-padding: 16px; /* LayoutMetrics.swift:47 headerHorizontalPadding */
+  --header-item-spacing: 8px; /* LayoutMetrics.swift:50 headerItemSpacing */
+  --header-glass-group-inset: 4px; /* LayoutMetrics.swift:53 headerGlassGroupInset */
+  --tab-bar-height: 80px; /* LayoutMetrics.swift:54 tabBarHeight */
+  --search-bar-height: 34px; /* LayoutMetrics.swift:56 searchBarHeight */
+  --profile-card-width: 300px; /* LayoutMetrics.swift:25 profileCardWidth */
+  --profile-card-height: 440px; /* LayoutMetrics.swift:24 profileCardHeight */
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-20: 20px;
+  --radius-24: 24px;
+  --radius-pill: 999px;
+}
+/* 밝은 모드 값(앱이 밝은 화면을 쓰는 곳용 · 기본도 밝은 판이 됨) */
+[data-theme="light"] {
+  --actionDisabledBg: #EBEBEB;
+  --actionDisabledText: #888888;
+  --actionPrimaryBg: #2F5BFF;
+  --actionPrimaryBgHover: #1F3FD6;
+  --actionPrimaryText: #FFFFFF;
+  --actionSecondaryBg: #EBEBEB;
+  --actionSecondaryBgHover: #D9D9D9;
+  --actionSecondaryText: #26304F;
+  --bgBase: #FFFFFF;
+  --bgBase72: rgba(255,255,255,0.72);
+  --bgBase90: rgba(255,255,255,0.9); /* s69 크리스 161376 «좀더 불투명해야겠다 엄지가 안보이네» — 카드 위 좋아요 단추 흰 유리 */
+  --bgBrand: #2F5BFF;
+  --bgBrandSubtle: #EBF0FF;
+  --bgDanger: #FF3333;
+  --bgDangerSubtle: #FEE2E2;
+  --bgElevated: #D9D9D9;
+  --bgNeutral: #444444; /* 앱 색 하나뿐(universal) — 밝은 판도 같은 값 */
+  --bgElevated35: rgba(217,217,217,0.35);
+  --bgElevated72: rgba(217,217,217,0.72);
+  --bgInverse: #1B2238;
+  --bgRaised: #C8C8C8;
+  --bgSubtle: #EBEBEB;
+  --bgSuccess: #10B981;
+  --bgSuccessSubtle: #D1FAE5;
+  --bgSurface: #F5F5F5;
+  --bgWarning: #EAB308;
+  --bgWarningSubtle: #FEF9C3;
+  --borderBrand: #2F5BFF;
+  --borderDanger: #FF3333;
+  --borderDefault: #D9D9D9;
+  --borderFocus: #2F5BFF;
+  --borderStrong: #C8C8C8;
+  --borderSubtle: #EBEBEB;
+  --iconBrand: #2F5BFF;
+  --iconDisabled: #C8C8C8;
+  --iconInverse: #FFFFFF;
+  --iconLike: #DC2626;
+  --iconPrimary: #3A4462;
+  --iconSecondary: #666666;
+  --lineDefault: #26304F;
+  --lineOverlayDefault: rgba(27,34,56,0.16); /* s59 크리스 161062 «16/10 으로 하자» (옛 0.1) */
+  --lineOverlayStrong: rgba(27,34,56,0.2);
+  --lineOverlaySubtle: rgba(27,34,56,0.10); /* s59 크리스 161062 (옛 0.06) */
+  --textBrand: #2F5BFF;
+  --textDanger: #DC2626;
+  --textDisabled: #888888;
+  --textInverse: #F5F5F5;
+  --textLink: #2F5BFF;
+  --textPrimary: #26304F;
+  --textSecondary: #444444;
+  --textSuccess: #059669;
+  --textTertiary: #666666;
+  --textWarning: #CA8A04;
+}
+.t-displayXxlg{font:var(--font-displayXxlg);letter-spacing:var(--tracking-displayXxlg)}
+.t-displayXlg{font:var(--font-displayXlg);letter-spacing:var(--tracking-displayXlg)}
+.t-displayXlgExbold{font:var(--font-displayXlgExbold);letter-spacing:var(--tracking-displayXlgExbold)}
+.t-displayLg{font:var(--font-displayLg);letter-spacing:var(--tracking-displayLg)}
+.t-displayLgExbold{font:var(--font-displayLgExbold);letter-spacing:var(--tracking-displayLgExbold)}
+.t-displayLgBlack{font:var(--font-displayLgBlack);letter-spacing:var(--tracking-displayLgBlack)}
+.t-displayMd{font:var(--font-displayMd);letter-spacing:var(--tracking-displayMd)}
+.t-displayMdExbold{font:var(--font-displayMdExbold);letter-spacing:var(--tracking-displayMdExbold)}
+.t-displayMdTight{font:var(--font-displayMdTight);letter-spacing:var(--tracking-displayMdTight)}
+.t-headingLg{font:var(--font-headingLg);letter-spacing:var(--tracking-headingLg)}
+.t-headingLgBold22{font:var(--font-headingLgBold22);letter-spacing:var(--tracking-headingLgBold22)}
+.t-headingLgExbold{font:var(--font-headingLgExbold);letter-spacing:var(--tracking-headingLgExbold)}
+.t-headingLgTight{font:var(--font-headingLgTight);letter-spacing:var(--tracking-headingLgTight)}
+.t-headingMd{font:var(--font-headingMd);letter-spacing:var(--tracking-headingMd)}
+.t-headingMdBold{font:var(--font-headingMdBold);letter-spacing:var(--tracking-headingMdBold)}
+.t-bodyLg{font:var(--font-bodyLg);letter-spacing:var(--tracking-bodyLg)}
+.t-bodyLgBold{font:var(--font-bodyLgBold);letter-spacing:var(--tracking-bodyLgBold)}
+.t-bodyMd{font:var(--font-bodyMd);letter-spacing:var(--tracking-bodyMd)}
+.t-bodyMdBold{font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold)}
+.t-bodyMdBoldTight{font:var(--font-bodyMdBoldTight);letter-spacing:var(--tracking-bodyMdBoldTight)}
+.t-bodySm{font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm)}
+.t-bodySmBold{font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold)}
+.t-bodySmTight{font:var(--font-bodySmTight);letter-spacing:var(--tracking-bodySmTight)}
+.t-bodySmTightBold{font:var(--font-bodySmTightBold);letter-spacing:var(--tracking-bodySmTightBold)}
+.t-labelLg{font:var(--font-labelLg);letter-spacing:var(--tracking-labelLg)}
+.t-labelMd{font:var(--font-labelMd);letter-spacing:var(--tracking-labelMd)}
+.t-labelMdBold{font:var(--font-labelMdBold);letter-spacing:var(--tracking-labelMdBold)}
+.t-labelMdRegular{font:var(--font-labelMdRegular);letter-spacing:var(--tracking-labelMdRegular)}
+.t-labelSm{font:var(--font-labelSm);letter-spacing:var(--tracking-labelSm)}
+.t-labelSmBold{font:var(--font-labelSmBold);letter-spacing:var(--tracking-labelSmBold)}
+.t-caption12{font:var(--font-caption12);letter-spacing:var(--tracking-caption12)}

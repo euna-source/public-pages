@@ -1,0 +1,698 @@
+/* 크리에이터클럽 iOS — Chatty 탭 부품 (components.css에 없는 것만)
+   이름 = c8-<부품> · 각 부품 위 주석 = 앱 SwiftUI View · 파일:줄 (경로는 Projects/Features/Chatty/Sources/ 기준)
+   값은 tokens.css 변수. 코드가 숫자·색을 직접 쓰면 그대로 쓰고 주석에 적는다. 짐작은 «짐작:»으로 적는다. */
+
+/* 글자 묶음 — 토큰 이름 그대로 */
+.t-bodyLgBold{font:var(--font-bodyLgBold);letter-spacing:var(--tracking-bodyLgBold)}
+.t-bodyMd{font:var(--font-bodyMd);letter-spacing:var(--tracking-bodyMd)}
+.t-bodyMdBold{font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold)}
+.t-bodySm{font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm)}
+.t-labelSm{font:var(--font-labelSm);letter-spacing:var(--tracking-labelSm)}
+/* 유리 캡슐(제목·검색칸) — 같은 짐작 */
+.c8-glass-capsule{height:calc(var(--header-icon-size) + var(--header-icon-padding)*2);border-radius:var(--radius-pill);background:var(--bgBase72);backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);box-shadow:inset 0 .5px 0 rgba(255,255,255,.6),inset 0 0 0 .5px var(--lineOverlayDefault),0 2px 8px rgba(27,34,56,.08)}
+
+/* 목록 자리 제목 — Component/GroupChatSectionHeaderView.swift (bodyLgBold · 위아래 8 · 좌우 16) · 목록이 위에 16을 더함(Lounge/LoungeListView.swift:226) */
+
+/* 묶음방 사진 — Component/GroupChatAvatarView.swift (72 원 · 빈 자리 bgRaised · 테두리 1.2 lineOverlaySubtle) */
+.c8-group-avatar{width:72px;height:72px;flex:none;border-radius:50%;background:var(--bgRaised);box-shadow:inset 0 0 0 1.2px var(--lineOverlaySubtle);object-fit:cover}
+
+/* 방장 왕관 — Component/ChatOwnerCrownView.swift (14) · 알림 끔 종 — Component/ChatMutedBellView.swift (14 · textTertiary) */
+.c8-crown{width:14px;height:14px;flex:none}
+.c8-muted-bell{width:14px;height:14px;flex:none}
+
+/* 끝난 방·지원 상태 배지 — Component/ChatRoomStatusBadgeView.swift (labelSm · 좌우 8 위아래 5 · 모서리 4 · 바탕 textPrimary 20%) */
+.c8-status-badge{display:inline-block;padding:5px 8px;border-radius:var(--radius-4);background:rgba(245,245,245,.2);color:var(--textPrimary);font:var(--font-labelSm);letter-spacing:var(--tracking-labelSm);white-space:nowrap}
+
+/* 참여 중 라운지 줄 — Lounge/Component/LoungeJoinedRowView.swift (높이 104 · 사방 16 · 사이 16 · 제목줄 사이 4 · 오른쪽 열 위 4 · 시간↔배지 12) */
+.c8-lounge-row{position:relative;height:104px;padding:16px;display:flex;align-items:flex-start;gap:16px}
+.c8-lounge-row+.c8-lounge-row::before{content:"";position:absolute;top:0;left:16px;right:16px;height:1px;background:var(--lineOverlaySubtle);pointer-events:none} /* 목록 줄 사이 선(c8-inset-line과 같은 좌우 16) */
+.c8-lounge-row__body{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.c8-lounge-row__title{display:flex;align-items:center;gap:4px;white-space:nowrap;min-width:0}
+.c8-lounge-row__name{font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold);color:var(--textPrimary);overflow:hidden;text-overflow:ellipsis}
+.c8-lounge-row__count{font:var(--font-bodyMd);letter-spacing:var(--tracking-bodyMd);color:var(--textTertiary)}
+.c8-lounge-row__tail{margin-left:4px;padding-top:4px;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.c8-lounge-row__time{height:24px;font:var(--font-labelSm);letter-spacing:var(--tracking-labelSm);color:var(--textTertiary);white-space:nowrap}
+
+/* 추천 라운지 줄 — Lounge/Component/LoungeRecommendRowView.swift (위 16 · 아래 20 · 좌우 16 · 글 묶음 사이 12 · 제목↔소개 4) */
+.c8-lounge-rec{padding:16px;display:flex;align-items:flex-start;gap:16px}
+.c8-lounge-rec__body{flex:1;min-width:0;min-height:72px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.c8-lounge-rec__text{display:flex;flex-direction:column;gap:4px}
+.c8-lounge-rec__name{font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold);color:var(--textPrimary)}
+/* 추천 카드 사이 선 — Lounge/LoungeListView.swift:265 (lineOverlaySubtle · 1 · 좌우 16) */
+.c8-inset-line{height:1px;margin:0 16px;background:var(--lineOverlaySubtle)}
+
+/* 참여자 얼굴 줄 — Component/GroupChatParticipantsView.swift (사이 3.6 · labelSm) + GroupChatAvatarStackView.swift (18 · 겹침 6.3 · 테두리 1 검정 10%) */
+.c8-participants{display:flex;align-items:center;gap:3.6px;font:var(--font-labelSm);letter-spacing:var(--tracking-labelSm);color:var(--textSecondary);white-space:nowrap}
+.c8-participants__stack{display:flex}
+.c8-participants__stack img{width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 1px var(--lineOverlayDefault);position:relative}
+.c8-participants__stack img+img{margin-left:-6.3px}
+
+/* 더보기 줄 — Component/GroupChatMoreRowView.swift (칩 높이 28 · 위아래 12 · 좌우 16 · 선 uiLine5 · 칩 왼 10 오른 4 · labelMd textTertiary · 화살표 18 textSecondary) */
+.c8-more-row{height:52px;padding:12px 16px;display:flex;align-items:center}
+.c8-more-row::before,.c8-more-row::after{content:"";flex:1;height:1px;background:var(--lineOverlaySubtle)}
+.c8-more-row__chip{height:28px;padding:0 4px 0 10px;border-radius:var(--radius-pill);box-shadow:inset 0 0 0 1px var(--lineOverlayDefault);display:flex;align-items:center;font:var(--font-labelMd);letter-spacing:var(--tracking-labelMd);color:var(--textTertiary)}
+.c8-more-row__chip img{width:18px;height:18px}
+
+/* 서버 단추 블록 — Component/ChatHomeButtonView.swift (바깥 16 · 안 좌우 16 위아래 12 · 모서리 8 · bgSurface · 테두리 lineOverlaySubtle · 아이콘 20 iconSecondary · bodyMdBold textSecondary) */
+.c8-home-button{margin:16px;padding:12px 16px;border-radius:var(--radius-8);background:var(--bgSurface);box-shadow:inset 0 0 0 1px var(--lineOverlayDefault);display:flex;align-items:center;justify-content:center;gap:4px;font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold);color:var(--textSecondary)}
+.c8-home-button svg{width:20px;height:20px;color:var(--iconSecondary)}
+
+/* 프로젝트 카드 — Project/Component/ProjectRoomCardView.swift (사방 16 · 사이 12 · 모서리 24 · 바탕 = 서버 색(없으면 bgRaised) · 테두리 1 lineOverlaySubtle
+   그림 72 모서리 12 · 빈 자리 bgSurface · 그림 위 검정 10% · 글 묶음 사이 8) · 카드 사이 8 · 좌우 16 (ProjectRoomListView.swift:92~97) */
+.c8-project-card{margin:0 16px 8px;padding:16px;border-radius:var(--radius-24);background:var(--bgSurface);box-shadow:inset 0 0 0 1px var(--lineOverlayDefault);display:flex;align-items:stretch;gap:12px}
+.c8-project-card:last-of-type{margin-bottom:0}
+.c8-project-card__image{width:72px;height:72px;flex:none;border-radius:var(--radius-12);background:var(--bgSurface);position:relative;overflow:hidden}
+.c8-project-card__image::after{content:"";position:absolute;inset:0;background:rgba(27,34,56,.1)}
+.c8-project-card__info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.c8-project-card__title{font:var(--font-bodyMdBoldTight);letter-spacing:var(--tracking-bodyMdBoldTight);color:var(--textPrimary);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.c8-project-card__title img{width:14px;height:14px;vertical-align:-1px}
+.c8-project-card__message{font:var(--font-bodySmTight);letter-spacing:var(--tracking-bodySmTight);color:var(--textPrimary);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.c8-project-card .c8-participants{color:var(--textPrimary)}
+.c8-project-card__tail{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:12px}
+.c8-project-card__time{font:var(--font-labelSm);letter-spacing:var(--tracking-labelSm);color:var(--textPrimary);white-space:nowrap}
+.c8-project-card__badges{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+
+/* 팀 탭 자리 머리 — Team/ChattyTeamListView.swift 164~175 · 216~228 (높이 40 · 좌우 16 · bodyMdBold · 숫자 50% · 방 자리 위 8) */
+.c8-team-head{height:40px;padding:0 16px;display:flex;align-items:center;gap:4px;font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold);color:var(--textPrimary)}
+.c8-team-head span{opacity:.5}
+.c8-team-head--rooms{margin-top:8px}
+
+/* 팀 초대 요청 줄 — Team/TeamJoinRequestRowView.swift (좌우 16 · 위 12 아래 10 · 바탕 bgSurface · 그림 38 모서리 6.33 위 4 · 그림↔글 18
+   이름 labelMdBold · 소개 labelMdRegular textSecondary · 단추 높이 28 좌우 8 모서리 8 사이 6 위 8 · 선은 글자 시작(56)부터) */
+
+/* 팀 방 줄 — Component/TeamChattyRowView.swift: c8-chat-row 틀에 사진만 모서리 12 · 빈 자리 bgSubtle · 테두리 흰색 6% 1.2 */
+.c8-chat-row__avatar.is-team{border-radius:var(--radius-12);background:var(--bgSubtle);box-shadow:inset 0 0 0 1.2px var(--lineOverlaySubtle)}
+.c8-room-head__title{position:absolute;left:50%;transform:translateX(-50%);max-width:158px;padding:0 14px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.c8-room-head__name{font:var(--font-bodyLgBold);letter-spacing:var(--tracking-bodyLgBold);color:var(--textPrimary);overflow:hidden;text-overflow:ellipsis}
+.c8-room-head__count{font:var(--font-bodyLgBold);letter-spacing:var(--tracking-bodyLgBold);color:var(--textSecondary)}
+
+/* 날짜 구분 — Chat/Components/DateDividerRowView.swift (bodySm · textDisabled · 가운데) · 위 12 아래 6 (ChatRoomView.swift:1455~1457) */
+.c8-date-divider{padding:12px 0 6px;text-align:center;font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textDisabled)}
+
+/* 말풍선 줄 — Chat/ChatBubbleRowView.swift (줄 좌우 12 위아래 2 · 사이 8 · 아래 정렬)
+   말풍선 = bodyMd · 좌우 12 위아래 12 · 모서리 16 · 내 것 bgBrand · 상대 gray200 · 글 textInverse (155~166 · 405~437) */
+.c8-bubble-row{padding:2px 12px;display:flex;align-items:flex-end;gap:8px}
+.c8-bubble-row+.c8-bubble-row{margin-top:6px} /* 말풍선 줄 사이 = LazyVStack(spacing: 6) + 줄 위아래 2 → 10 (ChatInvertedMessageList.swift:417 · ChatBubbleRowView.swift:222) */
+.c8-bubble-row.is-mine{justify-content:flex-end}
+.c8-bubble{min-width:0;padding:12px;border-radius:var(--radius-16);background:var(--bgSubtle);color:var(--textPrimary);font:var(--font-bodyMd);letter-spacing:var(--tracking-bodyMd);word-break:keep-all;overflow-wrap:anywhere}
+.c8-bubble-row.is-mine .c8-bubble{background:var(--bgBrand);color:var(--textInverse)} /* 밝은 판: 상대 말풍선 글 textPrimary · 내 것(파랑 바탕)만 textInverse (2026-11-17) */
+/* 상대 줄 틀 — Chat/Components/ChatPartnerRowLayout.swift (사진 32 · 사이 8 · 이름 bodySmTight textSecondary · 이름↔말풍선 4) */
+.c8-bubble-row__avatar{width:32px;height:32px;flex:none;align-self:flex-start;border-radius:50%}
+.c8-bubble-row__col{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.c8-bubble-row__sender{font:var(--font-bodySmTight);letter-spacing:var(--tracking-bodySmTight);color:var(--textSecondary)}
+.c8-bubble-row__line{display:flex;align-items:flex-end;gap:8px;min-width:0}
+/* 안 읽은 수·시간 — Chat/Components/ChatBubbleSideMetaView.swift (labelSm · 수 textBrand · 시간 textTertiary · 사이 2 · 시간은 묶음 마지막 줄만) */
+.c8-bubble-meta{flex:none;display:flex;flex-direction:column;gap:2px;font:var(--font-labelSm);letter-spacing:var(--tracking-labelSm);color:var(--textTertiary);white-space:nowrap}
+.c8-bubble-row.is-mine .c8-bubble-meta{align-items:flex-end}
+.c8-bubble-meta b{font-weight:inherit;color:var(--textBrand)}
+
+/* 입력 막대 — Chat/ChatInputBarView.swift (막대 좌우 12 위아래 8 · 칸 최소 48 모서리 24 · 안 8 · 사이 4 · 단추 32 · 아이콘 16 · bodyMd)
+   iOS 26은 유리(.glassEffect(.regular) · 322~329) · 짐작: 유리를 반투명 흰색으로 그림 */
+.c8-input-bar{padding:8px 12px}
+.c8-input-bar__field{min-height:48px;padding:8px;border-radius:24px;display:flex;align-items:flex-end;gap:4px;background:var(--bgBase72);backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);box-shadow:inset 0 .5px 0 rgba(255,255,255,.6),inset 0 0 0 .5px var(--lineOverlayDefault),0 2px 8px rgba(27,34,56,.08);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.c8-input-bar__plus{width:32px;height:32px;flex:none;display:grid;place-items:center;color:var(--textPrimary)}
+.c8-input-bar__plus.is-disabled{color:var(--textDisabled)}
+.c8-input-bar__text{flex:1;min-height:32px;display:flex;align-items:center;padding:0 9px;font:var(--font-bodyMd);letter-spacing:var(--tracking-bodyMd);color:var(--textTertiary)}
+.c8-input-bar__send{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--actionDisabledBg);color:var(--textDisabled)}
+.c8-input-bar__send.is-on{background:var(--bgBrand);color:var(--textInverse)}
+
+/* ── 채팅방 메뉴 ── ChatRoomMenu/ChatRoomMenuView.swift */
+/* 메뉴 머리 — 288~321 (높이 40 + 위아래 8 · 좌우 16) */
+.c8-menu-head{height:58px;padding:8px 16px;display:flex;align-items:center;justify-content:space-between}
+/* 덮개 자리 — 140~184 (위아래 64 · 최소 314 · 그림↔글 24 · 제목 bodyMdBold · 설명 bodySmTight textSecondary 폭 280 · 두 줄) */
+.c8-menu-cover{min-height:314px;padding:64px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center}
+.c8-menu-cover__name{font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold);color:var(--textPrimary)}
+/* 덮개 그림 — ChatRoomMenu/Components/ChatRoomMenuCoverView.swift (140 · 테두리 1.77 lineOverlaySubtle · 빈 자리 bgRaised · 라운지·1:1 원 / 프로젝트 모서리 21.2
+   덮개 단추 40 · bgRaised · 테두리 .8 · 원일 때 오른쪽으로 4) */
+.c8-menu-cover__art{position:relative;width:140px;height:140px;border-radius:50%;background:var(--bgRaised);box-shadow:inset 0 0 0 1.77px var(--lineOverlaySubtle)}
+.c8-menu-cover__art.is-project{border-radius:20px}
+.c8-menu-cover__btn{position:absolute;right:-4px;bottom:0;width:40px;height:40px;border-radius:50%;background:var(--bgRaised);box-shadow:inset 0 0 0 .8px var(--lineOverlaySubtle);display:grid;place-items:center;color:var(--iconPrimary)}
+.c8-menu-cover__btn svg{width:24px;height:24px}
+/* 메뉴 카드(보관함·참여자) — ChatRoomMenuLibraryCardView.swift · ChatRoomMenuView.swift 210~261 (모서리 24 · bgRaised · 테두리 1 · 좌우 24 위아래 8 · 카드 사이 16) */
+.c8-menu-card{margin-top:16px;padding:8px 24px;border-radius:var(--radius-24);background:var(--bgSurface);box-shadow:inset 0 0 0 1px var(--lineOverlayDefault)}
+.c8-menu-card__title{padding:8px 0;font:var(--font-bodyLgBold);letter-spacing:var(--tracking-bodyLgBold);color:var(--textPrimary)}
+/* 보관함 줄 — 줄 48 · 아이콘 24(18pt) iconPrimary · 사이 8 · bodyMdBold · 꺾쇠 16 iconSecondary */
+.c8-menu-link{height:48px;display:flex;align-items:center;gap:8px;font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold);color:var(--textPrimary)}
+.c8-menu-link>svg:first-child{width:24px;height:24px;color:var(--iconPrimary)}
+.c8-menu-link>img:first-child{object-position:-9999px 0;background-color:var(--iconPrimary);-webkit-mask:var(--ict,url(../assets/icons/DocumentLines.svg)) center/100% 100% no-repeat;mask:var(--ict,url(../assets/icons/DocumentLines.svg)) center/100% 100% no-repeat} /* s74 크리스 161533 «노트 아이콘색 잘못들어갔어» — 흰 그림(DocumentLines fill white)을 다른 줄 svg와 같은 iconPrimary로 칠함 */
+.c8-menu-link>span{flex:1}
+.c8-menu-link>svg:last-child{width:16px;height:16px;color:var(--iconSecondary)}
+/* 최근 사진 줄 — 67 · 사이 8 · 모서리 8 · 아래 12 · 카드 끝까지 미끄러짐(안쪽 여백 24 유지) */
+.c8-menu-thumbs{margin:0 -24px;padding:0 24px 12px;display:flex;gap:8px;overflow:hidden}
+.c8-menu-thumbs i{width:67px;height:67px;flex:none;border-radius:var(--radius-8);background:var(--bgElevated)}
+/* 참여자 줄 — ChatRoomMenu/Components/ChatRoomMenuMemberRowView.swift (높이 64 · 사진 40 · 사이 12 · 왕관 15 · 이름 bodySmBold · 직업 bodySm textPrimary · 줄 사이 -2 · 선 lineOverlaySubtle) */
+.c8-member-row{height:64px;display:flex;align-items:center;gap:12px;box-shadow:inset 0 -1px 0 var(--lineOverlaySubtle)}
+.c8-member-row:last-child{box-shadow:none}
+.c8-member-row__avatar{position:relative;width:40px;height:40px;flex:none}
+.c8-member-row__avatar>img:first-child{width:40px;height:40px;border-radius:50%}
+.c8-member-row__avatar>.c8-crown{position:absolute;right:0;bottom:0;width:15px;height:15px}
+.c8-member-row__text{flex:1;min-width:0;display:flex;flex-direction:column;gap:0}
+.c8-member-row__name{font:var(--font-bodySmTightBold);letter-spacing:var(--tracking-bodySmTightBold);color:var(--textPrimary)} /* 사람 줄 이름 14/700 Tight — 유실장 s57 판정 1 */
+.c8-member-row__job{font:var(--font-labelMdRegular);letter-spacing:var(--tracking-labelMdRegular);color:var(--textSecondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 내보내기 — 좌우 16 위아래 8 · bodySmTightBold · 바탕 textTertiary */
+.c8-member-row__kick{padding:8px 16px;border-radius:var(--radius-pill);background:var(--bgSubtle);color:var(--textPrimary);font:var(--font-bodySmTightBold);font-weight:600;letter-spacing:var(--tracking-bodySmTightBold);white-space:nowrap}
+
+/* ── 새 채팅 ── NewChat/NewChatView.swift */
+/* 받는사람 칸 — 111~156 (머리 사이 12 · 칸 높이 42 · 좌우 11 · 사이 8 · bodySm · 이름표 textTertiary) */
+.c8-recipient-field{flex:1;padding:0 11px;display:flex;align-items:center;gap:8px;font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textPrimary)}
+.c8-recipient-field__label{color:var(--textTertiary)}
+.c8-recipient-field__caret{width:2px;height:18px;margin-left:-6px;background:var(--textBrand)} /* 짐작: 깜빡이는 커서(시스템) 색 */
+/* 받는사람 줄 — NewChat/NewChatRecipientRowView.swift (높이 52 · 사진 40 · 사이 16 · 이름 labelMdBold · 아래줄 labelMdRegular textSecondary · 점 caption12 · 사이 2 · 글 칸 아래 선) */
+.c8-recipient-row{height:52px;display:flex;align-items:flex-start;gap:16px}
+.c8-recipient-row>img{width:40px;height:40px;border-radius:50%;flex:none}
+.c8-recipient-row__text{flex:1;min-width:0;height:100%;box-shadow:inset 0 -1px 0 var(--lineOverlaySubtle)}
+.c8-recipient-row__name{font:var(--font-labelMdBold);letter-spacing:var(--tracking-labelMdBold);color:var(--textPrimary)}
+.c8-recipient-row__sub{display:flex;gap:2px;font:var(--font-labelMdRegular);letter-spacing:var(--tracking-labelMdRegular);color:var(--textSecondary)}
+.c8-recipient-row__sub i{font:var(--font-caption12);font-style:normal}
+
+/* ── 알림 센터 ── View/AlarmCenterView.swift: 몸통은 웹 화면(StaticURL.Web.myNotification) — 앱 코드에 없음 */
+.c8-web-slot{position:absolute;left:16px;right:16px;top:121px;bottom:24px;border:1px dashed var(--borderStrong);border-radius:var(--radius-16);display:grid;place-items:center;text-align:center;padding:24px;font:var(--font-labelMdRegular);letter-spacing:var(--tracking-labelMdRegular);color:var(--textTertiary)}
+
+/* ══ 2026-10-11 추가 — 연락처 · 라운지 만들기 · 지원자 · 보관함 · 사진 보기 · 네트워크 둘러보기 ══ */
+/* 머리 제목 큰 글자(bodyLgBold) — 연락처 ContactView.swift(Projects/Features/Contact) header · NetworkBrowse/NetworkBrowseView.swift:112~115 */
+/* 머리 오른쪽 글자 단추 — ChatLibrary/ChatLibraryView.swift:238~240 (bodyMdBoldTight · textPrimary · 막힘 textTertiary) */
+.c8-nav__text-btn{position:relative;font:var(--font-bodyMdBoldTight);letter-spacing:var(--tracking-bodyMdBoldTight);color:var(--textPrimary)}
+
+/* ── 연락처(인맥 관리) ── 경로 앞머리 Projects/Features/Contact/Sources/ */
+/* 칩 줄 — View/ContactView.swift tabs (높이 52 · 사이 4 · 좌우 12 · 위 8 · 아래 12 · 그림자 검정 20% 반경 3)
+   칩 = chipItem (labelMdBold · 좌우 12 위아래 6 · 알약 · 고름 흰색(.white) 바탕 textInverse / 아님 bgSubtle 바탕 흰 글자) · 글자↔숫자 4 */
+/* 자리 머리 — Component/List/FirstConnection/Contact/FirstConnectionRequestsListView.swift(높이 40 · 좌우 16) · FirstConnectUserListView.swift(위아래 8 + 아래 6)
+   bodyMdBoldTight 흰색 · 숫자 흰색 50% · 사이 4 */
+.c8-contact-head{height:40px;padding:0 16px;display:flex;align-items:center;gap:4px}
+.c8-contact-head span{color:var(--textTertiary)}
+.c8-contact-head--list{height:auto;padding:8px 16px 14px}
+/* 사람 줄 — Component/UserRow/BaseUserRowView.swift · FirstRelationRequestRowView.swift
+   좌우 16 · 사진 40 + 오른쪽 16 · 글 칸 위 12 아래 10 · 아래 선 흰색 5% 1 · 이름 labelMdBold · 아래줄 labelMdRegular textSecondary(이름·직업 사이 «·» 사이 1)
+   요청 줄 = 바탕 bgSurface · 이름↔단추 최소 20 · 마지막 줄 선 없음 */
+.c8-contact-row.is-request{background:var(--bgSurface)}
+.c8-contact-row.is-request .c8-contact-row__main{gap:20px}
+.c8-contact-row.no-line .c8-contact-row__main{box-shadow:none}
+.c8-contact-row__main,.c8-contact-row__main{min-height:64px;box-sizing:border-box} /* 사람 줄 높이 64 — 유실장 s57 판정 1·2 */
+.c8-contact-row .c8-bdg-b{margin-top:-1.735px;margin-bottom:-1.735px} /* 파란 배지(21.67)가 이름 줄(18.2)을 늘리지 않게 · 세로 가운데 · 위아래 1.7씩 넘침 — 유실장 157571 */
+.c8-contact-row__name{font:var(--font-bodySmTightBold);letter-spacing:var(--tracking-bodySmTightBold);color:var(--textPrimary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c8-contact-row__sub{display:flex;gap:1px;font:var(--font-labelMdRegular);letter-spacing:var(--tracking-labelMdRegular);color:var(--textSecondary);white-space:nowrap;overflow:hidden}
+.c8-contact-row__tail{flex:none;display:flex;align-items:center;gap:8px}
+.c8-contact-row__tail>img{width:20px;height:20px}
+.c8-contact-row__tail>img[src*="config_dot_white"],.c8-contact-row__main>img[src*="config_dot_white"]{filter:none;background-color:var(--ict-c,transparent);object-position:var(--ict-p,50% 50%);-webkit-mask:var(--ict,none) center/100% 100% no-repeat;mask:var(--ict,none) center/100% 100% no-repeat} /* 밝은 판: 목록 줄 더보기(점 세 개) 흰 그림을 iconPrimary로 */
+/* 노크하기·채팅하기 — Component/UserRow/NormalUserRowView.swift (labelMd textSecondary · 좌우 12 위아래 4 · 모서리 4 · 선 lineOverlayDefault 1) */
+.c8-contact-cta{padding:4px 12px;border-radius:var(--radius-4);box-shadow:inset 0 0 0 1px var(--lineOverlayDefault);font:var(--font-labelMd);letter-spacing:var(--tracking-labelMd);color:var(--textSecondary);white-space:nowrap}
+/* 수락·삭제 — FirstRelationRequestRowView.swift (높이 28 · 좌우 8 · 모서리 8 · labelMdBold · 사이 6 · 수락 bgBrand/textInverse · 삭제 bgSubtle/흰색) */
+.c8-contact-btns{flex:none;display:flex;gap:6px}
+.c8-contact-btn{height:28px;padding:0 8px;border-radius:var(--radius-8);background:var(--bgSubtle);color:var(--textPrimary);font:var(--font-labelMdBold);letter-spacing:var(--tracking-labelMdBold);line-height:28px}
+.c8-contact-btn.is-accept{background:var(--bgBrand);color:var(--textInverse)}
+/* 더보기 줄 — Component/UserRow/MoreRowView.swift (위아래 8 · 사이 10 · 선 uiLine10 · labelMdRegular 흰색 · 글↔화살표 3 · down_arrow_20) */
+.c8-contact-more{padding:8px 0;display:flex;align-items:center;gap:10px}
+.c8-contact-more::before,.c8-contact-more::after{content:"";flex:1;height:1px;background:var(--lineOverlaySubtle)}
+.c8-contact-more span{display:flex;align-items:center;gap:3px;font:var(--font-labelMdRegular);letter-spacing:var(--tracking-labelMdRegular);color:var(--textPrimary);white-space:nowrap}
+.c8-contact-more img{width:20px;height:20px}
+
+/* ── 라운지 만들기 ── LoungeCompose/ */
+/* 덮개 — Components/LoungeComposeCoverView.swift (140 원 · 빈 자리 bgRaised · 테두리 2.33 lineOverlaySubtle
+   배지 40 · 테두리 .8 lineOverlaySubtle · 카메라 = 오른쪽 아래 bgRaised 100% · 새로고침 = 왼쪽 아래 bgRaised 50% · 아이콘 24 iconPrimary) */
+.c8-compose-cover{position:relative;width:140px;height:140px;margin:0 auto;border-radius:50%;background:var(--bgRaised);box-shadow:inset 0 0 0 2.33px var(--lineOverlaySubtle)}
+.c8-compose-cover__badge{position:absolute;bottom:0;width:40px;height:40px;border-radius:50%;background:var(--bgRaised);box-shadow:inset 0 0 0 .8px var(--lineOverlaySubtle);display:grid;place-items:center;color:var(--iconPrimary)}
+.c8-compose-cover__badge.is-camera{right:0}
+.c8-compose-cover__badge.is-refresh{left:0;background:rgba(200,200,200,.5)} /* bgRaised 50% (:79 refreshPlateOpacity) */
+.c8-compose-cover__badge img{width:24px;height:24px}
+.c8-compose-cover__badge svg{width:18.31px}
+/* 입력 상자 — Components/LoungeComposeFieldView.swift (한 줄 높이 52 · 모서리 12 · bgRaised · 왼 13 오른 15 · bodyMd · 안내 글 textSecondary
+   여러 줄 = 높이 131 · 위 14 · 글자 수 labelMdRegular textSecondary 오른쪽 아래 15/15) */
+.c8-compose-field{position:relative;height:52px;padding:0 15px 0 13px;border-radius:var(--radius-12);background:var(--bgSurface);display:flex;align-items:center;gap:8px;font:var(--font-bodyMd);letter-spacing:var(--tracking-bodyMd);color:var(--textSecondary)}
+.c8-compose-field>span:first-child{flex:1;min-width:0}
+.c8-compose-field.is-multi{height:131px;padding-top:14px;align-items:flex-start;white-space:pre-line}
+.c8-compose-field__count{flex:none;font:var(--font-labelMdRegular);letter-spacing:var(--tracking-labelMdRegular);color:var(--textSecondary)}
+.c8-compose-field.is-multi .c8-compose-field__count{position:absolute;right:15px;bottom:15px}
+/* 안내 — LoungeComposeView.swift:153~165 (제목 bodyMdBold textPrimary · 사이 8 · 본문 bodySm textSecondary) */
+.c8-compose-notice{display:flex;flex-direction:column;gap:8px}
+.c8-compose-notice b{font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold);color:var(--textPrimary)}
+.c8-compose-notice p{white-space:pre-line;font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textSecondary)}
+/* 큰 알약 단추 — UIComponents ActionButtonView .capsuleProminent (ActionButtonView.swift:110~117 · 높이 60 · 알약 · 18 굵게 · 자간 −0.3)
+   색 = ActionButtonStyle.swift:18~46 · primary bgBrand/textInverse · disable bgSubtle 95% / 흰색 30% */
+.c8-btn-prominent{height:60px;border-radius:var(--radius-pill);display:flex;align-items:center;justify-content:center;background:var(--bgBrand);color:var(--textInverse);font-family:Pretendard,-apple-system,sans-serif;font-weight:700;font-size:18px;letter-spacing:-.3px}
+.c8-btn-prominent.is-disabled{background:var(--actionDisabledBg);color:var(--actionDisabledText)} /* 큰 알약 60 끔 = 토큰(유실장 157858) */
+
+/* ── 지원자 리스트 ── ChatRoomApplicants/ */
+/* 카드 — ChatRoomApplicantListView.swift:96~130 (바깥 좌우 16 위아래 16 · 안 좌우 24 위아래 8 · 모서리 24 · bgRaised · 선 1 lineOverlaySubtle) */
+.c8-applicant-card{margin:16px;padding:8px 24px;border-radius:var(--radius-24);background:var(--bgSurface);box-shadow:inset 0 0 0 1px var(--lineOverlayDefault)}
+/* 지원자 줄 — Components/ChatRoomApplicantRowView.swift (위아래 16 · 사진 40 · 사이 12 · 이름 bodySmBold · 직업 bodySm textPrimary · 줄 사이 −2
+   배지 bodySmTightBold 좌우 16 위아래 8 알약 사이 4 · 거절 bgBase/textSecondary · 수락 actionPrimaryBg/actionPrimaryText · 프로필↔메시지 12 · 메시지 bodySm textSecondary) */
+.c8-applicant{padding:16px 0;display:flex;flex-direction:column;gap:12px}
+.c8-applicant+.c8-applicant{box-shadow:inset 0 1px 0 var(--lineOverlaySubtle)} /* 지원자 줄 사이 선 · 크리스 2026-10-19 «여기 사이 라인 좀» · 앱 지원자 리스트와 클래스 리더 멤버 목록 같이 */
+.c8-applicant__top{display:flex;align-items:center;gap:12px}
+.c8-applicant__who{flex:1;min-width:0;display:flex;flex-direction:column}
+.c8-applicant__name{margin-bottom:-2px;font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold);color:var(--textPrimary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c8-applicant__job{font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textPrimary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c8-applicant__badges{flex:none;display:flex;gap:4px}
+.c8-applicant__badge{padding:8px 16px;border-radius:var(--radius-pill);background:var(--bgBase);color:var(--textSecondary);font:var(--font-bodySmTightBold);letter-spacing:var(--tracking-bodySmTightBold);white-space:nowrap}
+.c8-applicant__badge.is-accept{background:var(--actionPrimaryBg);color:var(--actionPrimaryText)}
+.c8-applicant__msg{font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textSecondary)}
+
+/* ── 보관함 ── ChatLibrary/ */
+/* 밑줄 탭 — UIComponents/Sources/Component/TabBar/UnderlineTabBarView.swift (높이 40 · 같은 폭 · bodySmBold · 고름 textPrimary / 아님 textTertiary
+   바닥 선 1 lineOverlaySubtle · 고른 탭 밑줄 2 lineDefault) */
+.c8-underline-tabs{height:40px;display:flex}
+.c8-underline-tabs>span{flex:1;display:flex;align-items:center;justify-content:center;font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold);color:var(--textTertiary);box-shadow:inset 0 -1px 0 var(--lineOverlaySubtle)}
+.c8-underline-tabs>span.is-selected{color:var(--textPrimary);box-shadow:inset 0 -2px 0 var(--lineDefault)}
+/* 날짜 묶음 — ChatLibraryView.swift:146~202 (사방 16 · 묶음 사이 16 · 날짜 bodySm textSecondary) */
+.c8-library{padding:16px;display:flex;flex-direction:column;gap:16px}
+.c8-library__day{font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textSecondary)}
+/* 사진·동영상 격자 — Components/ChatLibraryMediaGridView.swift (3열 · 사이 8 · 모서리 8 · 정사각 · 빈 자리 bgElevated
+   여러 장 = square.on.square.fill 14 iconPrimary 오른쪽 아래 8 · 동영상 = Chat/Components/ChatMediaDurationBadgeView.swift labelSm textPrimary 좌우 8 위아래 2 알약 bgBase72 오른쪽 아래 8) */
+.c8-media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.c8-media-grid>i{position:relative;aspect-ratio:1;border-radius:var(--radius-8);background:var(--bgElevated)}
+.c8-media-grid__multi{position:absolute;right:8px;bottom:8px;width:14px;height:14px;color:var(--iconPrimary)}
+.c8-media-grid__time{position:absolute;right:8px;bottom:8px;padding:2px 8px;border-radius:var(--radius-pill);background:var(--bgBase72);font:var(--font-labelSm);font-style:normal;letter-spacing:var(--tracking-labelSm);color:var(--textPrimary)}
+
+/* ── 사진·영상 보기 ── ChatMediaViewer/ChatMediaViewerView.swift */
+/* 바탕 검정(Color.black · :159) */
+.c8-phone.is-viewer{background:var(--bgBase)} /* 전체 화면 미디어 바탕 하나 = bgBase(유실장 s57 새 틀 판정) */
+/* 가운데 글 — :216~245 (보낸 사람 bodyMdBold textPrimary · 사이 2 · 날짜 bodySm textSecondary + chevron.right 11 semibold · 사이 2 · 좌우 비움 42+16) */
+.c8-viewer-title{position:absolute;left:58px;right:58px;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;pointer-events:none}
+.c8-viewer-title b{font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold);color:var(--textPrimary);white-space:nowrap}
+.c8-viewer-title span{display:flex;align-items:center;gap:2px;font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textSecondary);white-space:nowrap}
+.c8-viewer-title svg{width:7px;height:11px}
+/* 묶음 썸네일 줄 — :382~426 (위아래 16 · 바탕 bgBase72 · 좌우 16 · 48 · 모서리 6 · 사이 6 · 고른 장 테두리 2 iconPrimary · 나머지 50%) */
+.c8-viewer-strip{position:absolute;left:0;right:0;padding:16px;display:flex;gap:6px;background:var(--bgBase72);overflow:hidden}
+.c8-viewer-strip i{width:48px;height:48px;flex:none;border-radius:var(--radius-6);background:var(--bgElevated);opacity:.5}
+.c8-viewer-strip i.is-selected{opacity:1;box-shadow:inset 0 0 0 2px var(--iconPrimary)}
+
+/* ── 네트워크 둘러보기 ── NetworkBrowse/NetworkBrowseView.swift: 웹(StaticURL.Web.discoveryNetwork)이 화면 전체에 깔리고 머리만 그 위에 얹힘 */
+.c8-web-slot--full{top:8px;bottom:8px;left:8px;right:8px}
+.c8-overlay-head{position:absolute;left:0;right:0;top:47px;z-index:1}
+
+/* ══ 2026-10-11 추가 — 불러오기 실패 · 연락처 빈 화면 · 연락처 검색 결과 · 팀 시트 · 노크 초안 ══ */
+
+/* 불러오기 실패 — Component/ChattyLoadFailureView.swift:16~33 (사이 16 · 문구 bodyMdBold textPrimary · 다시 시도 bodySmBold actionPrimaryText · 좌우 16 위아래 8 · 알약 actionPrimaryBg) */
+.c8-load-failure{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.c8-load-failure b{font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold);color:var(--textPrimary)}
+.c8-load-failure span{padding:8px 16px;border-radius:var(--radius-pill);background:var(--actionPrimaryBg);color:var(--actionPrimaryText);font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold)}
+
+/* 연락처 빈 화면 — Projects/Features/Contact/Sources/Component/List/EmptyCase/ContactsEmptyCaseView.swift:34~75
+   남은 높이 가운데에서 위로 45 · 제목 bodyMdBold 흰색(.white) · 설명 bodySm textSecondary · 단추 위 12 */
+.c8-contact-empty{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.c8-contact-empty>div{display:flex;flex-direction:column;align-items:center;transform:translateY(-45px)}
+.c8-contact-empty b{font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold);color:var(--textPrimary)} /* 빈 상태 하나(유실장 s57 157611) */
+.c8-contact-empty p{margin-top:4px;font:var(--font-labelMdRegular);letter-spacing:var(--tracking-labelMdRegular);color:var(--textSecondary)}
+.c8-contact-empty .c8-pill-button{margin-top:12px} /* 빈 상태 하나(유실장 s57 157611) */
+/* 고르기 단추(보통 상태) — UIComponents/Sources/Component/ColorableOptionButtonView.swift:75~89 (bodySmBold · 좌우 12.5 위아래 6.5 · 모서리 30)
+   빈 화면은 보통 상태 = textPrimary · bgSubtle (ButtonColors 기본값 33~34) */
+.c8-option-btn{margin-top:12px;padding:6.5px 12.5px;border-radius:32px;background:var(--bgSubtle);color:var(--textPrimary);font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold)}
+
+/* 연락처 검색칸(펼침) — View/ContactView.swift:382~453 (돋보기 24 iconPrimary · 사이 6 · 좌우 12 · 높이 42 · 뒤로 단추 옆 전체 폭 · bodySmTight · 안내 글 textTertiary)
+   표면 = 유리(HELPERS 21번 값 · c8-glass-capsule) */
+.c8-contact-search{flex:1;min-width:0;padding:0 12px;display:flex;align-items:center;gap:6px;font:var(--font-bodySmTight);letter-spacing:var(--tracking-bodySmTight);color:var(--textPrimary)}
+.c8-contact-search>img{width:24px;height:24px;flex:none}
+.c8-contact-search.is-empty>span{color:var(--textTertiary)}
+
+/* 팀 줄 — Component/UserRow/TeamContactRowView.swift:23~111
+   좌우 16 · 그림 38 모서리 6.33(38/6) 빈 자리 bgSubtle · 그림↔글 18 · 글 칸 위 12 아래 10 · 아래 선 흰색 5% 1 · 글↔점 8
+   TEAM 배지 labelSmBold actionPrimaryText · bgBrand · 높이 16 · 좌우 4 · 모서리 4 · 배지↔이름 4 · 이름 labelMdBold textPrimary · 소개 labelMdRegular textSecondary */
+.c8-team-row__img{width:40px;height:40px;flex:none;margin-right:12px;border-radius:6px;background:var(--bgSubtle)}
+.c8-team-row__name{display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;font:var(--font-bodySmTightBold);letter-spacing:var(--tracking-bodySmTightBold);color:var(--textPrimary)}
+.c8-team-row__badge{flex:none;height:16px;padding:0 4px;border-radius:var(--radius-4);background:var(--bgBrand);display:inline-flex;align-items:center;font:var(--font-labelSmBold);letter-spacing:var(--tracking-labelSmBold);color:var(--actionPrimaryText)}
+.c8-team-row__intro{font:var(--font-labelMdRegular);letter-spacing:var(--tracking-labelMdRegular);color:var(--textSecondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c8-contact-row__main>img{width:20px;height:20px;flex:none}
+
+/* 시트(.fit) — UIComponents Modal/ModalStyle.swift:33~47 + Modal.swift:228~245 값(my.css c8-sheet와 같은 값 · 이 탭 파일로 옮겨 씀)
+   iOS 26 시스템 유리 시트(Modal.swift:229~233 · 바탕·모서리 지정 없음) — 바탕·테두리는 c8-sheet·c8-disc-sheet와 같은 유리 값(유리 = 짐작) · 2026-11-02 꽉 찬 bgSurface + 테두리 bgRaised 1.5(iOS 26 미만 값)에서 바꿈 */
+.c8-csheet-dim{position:absolute;inset:0;background:var(--overlayDimSoft);z-index:30} /* 짐작: 시스템 시트 뒤 어둡게 */
+.c8-csheet{position:absolute;left:8px;right:8px;bottom:8px;z-index:31;padding-bottom:40px;border-radius:38px;background:rgba(245,245,245,.86);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);box-shadow:inset 0 .5px 0 rgba(255,255,255,.2),inset 0 0 0 .5px rgba(255,255,255,.08)}
+.c8-csheet img:is([src*="_textPrimary"],[src*="_iconPrimary"],[src*="noti_bell_"],[src*="first_connection_request"],[src*="follow_icon_26"],[src*="chatty@3x.png"],[src*="attachment_camera"],[src*="attachment_photo"],[src*="save_inactive@3x.png"],[src*="trash_24_white"],[src*="down_arrow_20@3x.png"],[src*="radio_inactive"],[src*="radio_off_20"],[src*="DocumentLines.svg"],[src*="back_arrow_24.svg"]){filter:none;background-color:var(--ict-c,transparent);object-position:var(--ict-p,50% 50%);-webkit-mask:var(--ict,none) center/100% 100% no-repeat;mask:var(--ict,none) center/100% 100% no-repeat} /* 밝은 유리 시트: 흰 아이콘을 읽히게 */
+.c8-csheet>.c8-sheet__grabber{background:rgba(27,34,56,.15)}
+/* 팀 시트 묶음 — Component/Team/ContactTeamBottomSheetView.swift:86~141 (안 좌우 13 · 모서리 16 · bottomsheetRowBackground · 바깥 좌우 12 · 첫 묶음 위 22 · 신고 묶음 위 8) */
+.c8-csheet__group{margin:22px 12px 0;border-radius:var(--radius-16);background:var(--primitiveWhite)} /* 줄 사이 선이 묶음 끝까지 가게 안 좌우 13을 묶음에서 줄로 옮김(다른 시트 c8-disc-actmenu·c8-attach-group·c8-sheet__group과 같게 · 앱 CommonMemberBottomSheetView는 묶음 안 13이라 선이 안쪽에서 끝남 · 2026-11-02) */ /* s72 크리스 161528 «버튼시트 통일» — 묶음 바탕 흰 카드(c8-disc-actmenu__card와 같게) */
+.c8-csheet__group+.c8-csheet__group{margin-top:8px}
+/* 시트 줄 — ContactTeamBottomSheetView.actionRow 179~202 (높이 45 · 아이콘↔글 9 · bodySmBold · 선 1 bottomsheetDivider · 색 BottomSheetActionColor: textPrimary · brand=textBrand · primaryRed=textDanger) */
+.c8-csheet-row{height:45px;padding:0 13px;display:flex;align-items:center;gap:9px;font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold);color:var(--textPrimary)}
+.c8-csheet-row.has-line{box-shadow:inset 0 -1px 0 var(--lineOverlaySubtle)} /* 유리 위 은은한 선(흰 6%) · 공통 더보기 메뉴(c8-disc-actmenu__line)·첨부 시트(c8-attach-line)와 같음 · 원래 bottomsheetDivider 10% · 2026-11-02 */
+.c8-csheet-row.is-brand{color:var(--textBrand)}
+.c8-csheet-row.is-danger{color:var(--textDanger)}
+.c8-csheet-row img{width:26px;height:26px;flex:none} /* 짐작: 그림 원래 크기(26pt 이름) */
+
+/* 노크 초안 — NewChat/NewChatKnockDraftView.swift:48~73
+   머리 = ChatRoomHeaderView(상대 · 메뉴 없음 → 오른쪽 42 빈 자리) · 안내 높이 52 bodyMdBold textPrimary 가운데 · 유리 켜짐이면 바탕 없음(아니면 bgSurface) */
+.c8-knock-notice{height:52px;display:flex;align-items:center;justify-content:center;font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold);color:var(--textPrimary)}
+/* 상대 제목 사진 — ChatRoomHeaderView.swift:260~262 + UIComponents/Component/User/UserCircleView.swift (26 · 테두리 흰색 10% 1 · 빈 자리 Profile_Img) */
+.c8-room-head__avatar{width:26px;height:26px;flex:none;border-radius:50%;background:center/cover url(../assets/icons/Profile_Img@3x.png);box-shadow:inset 0 0 0 1px var(--lineOverlayDefault)}
+.c8-room-head__slot{width:42px;height:42px;flex:none}
+/* ══ 2026-10-11 추가 — 서버 배너 · 지원자 배너 · 사진 말풍선 · 메뉴 지원자 단추 · 만들기 메뉴 ══ */
+/* 서버 생성 유도 배너 — Component/ChatHomeBannerView.swift:25~135 (바깥 16 · 높이 = 서버 값 · 모서리 = 서버 값(반지름 ≥ 높이/2 이면 알약)
+   · 배경 = 서버 그림/영상, 그 아래 bgElevated · 카피 headingMdBold contentOnMediaPrimary 한 줄 · 최소 70%로 줄임 · 좌우 16 · 3초마다 위로 갈아 끼움 0.3초) */
+.c8-home-banner{margin:16px;position:relative;overflow:hidden;background:var(--bgElevated);display:flex;align-items:center;justify-content:center;padding:0 16px;
+  font:var(--font-headingMdBold);letter-spacing:var(--tracking-headingMdBold);color:var(--contentOnMediaPrimary);white-space:nowrap}
+.c8-home-banner>span{position:relative;overflow:hidden;text-overflow:ellipsis}
+/* 지원자 배너(채팅방 위) — Chat/Components/ChatApplicantBannerView.swift:21~45 (바깥 좌우 16 · 높이 50 · 왼 20 오른 12 · 모서리 16
+   · 바탕 = 프로젝트 색(깨지면 bgBrand) · bodyMdBold textInverse · chevron.forward 16 semibold) */
+.c8-applicant-banner{margin:0 16px;height:50px;padding:0 12px 0 20px;border-radius:16px;background:var(--bgBrand);display:flex;align-items:center;justify-content:space-between;
+  font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold);color:var(--textInverse)}
+.c8-applicant-banner svg{width:16px;height:16px;display:block} /* 짐작: SF Symbol chevron.forward 손 그림 */
+/* 사진 말풍선 — Chat/Components/ChatImageBubbleView.swift:179~257 + ChatMediaThumbnail.swift:24 (칸 80 · 사이 4 · 줄당 3장 · 최대 10장 · 모서리 12
+   · 빈 자리 bgElevated · 시간은 마지막 줄 옆 · 시간과 사이 4+4) */
+.c8-img-grid{display:flex;flex-direction:column;gap:4px}
+.c8-img-grid__row{display:flex;gap:4px;align-items:flex-end}
+.c8-img-grid__row>i{width:80px;height:80px;flex:none;border-radius:12px;background:var(--bgElevated)}
+.c8-img-grid__row>.c8-bubble-meta{margin-left:4px}
+.c8-bubble-row.is-mine .c8-img-grid{align-items:flex-end}
+.c8-bubble-row.is-mine .c8-img-grid__row>.c8-bubble-meta{margin:0 4px 0 0}
+/* 메뉴 «지원자 N명 보기» — ChatRoomMenu/ChatRoomMenuView.swift:468~491 (높이 60 캡슐 · actionPrimaryBg · 왼 24 오른 16 · bodyLgBold actionPrimaryText · chevron.right 16 bold) */
+.c8-menu-applicants{height:60px;padding:0 16px 0 24px;border-radius:999px;background:var(--actionPrimaryBg);display:flex;align-items:center;justify-content:space-between;
+  font:var(--font-bodyLgBold);letter-spacing:var(--tracking-bodyLgBold);color:var(--actionPrimaryText)}
+.c8-menu-applicants svg{width:16px;height:16px;display:block} /* 짐작: SF Symbol chevron.right 손 그림 */
+/* 메뉴 아래 알약 단추 — ChatRoomMenuView.swift:496~511 (높이 60 · bgRaised · 테두리 1 lineOverlaySubtle · bodyLgBold textTertiary) */
+.c8-menu-pill{height:60px;border-radius:999px;background:var(--actionSecondaryBg);box-shadow:inset 0 0 0 1px var(--lineOverlayDefault);display:flex;align-items:center;justify-content:center;
+  font:var(--font-bodyLgBold);letter-spacing:var(--tracking-bodyLgBold);color:var(--textTertiary)}
+/* 만들기 메뉴(시스템 Menu · 끌어내림) — View/ChattyHeaderActionsView.swift:68~82 · 항목 순서 고정(.menuOrder(.fixed))
+   모양은 iOS 시스템 메뉴 — 값은 모두 짐작 */
+.c8-sys-menu-dim{position:absolute;inset:0;z-index:6;background:rgba(27,34,56,.18)} /* 짐작: 메뉴가 뜨면 뒤가 살짝 어두워짐 */
+.c8-sys-menu{position:absolute;z-index:7;width:250px;border-radius:26px;padding:8px 0;overflow:hidden;
+  background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);
+  box-shadow:inset 0 0 0 .5px var(--lineOverlayDefault),0 12px 40px rgba(27,34,56,.18)} /* 짐작: iOS 26 시스템 메뉴 */
+.c8-sys-menu__item{height:44px;padding:0 20px;display:flex;align-items:center;font:400 17px/22px -apple-system,Pretendard,sans-serif;color:var(--textPrimary)} /* 짐작: 시스템 글꼴 17 · 밝은 판 메뉴 */
+
+/* ══ 2026-10-11 추가 (develop 7e5eae86ea) — 게시판 목록 · 게시글 · 글쓰기 ══ 경로 앞머리 Projects/Features/Chatty/Sources/ */
+/* 게시판 목록 — ChatBoard/ChatBoardListView.swift:17~28 · 54~67 (좌우 16 · 위아래 16) */
+.c8-board-list{padding:16px;display:flex;flex-direction:column}
+/* 현재공지 카드 — ChatBoardListView.swift:99~119 (사방 16 · 모서리 8 · bgRaised · «현재공지» bodySmTightBold textBrand · 아래 16) */
+.c8-board-notice{display:block;padding:16px;margin-bottom:16px;border-radius:var(--radius-8);background:var(--bgSurface)}
+.c8-board-notice__label{display:block;font:var(--font-bodySmTightBold);letter-spacing:var(--tracking-bodySmTightBold);color:var(--textBrand)}
+/* 글 요약 — ChatBoardListView.swift:138~151 (위아래 12 · 사이 4 · 글 첫 줄 bodyMd(공지 카드 bodyMdBold) textPrimary 한 줄 · 아래 «이름 · 날짜» bodySmTight textSecondary 한 줄) */
+.c8-board-sum{padding:12px 0;display:flex;flex-direction:column;gap:4px;min-width:0}
+.c8-board-sum b{font:var(--font-bodyMd);letter-spacing:var(--tracking-bodyMd);color:var(--textPrimary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c8-board-sum b.is-bold{font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold)}
+.c8-board-sum span{font:var(--font-bodySmTight);letter-spacing:var(--tracking-bodySmTight);color:var(--textSecondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 글 줄 — ChatBoardListView.swift:122~135 · 153~155 (아래 선 1 lineOverlaySubtle · 공지 카드가 있으면 첫 줄 위에도 선) */
+.c8-board-row{display:block;box-shadow:inset 0 -1px 0 var(--lineOverlaySubtle)}
+.c8-board-row.has-top{box-shadow:inset 0 -1px 0 var(--lineOverlaySubtle),inset 0 1px 0 var(--lineOverlaySubtle)}
+/* 빈 게시판 — ChatBoardListView.swift:85~97 (DocumentLines 64 iconSecondary · 사이 12 · bodyMdBold textPrimary · 남은 자리 가운데) */
+.c8-board-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.c8-board-empty img{width:64px;height:64px;display:block}
+.c8-board-empty b{font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold);color:var(--textPrimary)}
+
+/* 게시글 본문 묶음 — ChatBoard/ChatBoardDetailView.swift:175~191 (좌우 16 · 사이 16 · 아래 16 · 본문 bodyMd textPrimary) */
+.c8-board-post{padding:0 16px 16px;display:flex;flex-direction:column;gap:16px}
+.c8-board-post__body{font:var(--font-bodyMd);letter-spacing:var(--tracking-bodyMd);color:var(--textPrimary);white-space:pre-line;word-break:keep-all}
+/* 작성자 줄 — ChatBoardDetailView.swift:193~218 (위아래 12 · 사이 12 · 원 40 · 이름 bodySmBold textPrimary · 날짜 bodySm textSecondary · 더보기 More 24 iconSecondary · 아래 선 1 lineOverlaySubtle)
+   원 = UIComponents UserCircleView(빈 자리 bgRaised · 테두리 흰 10% 1) */
+.c8-board-author{padding:12px 0;display:flex;align-items:center;gap:12px;box-shadow:inset 0 -1px 0 var(--lineOverlaySubtle)}
+.c8-board-author__txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.c8-board-author__txt b{font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold);color:var(--textPrimary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c8-board-author__txt span{font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textSecondary);white-space:nowrap}
+.c8-board-author>img{width:24px;height:24px;flex:none;display:block}
+/* 댓글 머리 — ChatBoardDetailView.swift:222~235 · 271 (위 16 · 좌우 16 · 위아래 8 · 사이 6 · «댓글» bodyLgBold textPrimary · 수 bodyLgBold textSecondary) */
+.c8-board-comments{padding-top:16px}
+/* 댓글 줄 — UIComponents/Sources/Component/Feed/FeedCommentRowView.swift:87~203 (좌우 12 · 위아래 6 · 사이 12 · 원 30(UserCircleView 기본)
+   머리 높이 20 · 아래 2 · 이름 labelSm · 점·시간 bodySm/labelSm textSecondary · 사이 2 · 더보기 dot_dot_dot_grayScale44_24
+   글 bodySm 흰색(.white) · 아래 8 · 단추 줄 높이 24 · 사이 8 · «답글 N개» labelSm textBrand · «답글 달기» labelSm textSecondary · 게시판은 좋아요 없음) */
+.c8-feed-comment{padding:6px 12px;display:flex;align-items:flex-start;gap:12px}
+.c8-feed-comment__col{flex:1;min-width:0}
+.c8-feed-comment__head{height:20px;margin-bottom:2px;display:flex;align-items:center;gap:2px;white-space:nowrap;font:var(--font-labelSm);letter-spacing:var(--tracking-labelSm);color:var(--textPrimary)}
+.c8-feed-comment__head i{font:var(--font-bodySm);font-style:normal;letter-spacing:var(--tracking-bodySm);color:var(--textSecondary)}
+.c8-feed-comment__head em{font-style:normal;color:var(--textSecondary)}
+.c8-feed-comment__head img{margin-left:auto;width:24px;height:24px;display:block}
+.c8-feed-comment__text{padding-bottom:8px;font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textPrimary);word-break:keep-all}
+.c8-feed-comment__acts{height:24px;display:flex;align-items:center;gap:8px;font:var(--font-labelSm);letter-spacing:var(--tracking-labelSm);color:var(--textSecondary)}
+.c8-feed-comment__acts b{font:inherit;color:var(--textBrand)}
+/* 모든 댓글 보기 — ChatBoardDetailView.swift:258~267 (bodySmTightBold toastActionText · 좌우 36 · 높이 42 · 바깥 좌우 16 · 왼쪽 붙음) */
+.c8-board-more{display:inline-flex;align-items:center;height:42px;margin:0 16px;padding:0 36px;font:var(--font-bodySmTightBold);letter-spacing:var(--tracking-bodySmTightBold);color:var(--toastActionText)}
+/* 댓글 없음 — UIComponents/Sources/Component/Feed/FeedCommentBottomSheetViews.swift:10~14 · 52~77 (제목 bodyLgBold 줄 27 textPrimary · 사이 4 · 설명 bodySm 줄 21 textSecondary)
+   최소 높이 148 · 남은 자리 가운데 — ChatBoardDetailView.swift:37 · 238~243 */
+.c8-board-cmt-empty{min-height:148px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.c8-board-cmt-empty b{height:27px;font:var(--font-bodyLgBold);letter-spacing:var(--tracking-bodyLgBold);color:var(--textPrimary)}
+.c8-board-cmt-empty span{height:21px;font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textSecondary)}
+/* 댓글 입력 — UIComponents/Sources/Component/Feed/CommentComposerView.swift:25~117 (바깥 위아래 12 · 좌우 16 · 안 좌우 16 위아래 12 · 모서리 24 · 한 줄 24
+   안내 bodyMd textSecondary · 보내기 comment_input_disable 32 · 사이 8) · 표면 = iOS 26 유리(:127~136 · HELPERS 21번 값) */
+.c8-comment-composer{padding:12px 16px}
+.c8-comment-composer__field{min-height:48px;padding:8px 8px 8px 16px;border-radius:24px;display:flex;align-items:center;gap:8px;background:var(--bgBase72);backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);box-shadow:inset 0 .5px 0 rgba(255,255,255,.6),inset 0 0 0 .5px var(--lineOverlayDefault),0 2px 8px rgba(27,34,56,.08)} /* 짐작: iOS 26 시스템 유리 */
+.c8-comment-composer__field span{flex:1;min-width:0;height:24px;padding-left:5px;font:var(--font-bodyMd);letter-spacing:var(--tracking-bodyMd);color:var(--textSecondary);white-space:nowrap;overflow:hidden}
+.c8-comment-composer__field img{width:32px;height:32px;flex:none;display:block}
+
+/* 글쓰기 «완료» — ChatBoard/ChatBoardWriteView.swift:83~101 (bodyLgBold · 켜짐 textPrimary / 꺼짐 textTertiary · 좌우 12 · 높이 40 · iOS 26 유리 캡슐) */
+.c8-board-done{height:42px;padding:0 12px;border-radius:var(--radius-pill);display:inline-flex;align-items:center;font:var(--font-bodyLgBold);letter-spacing:var(--tracking-bodyLgBold);color:var(--textTertiary);background:var(--bgBase72);backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);box-shadow:inset 0 .5px 0 rgba(255,255,255,.6),inset 0 0 0 .5px var(--lineOverlayDefault),0 2px 8px rgba(27,34,56,.08)} /* 짐작: iOS 26 시스템 유리 */
+.c8-board-done.is-on{color:var(--textPrimary)}
+/* 공지로 등록 줄 — ChatBoardWriteView.swift:127~163 (높이 56 · 좌우 16 · 사이 8 · 고르개 20 · 꺼짐 = overlayDimStrong 원 + 테두리 1 lineOverlayDefault · 켜짐 = check_circle_active · bodyMd textPrimary · 아래 선 1 lineOverlaySubtle) */
+.c8-board-notice-row{height:56px;padding:0 16px;display:flex;align-items:center;gap:8px;font:var(--font-bodyMd);letter-spacing:var(--tracking-bodyMd);color:var(--textPrimary);box-shadow:inset 0 -1px 0 var(--lineOverlaySubtle)}
+.c8-board-notice-row>i{width:20px;height:20px;flex:none;border-radius:50%;background:rgba(27,34,56,.6);box-shadow:inset 0 0 0 1px var(--lineOverlayDefault)}
+.c8-board-notice-row>img{width:20px;height:20px;flex:none;display:block}
+/* 본문 입력 — ChatBoardWriteView.swift:103~125 (좌우 16 · 위아래 16 · bodyMd · 안내 textDisabled · 글 textPrimary) */
+.c8-board-editor{padding:16px;font:var(--font-bodyMd);letter-spacing:var(--tracking-bodyMd);color:var(--textPrimary);white-space:pre-line;word-break:keep-all}
+.c8-board-editor.is-placeholder{color:var(--textDisabled)}
+.c8-board-editor .c8-caret{display:inline-block;width:2px;height:20px;margin-left:1px;vertical-align:-4px;border-radius:2px;background:var(--iconBrand)} /* 짐작: 시스템 커서 · 색은 앱 강조색 */
+
+/* ══ 2026-10-11 추가 (develop 7e5eae86ea) — 답장 인용 · 답장으로 돌아가기 · 삭제된 메시지 · 공지 배너 · 보관함 선택 · 불러오는 중 ══ */
+/* 인용 한 덩어리 — Chat/Components/ChatReplyQuoteView.swift:25~52 (제목 bodySmBold 한 줄 · 원문 bodySm 두 줄 · 사이 0 · 썸네일 36 모서리 6 · 사이 8) */
+.c8-reply-quote{display:flex;align-items:center;gap:8px;min-width:0}
+.c8-reply-quote>i{width:36px;height:36px;flex:none;border-radius:var(--radius-6);background:var(--bgElevated)}
+.c8-reply-quote>div{min-width:0;display:flex;flex-direction:column}
+.c8-reply-quote b{font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c8-reply-quote span{font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* 입력칸 위 원문 — Chat/ChatInputBarView.swift:36~39 · 180~205 (사이 16 · 위아래 12 · 왼쪽 16 · 오른쪽 8 · ✕ 13 semibold iconSecondary 칸 32 · 아래 선 1 lineOverlaySubtle · 글 textPrimary) */
+.c8-input-bar__field.has-reply{flex-direction:column;align-items:stretch;gap:0;padding:0}
+.c8-input-bar__reply{padding:12px 8px 12px 16px;display:flex;align-items:center;gap:16px;color:var(--textPrimary);box-shadow:inset 0 -1px 0 var(--lineOverlaySubtle)}
+.c8-input-bar__reply .c8-reply-quote{flex:1}
+.c8-input-bar__reply>span{width:32px;height:32px;flex:none;display:grid;place-items:center;color:var(--iconSecondary)}
+.c8-input-bar__reply>span svg{width:13px;height:13px;display:block} /* 짐작: SF Symbol xmark 손 그림 */
+.c8-input-bar__row{padding:8px;display:flex;align-items:flex-end;gap:4px}
+/* 답장 말풍선 — Chat/ChatBubbleRowView.swift:488~525 (인용 위 · 사이 8 · 구분선 1 = 글자색 20% · 최소 바깥 폭 140(ChatMessageReply.swift:13) · 인용 글자색 = 말풍선 글자색) */
+.c8-bubble.has-reply{min-width:140px;display:flex;flex-direction:column;gap:8px}
+.c8-bubble.has-reply>hr{margin:0;border:0;height:1px;background:currentColor;opacity:.2}
+/* 삭제된 메시지 — Chat/ChatBubbleRowView.swift:154~166 · 209~212 (같은 말풍선 · 글자만 60%) */
+.c8-bubble.is-deleted{color:rgba(38,48,79,.6)} /* 글자만 60% — 밝은 판 상대 말풍선 글 textPrimary #181818 × 0.6 (2026-11-17) */
+/* 답장으로 돌아가기 — Chat/ChatRoomView.swift:412~429 · 546~571 (labelMdBold textPrimary · 좌우 16 위아래 10 · iOS 26 유리 캡슐 · 입력칸 위 가운데 · 아래 6) */
+.c8-reply-return{position:absolute;left:50%;transform:translateX(-50%);z-index:3;padding:10px 16px;border-radius:var(--radius-pill);white-space:nowrap;font:var(--font-labelMdBold);letter-spacing:var(--tracking-labelMdBold);color:var(--textPrimary);background:var(--bgBase72);backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);box-shadow:inset 0 .5px 0 rgba(255,255,255,.6),inset 0 0 0 .5px var(--lineOverlayDefault),0 2px 8px rgba(27,34,56,.08)} /* 짐작: iOS 26 시스템 유리 */
+
+/* 공지 배너 — Chat/Components/ChatNoticeBannerView.swift:100~208 (좌우 16 · 모서리 16 · bgElevated · 테두리 1 lineOverlaySubtle
+   머리 줄 높이 50 · megaphone.fill 16 iconBrand · 사이 10 · 왼쪽 12 · 접힘 글 bodyMd textSecondary 한 줄 · chevron 16 iconSecondary 왼쪽 10 오른쪽 12
+   펼침 = 본문 bodyMd textPrimary 좌우 12 최대 9줄(ChatNoticeBodyTextView.swift:19~21) · 사이 8 · «이름 · M월 d일 HH:mm» bodySm textTertiary · 아래 12
+   «공지 내리기» bodySmBold textSecondary 높이 46 · 위 선 1 lineOverlaySubtle) */
+.c8-notice-banner{position:absolute;left:16px;right:16px;z-index:2;border-radius:var(--radius-16);background:var(--bgSurface);box-shadow:inset 0 0 0 1px var(--lineOverlayDefault);overflow:hidden}
+.c8-notice-banner__head{height:50px;display:flex;align-items:center}
+.c8-notice-banner__head>div{flex:1;min-width:0;padding-left:12px;display:flex;align-items:center;gap:10px}
+.c8-notice-banner__head svg.mega{width:16px;height:16px;flex:none;color:var(--iconBrand)} /* 짐작: SF Symbol megaphone.fill 손 그림 */
+.c8-notice-banner__head span{flex:1;min-width:0;font:var(--font-bodyMd);letter-spacing:var(--tracking-bodyMd);color:var(--textSecondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c8-notice-banner__head svg.chev{width:16px;height:16px;flex:none;padding:0 12px 0 10px;box-sizing:content-box;color:var(--iconSecondary)} /* 짐작: SF Symbol chevron 손 그림 */
+.c8-notice-banner.is-open .c8-notice-banner__head span{visibility:hidden}
+.c8-notice-banner__body{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px}
+.c8-notice-banner__body p{margin:0;font:var(--font-bodyMd);letter-spacing:var(--tracking-bodyMd);color:var(--textPrimary);white-space:pre-line;word-break:keep-all}
+.c8-notice-banner__body span{font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textTertiary)}
+.c8-notice-banner__del{height:46px;display:grid;place-items:center;font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold);color:var(--textSecondary);box-shadow:inset 0 1px 0 var(--lineOverlaySubtle)}
+
+/* 보관함 선택 표시 — ChatLibrary/Components/ChatLibrarySelectionMarkView.swift:14~22 (22 · 고름 = checkmark.circle.fill 체크 iconPrimary 바탕 bgBrand · 안 고름 = circle iconPrimary)
+   자리 = 칸 오른쪽 위 6 (ChatLibraryMediaGridView.swift:22 · 69~73) */
+.c8-select-mark{position:absolute;top:6px;right:6px;width:22px;height:22px;display:block}
+/* 저장 줄 — ChatLibrary/ChatLibraryView.swift:249~257 (사방 16) · UIComponents ActionButtonView .fullWidthProminent(높이 52 · 모서리 12 · 굵게 16 · 자간 −0.3)
+   색 ActionButtonStyle.swift — primary bgBrand/textInverse · disable bgSubtle 95% / 흰 30% */
+.c8-save-bar{position:absolute;left:0;right:0;bottom:34px;padding:16px}
+.c8-save-bar>span{height:52px;border-radius:12px;display:grid;place-items:center;background:var(--bgBrand);color:var(--textInverse);font-family:Pretendard,-apple-system,sans-serif;font-weight:700;font-size:16px;letter-spacing:-.3px}
+.c8-save-bar>span.is-disabled{background:var(--actionDisabledBg);color:var(--actionDisabledText)}
+/* 시스템 메뉴의 지우기 항목 — Button(role: .destructive) */
+.c8-sys-menu__item.is-destructive{color:var(--textDanger)}
+@keyframes c8-chatty-spin{to{transform:rotate(360deg)}}
+
+/* ══ 2026-10-11 추가 (develop) — 게시글 카드 · 미디어 답장 인용 · 길게 누름 메뉴 · 오디오 탭 · 답글 줄 ══ */
+/* 채팅방 게시글 카드 — Chat/Components/ChatBoardPostCardView.swift:15~82 (폭 280 · 사방 12 · 사이 12 · 모서리 16 · 내 것 bgBrand / 상대 gray200 · 글자 textInverse
+   머리 bodySmBold 한 줄 + ChevronBold 16 · 구분선 1 = 글자색 10% · 본문 bodyMd 4줄 말줄임) */
+.c8-board-card{width:280px;flex:none;padding:12px;border-radius:var(--radius-16);background:var(--bgSubtle);color:var(--textPrimary);display:flex;flex-direction:column;gap:12px;box-sizing:border-box}
+.c8-bubble-row.is-mine .c8-board-card{background:var(--bgBrand);color:var(--textInverse)}
+.c8-board-card__head{display:flex;align-items:center;font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold)}
+.c8-board-card__head b{flex:1;min-width:0;font:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c8-board-card__head img{width:16px;height:16px;flex:none;display:block}
+.c8-board-card>hr{margin:0;border:0;height:1px;background:currentColor;opacity:.1}
+.c8-board-card>p{margin:0;font:var(--font-bodyMd);letter-spacing:var(--tracking-bodyMd);white-space:pre-line;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+/* 미디어 답장 인용 상자 — Chat/Components/ChatReplyQuoteView.swift:103~115 (좌우 12 위아래 8 · 최소 폭 140 · 모서리 12 · bgElevated · 글 textPrimary · 말풍선 위 사이 4(ChatImageBubbleView.swift:135 · 154)) */
+.c8-media-quote{min-width:140px;max-width:260px;padding:8px 12px;border-radius:var(--radius-16);background:var(--bgSubtle);color:var(--textPrimary);box-sizing:border-box}
+.c8-media-col{display:flex;flex-direction:column;gap:4px}
+.c8-bubble-row.is-mine .c8-media-col{align-items:flex-end}
+/* 인용 썸네일의 동영상 표시 — ChatReplyQuoteView.swift:67~72 (play.fill 10 bold 흰색) */
+.c8-reply-quote>i{position:relative}
+.c8-reply-quote>i>svg{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;color:#fff}
+/* 길게 누름 — 시스템 메뉴 뒤 흐림 · 들어 올린 말풍선 (Chat/ChatBubbleMenuCoordinator.swift · UIContextMenuInteraction) */
+.c8-ctx-dim{position:absolute;inset:0;z-index:6;background:rgba(27,34,56,.35);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)} /* 짐작: iOS 시스템 메뉴 바탕 흐림 */
+.c8-ctx-lift{position:absolute;z-index:7}
+
+/* 보관함 오디오 줄 — ChatLibrary/Components/ChatLibraryAudioListView.swift:13~134 (아이콘 칸 56 모서리 8.4 bgSubtle · music.pages.fill 25 iconSecondary · 사이 16 · 위아래 12 · 오른쪽 8
+   이름 bodyMdBold textPrimary 한 줄 · 사이 4 · «MP3 · 3.4MB · 3:37» bodySmTight textSecondary · 내려받기 Download 28 iconSecondary · 받는 중 다른 줄 40%) */
+.c8-audio-row{padding-right:8px;display:flex;align-items:center;gap:16px}
+.c8-audio-row__main{flex:1;min-width:0;padding:12px 0;display:flex;align-items:center;gap:16px}
+.c8-audio-row__tile{width:56px;height:56px;flex:none;border-radius:8px;background:var(--bgSubtle);display:grid;place-items:center;color:var(--iconSecondary)}
+.c8-audio-row__tile svg{width:25px;height:25px;display:block} /* 짐작: SF Symbol music.pages.fill 손 그림 */
+.c8-audio-row__txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.c8-audio-row__txt b{font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold);color:var(--textPrimary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c8-audio-row__txt span{font:var(--font-bodySmTight);letter-spacing:var(--tracking-bodySmTight);color:var(--textSecondary);white-space:nowrap}
+.c8-audio-row>img{width:28px;height:28px;flex:none;display:block}
+.c8-audio-row>img.is-disabled{opacity:.4}
+.c8-audio-row .c8-select-mark{position:static;flex:none}
+
+/* 답글 줄 — UIComponents/Sources/Component/Feed/FeedReplyRowView.swift:84~212 (왼쪽 50 · 오른쪽 12 · 위아래 6 · 원 30 · 사이 12 · 글 bodySm 줄 20 흰색 · 단추 줄 높이 24
+   «답글 달기»·좋아요는 넘겨받을 때만 섬(develop 변경) · 게시판은 좋아요 없음) */
+.c8-feed-reply{padding:6px 12px 6px 50px;display:flex;align-items:flex-start;gap:12px}
+.c8-feed-reply .c8-feed-comment__text{line-height:20px}
+.c8-feed-comment__link{color:var(--textLink);text-decoration:underline;text-underline-offset:2px;word-break:break-all;cursor:pointer} /* 댓글·답글 속 주소(http·https·www)는 링크로 · 누르면 브라우저로 열림 · 샐리 2026-10-30 «답글 중 주소는 링크로» · 앱 지금은 링크 처리 없음 */
+/* 답글 펼침 조절 — UIComponents/Sources/Component/Feed/FeedReplyExpansionControlView.swift:25~48 (왼쪽 50 · 사이 8 · «답글 N개 더 보기» labelSm textBrand · «답글 숨기기» labelSm textSecondary) */
+.c8-reply-fold{padding:0 0 4px 50px;display:flex;gap:8px;font:var(--font-labelSm);letter-spacing:var(--tracking-labelSm);color:var(--textSecondary)}
+.c8-reply-fold b{font:inherit;color:var(--textBrand)}
+
+/* ── 숨은 화면 B (패트릭 도우미 2026-10-11 · hidden_B · Chatty·연락처) ── */
+/* ChatAttachmentBottomSheetView · Features/Chatty/Sources/Chat/Components/ChatAttachmentBottomSheetView.swift:46~139 (시트 .height(125) · 위 22 · 묶음 bgElevated 모서리 16 · 옆 12 · 줄 52 · 아이콘 26 앞 16 · 사이 12 · bodySmTightBold · 구분선 lineOverlaySubtle 1) */
+.c8-csheet--h125{height:151px;padding-bottom:0;overflow:hidden} /* 짐작: .height(125) + 홈 표시줄 34 */
+.c8-attach-group{margin:22px 12px 0;border-radius:16px;background:var(--primitiveWhite);overflow:hidden} /* 묶음 바탕 = 다른 시트 줄 묶음(c8-csheet__group)과 같게 · 크리스 2026-10-25 */ /* s72 크리스 161528 «버튼시트 통일» — 묶음 바탕 흰 카드(c8-disc-actmenu__card와 같게) */
+.c8-attach-row{height:52px;display:flex;align-items:center;gap:12px;padding-left:16px;font:var(--font-bodySmTightBold);letter-spacing:var(--tracking-bodySmTightBold);color:var(--textPrimary)}
+.c8-attach-row img{width:26px;height:26px;flex:none}
+/* CommonMemberBottomSheetView 행 색 .pending = textSecondary · BottomSheetActionTypeProtocol.swift:30~31 · 24 그림(svg)은 원래 크기 */
+.c8-csheet-row.is-pending{color:var(--textSecondary)}
+.c8-csheet-row img.is-24{width:24px;height:24px;margin:0 1px} /* 짐작: 24 그림을 26 줄 자리에 맞춤 */
+/* SheetLoadStateModifier — 조회 중: 행을 opacity 0 으로 두고 가운데 ProgressView · UIComponents/Sources/Component/BottomSheet/SheetLoadStateModifier.swift:84~91 */
+.c8-csheet__veil{opacity:0}
+.c8-sys-progress{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px} /* 짐작: 시스템 ProgressView(가운데 · 크기 20 · 높이는 홈 표시줄 34 빼고 가운데) */
+/* SheetFailureStateView · UIComponents/Sources/Component/BottomSheet/SheetFailureStateView.swift:30~49 (세로 16 · 위아래 32 · bodySm textSecondary · «다시 시도» bodySmBold textPrimary · 옆 20 · 높이 40 · 캡슐 bgElevated) */
+.c8-sheet-fail{padding:32px 0;display:flex;flex-direction:column;align-items:center;gap:16px}
+.c8-sheet-fail__msg{font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textSecondary)}
+.c8-sheet-fail__btn{height:40px;padding:0 20px;border-radius:20px;display:flex;align-items:center;background:var(--bgElevated);font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold);color:var(--textPrimary)}
+/* 신고 사유 시트 .height(600) — ContactTeamBottomSheetView.swift:47 · ChatRoomMenuView.swift:114 · 내용은 discovery.css c8-drp-* (ReportReasonListContentView) */
+.c8-csheet--h600{height:626px;box-sizing:border-box;padding-bottom:26px;overflow:hidden;z-index:41;display:flex;flex-direction:column} /* 짐작: .height(600) + 홈 표시줄 34 */
+.c8-csheet--large{top:57px;padding-bottom:26px;overflow:hidden;z-index:41;display:flex;flex-direction:column} /* 짐작: .large = 상태 막대 아래 10 남김 */
+.c8-csheet-dim--over{z-index:40}
+.c8-drp-items{flex:1;min-height:0;overflow:hidden} /* items = ScrollView · 남는 칸을 채우고 «확인»은 맨 아래 · AccuseReasonBottomSheetViews.swift items */
+/* ChatLibraryEmptyView · Features/Chatty/Sources/ChatLibrary/Components/ChatLibraryEmptyView.swift:14~28 (세로 8 · 제목 bodyMdBold textPrimary · 설명 bodySmTight textSecondary 가운데 · 옆 32 · 남은 칸 가운데) */
+.c8-library-empty{position:absolute;left:0;right:0;bottom:0;padding:0 32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.c8-library-empty b{font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold);color:var(--textPrimary)}
+.c8-library-empty span{font:var(--font-bodySmTight);letter-spacing:var(--tracking-bodySmTight);color:var(--textSecondary)}
+/* SafariWebView = SFSafariViewController(시스템 화면 · dismissButtonStyle .close) · UIComponents/Sources/Component/Web/SafariWebView.swift:19~24 — 아래 값은 전부 짐작: iOS 시스템 화면 근사 */
+.c8-safari{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column}
+.c8-safari__top{padding-top:47px;background:rgba(249,249,249,.94);box-shadow:inset 0 -.5px 0 rgba(0,0,0,.15)}
+.c8-safari__bar{height:44px;display:flex;align-items:center;gap:8px;padding:0 16px;font:400 17px/22px -apple-system,sans-serif;color:#007AFF}
+.c8-safari__url{flex:1;display:flex;flex-direction:column;align-items:center;color:#000;font:600 13px/16px -apple-system,sans-serif}
+.c8-safari__url small{font:400 11px/13px -apple-system,sans-serif;color:rgba(60,60,67,.6)}
+.c8-safari__page{flex:1;margin:0;background:var(--bgElevated)}
+.c8-safari__bottom{height:49px;padding-bottom:34px;display:flex;align-items:center;justify-content:space-around;background:rgba(249,249,249,.94);box-shadow:inset 0 .5px 0 rgba(0,0,0,.15);color:#007AFF}
+.c8-safari__bottom svg{width:22px;height:22px}
+.c8-safari__bottom .is-off{color:rgba(60,60,67,.3)} /* 밝은 판 iOS 시스템 값 짐작 (2026-11-17) */
+/* ChatJoinNoticeRowView · Features/Chatty/Sources/Chat/ChatJoinNoticeRowView.swift (세로 16 · 옆 12 · 위아래 8 · 안내 bodySm textSecondary 가운데 · 카드 옆 25) */
+.c8-join{padding:8px 12px;display:flex;flex-direction:column;gap:16px}
+.c8-date-divider+.c8-join{padding-top:3px} /* 날짜 글자 → 참여 안내 카드 12(유실장 s57 157679 ③) */
+.c8-date-divider+.c8-join:has(>.c8-join__text:first-child){padding-top:1px} /* 날짜 글자 → 안내 글 12 */
+.c8-join+.c8-join{padding-top:6px} /* 카드 → 다음 안내 글 16 */
+.c8-join__text{text-align:center;font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textSecondary)}
+/* ChatJoinProfileCardView · Components/ChatJoinProfileCardView.swift (안쪽 16 · 사이 16 · bgElevated · 모서리 20 · 테두리 lineOverlaySubtle 1 · 얼굴 53 · 이름 headingMd · 소개 bodyMdBold textSecondary · … textTertiary 24 · 칩 labelMd textSecondary 4/8 모서리 8 테두리 lineOverlayDefault · 칩 사이 4) */
+.c8-join-card{margin:0 25px;padding:16px;display:flex;flex-direction:column;gap:16px;border-radius:var(--radius-16);background:var(--primitiveWhite);box-shadow:0 2px 12px rgba(27,34,56,.08),inset 0 0 0 .5px rgba(27,34,56,.06)} /* s78 크리스 161607 «s71 B안 흰 카드 + 그림자 · 칩 테두리» (옛: bgElevated 회색 + 1px 테두리) */
+.c8-join-card__head{display:flex;align-items:center;gap:12px}
+.c8-join-card__avatar{width:53px;height:53px;flex:none;border-radius:50%;background:var(--bgSubtle) center/cover;box-shadow:inset 0 0 0 1px var(--lineOverlayDefault)}
+.c8-join-card__txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.c8-join-card__txt b{font:var(--font-headingMd);letter-spacing:var(--tracking-headingMd);color:var(--textPrimary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c8-join-card__txt span{font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold);color:var(--textSecondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c8-join-card__more{width:24px;height:24px;padding:3px;margin-right:-3px;color:var(--textTertiary)} /* 짐작: SF Symbol ellipsis 손 그림 */
+.c8-join-card__chips{display:flex;flex-wrap:wrap;gap:4px}
+.c8-join-card__chips span{padding:4px 8px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(27,34,56,.1);font:var(--font-labelMd);letter-spacing:var(--tracking-labelMd);color:var(--textPrimary)} /* s78 B안 칩 테두리 */
+/* 말풍선 속 링크 = 파랑(.blue) 밑줄 · ChatBubbleRowView.swift:539 · ChatMessageLinkText.swift:39~40 */
+.c8-bubble-link{color:#007AFF;text-decoration:underline} /* 짐작: SwiftUI .blue 밝은 값 */
+/* ChatLinkPreviewCardView · Components/ChatLinkPreviewCardView.swift (폭 240 · 그림 126 bgElevated · 글 안쪽 12 · 사이 4 · 제목 bodySmBold 2줄 · 도메인 bodySmTight textSecondary · bgRaised · 모서리 12 · 테두리 lineOverlaySubtle 1) · 말풍선과 사이 4(ChatBubbleRowView.swift:307) */
+.c8-link-card{width:240px;border-radius:12px;overflow:hidden;background:var(--bgSurface);box-shadow:inset 0 0 0 1px var(--lineOverlayDefault)}
+.c8-bubble-row .c8-link-card{border-radius:var(--radius-16)} /* 채팅방 안 카드 모서리 16 하나(유실장 s57 157679 ④) · 게시글 본문 링크 카드는 12 그대로 */
+.c8-link-card__img,.c8-link-tile__img{height:126px;background:var(--bgElevated);display:grid;place-items:center;color:var(--iconSecondary)}
+.c8-link-card__txt,.c8-link-tile__txt{padding:12px;display:flex;flex-direction:column;gap:4px}
+.c8-link-card__txt b,.c8-link-tile__txt b{font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold);color:var(--textPrimary);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.c8-link-card__txt span,.c8-link-tile__txt span{font:var(--font-bodySmTight);letter-spacing:var(--tracking-bodySmTight);color:var(--textSecondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c8-link-col{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.c8-bubble-row.is-mine .c8-link-col{align-items:flex-end}
+/* ChatLibraryLinkGridView · ChatLibrary/Components/ChatLibraryLinkGridView.swift (2열 · 사이 12 · 모서리 8 · bgRaised · 그림 126 · 그림 없으면 SF link 28 iconSecondary · 제목 없으면 주소 2줄) */
+.c8-link-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.c8-link-tile{min-width:0;border-radius:8px;overflow:hidden;background:var(--bgRaised)}
+.c8-link-tile__txt b.is-one{-webkit-line-clamp:1}
+.c8-link-tile__img svg{width:28px;height:28px}
+/* 보관함 끝까지 읽는 중 = LoadingSpinnerView 남은 칸 가운데 · ChatLibraryView.swift:135~142 */
+.c8-library-searching{position:absolute;left:0;right:0;bottom:0;display:grid;place-items:center}
+
+/* ── 배지 예시(도우미 배지 2026-10-11 · 크리스 03:11 «화면에도 표시되야») — 이 탭 화면의 예시 사람 몇에만 붙임 ── */
+/* 인증 — Gen.Assets.verified_check_12 원래 크기(@3x 52×51 → 17.33×17) · FeedCommentRowView.swift:113 · FeedReplyRowView.swift:105 · RespectUserRowView.swift:47 */
+.c8-bdg-v{width:17.33px;height:17px;flex:none;display:block}
+/* 베타 — Gen.Assets.beta_badge_16 원래 크기(@3x 57×65 → 19×21.67) · FeedCommentRowView.swift:117 · BaseUserRowView.swift:74 */
+.c8-bdg-b{width:19px;height:21.67px;flex:none;display:block}
+/* 인증(글 머리) — Gen.Assets.verified_check_icon(@3x 69 → 23) · .frame(16×16)이지만 resizable 없음 → 그림은 23 그대로 16 칸 가운데 · FeedHeaderView.swift:111~112 */
+.c8-bdg-vi{width:23px;height:23px;margin:-3.5px;flex:none;display:block}
+/* 이름 줄(배지 + 이름) 가로 묶음 — 간격 4 · BaseUserRowView.swift:72 HStack(spacing: 4) */
+.c8-bdg-line{display:flex;align-items:center;gap:4px;min-width:0}
+/* 뮤즈 이름 — VIPNicknameTextView.swift:24~38 · 글 Color(red 1, green .93, blue .57)=#FFED91(코드 raw · 토큰 아님) · Pretendard Bold 13(fontSize 기본 13) · 자간 −0.3 · 날개 vip_*_wing_13(@3x 32×53 → 10.67×17.67) · 날개 y +1.6 · 왼 날개 뒤 2 */
+/* VIP 배지 규칙은 components.css 한 곳 — 유실장 s57 판정 2 */
+/* 뮤즈 금색 링 — UserCircleView.swift:54~69(크기 >30 = 굵기 2.5 · ≤30 = 1.2) · FollowableUserCircleView.swift:45~59(굵기 2) · vipGoldLight→vipGoldMedium→vipGoldLight · topLeading→bottomTrailing */
+.c8-bdg-ring{position:relative;box-shadow:none!important;outline:none!important}
+.c8-bdg-ring::after{content:"";position:absolute;inset:0;z-index:0;border-radius:50%;padding:2.5px;background:linear-gradient(135deg,var(--vipGoldLight),var(--vipGoldMedium),var(--vipGoldLight));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.c8-bdg-ring--s::after{padding:1.2px} /* size ≤ 30 */
+.c8-bdg-ring--f::after{padding:2px} /* FollowableUserCircleView */
+.c8-bdg-ring>img:not(:first-child){z-index:1} /* 왕관 등 위에 얹는 그림은 링 위 */
+/* <img> 프로필 원 위에 겹쳐 그리는 링(같은 크기 · 앞 형제 자리로 당김) */
+.c8-bdg-ringel{display:block;flex:none;border-radius:50%;padding:2.5px;background:linear-gradient(135deg,var(--vipGoldLight),var(--vipGoldMedium),var(--vipGoldLight));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;box-sizing:border-box}
+/* 댓글 머리 안 배지 — 위 .c8-feed-comment__head img(메뉴 ••• 24 · 오른쪽 끝)가 배지에 먹지 않게 */
+.c8-feed-comment__head .c8-bdg-v{margin-left:0;width:17.33px;height:17px}
+.c8-feed-comment__head .c8-bdg-b{margin-left:0;width:19px;height:21.67px}
+.c8-feed-comment__head .c8-bdg-vip>img{margin-left:0;width:10.67px;height:17.67px} /* 남김: 위 .c8-feed-comment__head img(24×24)가 배지 그림을 키우지 않게 — 배지 규칙이 아니라 덮어쓰기 막음 */
+/* 시스템 메뉴 묶음 선 · 지금 쪽 · 줄 오른쪽 아이콘(2026-10-26 팀 메뉴 «이동 | 할 일» 두 묶음 · 지금 쪽은 초록 글자) — 기존 꾹 누르기 메뉴 7장은 안 씀 */
+.c8-sys-menu__sep{height:1px;margin:8px 0;background:var(--lineOverlaySubtle)} /* 꾹 누르기 메뉴 «삭제» 위 선과 같은 굵기·색(1px · 흰 12%) · 2026-10-26 · 위아래 간격 0→8(쪽 이동과 할 일 사이를 더 띄움 · 2026-10-27) */
+.c8-sys-menu__item.is-current{color:var(--textBrand);font-weight:600}
+.c8-sys-menu__item{cursor:pointer}
+.c8-sys-menu__item:has(img){gap:8px;white-space:nowrap}.c8-sys-menu__item img{width:22px;height:22px;margin-left:auto;flex:none} /* 팀 메뉴 할 일 줄 오른쪽 아이콘(2026-10-26 다시 넣음) */
+/* ── 2026-10-29 앱 main 910e847 기준 — 채팅 게시판 새 부품(이 아래 클래스는 새로 만든 것 · 기존 화면에 영향 없음) ── */
+/* 게시판 글 한 줄 — UIComponents/Sources/Component/Board/BoardPostSummaryRowView.swift:12~100 (안 16 · 글↔썸네일 14 · 줄 사이 4 · 제목 bodyMdBold 한 줄(공지면 앞에 textBrand «공지 ») · 본문 bodySm textSecondary 2줄 · 얼굴 18 · 사이 6 · 이름·시각 labelMd textTertiary · 댓글 Bubble 16(투명도 .7)+수 사이 3 · 썸네일 76 모서리 12 위 맞춤 · 아래 선 lineOverlaySubtle) */
+.c8-bsum{display:flex;align-items:flex-start;gap:14px;padding:16px;box-shadow:inset 0 -1px 0 var(--lineOverlaySubtle);color:inherit;text-decoration:none;cursor:pointer}
+.c8-bsum__main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.c8-bsum__title{font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold);color:var(--textPrimary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c8-bsum__title em{font-style:normal;color:var(--textBrand)}
+.c8-bsum__body{font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textSecondary);white-space:pre-line;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.c8-bsum__meta{display:flex;align-items:center;gap:6px;font:var(--font-labelMd);letter-spacing:var(--tracking-labelMd);color:var(--textTertiary)}
+.c8-bsum__meta>i{width:18px;height:18px;flex:none;border-radius:50%;background:var(--bgRaised) center/cover}
+.c8-bsum__meta>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c8-bsum__cmt{display:inline-flex;align-items:center;gap:3px;flex:none}
+.c8-bsum__cmt img{width:16px;height:16px;display:block;opacity:.7}
+.c8-bsum__thumb{width:76px;height:76px;flex:none;border-radius:12px;background:var(--bgRaised) center/cover}
+/* 글쓰기 헤더 아래 줄 — ChatBoardWriteView.swift:142~219 (높이 56 · 좌우 16 · 왼쪽 공지 체크(20 · 사이 8 · bodyMd) · 오른쪽 공개 범위(bodyMd + ChevronDown 24 · 사이 4) · 아래 선) */
+.c8-board-opt{height:56px;padding:0 16px;display:flex;align-items:center;box-shadow:inset 0 -1px 0 var(--lineOverlaySubtle);font:var(--font-bodyMd);letter-spacing:var(--tracking-bodyMd);color:var(--textPrimary)}
+.c8-board-opt__notice{margin-left:auto;display:flex;align-items:center;gap:8px;cursor:pointer}
+.c8-board-opt__notice>i{width:20px;height:20px;flex:none;border-radius:50%;background:rgba(27,34,56,.6);box-shadow:inset 0 0 0 1px var(--lineOverlayDefault)}
+.c8-board-opt__notice>img{width:20px;height:20px;flex:none;display:block}
+.c8-board-opt__vis{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.c8-board-opt__vis img{width:24px;height:24px;flex:none;display:block}
+/* 글쓰기 첨부 줄 — ChatBoardWriteView.swift:246~285 (76 · 모서리 12 · 사이 16 · 위아래·좌우 16 · 빼기 CloseCircle 20 iconPrimary · 오른쪽 위에서 안쪽 3·2) */
+.c8-board-attach{display:flex;gap:16px;padding:16px;overflow-x:auto;scrollbar-width:none}
+.c8-board-attach::-webkit-scrollbar{display:none}
+.c8-board-attach>i{position:relative;width:76px;height:76px;flex:none;border-radius:12px;background:var(--bgRaised) center/cover}
+.c8-board-attach>i>.c8-media-grid__time{right:4px;bottom:4px;padding:1px 6px} /* 노트 작성 첨부 동영상 재생 시간(76px 칸에 맞춰 줄임 · 26.46.0) */
+.c8-board-attach>i>img{position:absolute;top:2px;right:3px;width:20px;height:20px;display:block;cursor:pointer}
+/* 글쓰기 아래 툴바 — ChatBoardWriteView.swift:287~337 (안 16 · 사이 16 · Picture·Video 32 iconPrimary(다 차면 iconDisabled) · «사진 · 동영상 올리기» bodyMd textSecondary · 위 선) */
+.c8-board-tool{padding:16px;display:flex;align-items:center;gap:16px;box-shadow:inset 0 1px 0 var(--lineOverlaySubtle);font:var(--font-bodyMd);letter-spacing:var(--tracking-bodyMd);color:var(--textSecondary)}
+.c8-board-tool img{width:32px;height:32px;flex:none;display:block;cursor:pointer}
+/* 채팅방 게시글 카드 썸네일 — Chat/Components/ChatBoardPostCardView.swift:114~133 (76 · 사이 8 · 앞 3장까지 · 넘치면 마지막 칸에 surfaceMedia 50% 막 + «+n» bodyMdBold contentOnMediaPrimary) */
+.c8-board-card__thumbs{display:flex;gap:8px}
+.c8-board-card__thumbs>i{position:relative;width:76px;height:76px;flex:none;border-radius:12px;overflow:hidden;background:var(--bgRaised) center/cover}
+.c8-board-card__thumbs>i>b{position:absolute;inset:0;display:grid;place-items:center;background:rgba(27,34,56,.5);font:var(--font-bodyMdBold);letter-spacing:var(--tracking-bodyMdBold);color:var(--contentOnMediaPrimary)} /* rgba(0,0,0,.5) = surfaceMedia(#000) × 0.5 */
+/* 채팅 게시판 목록 · 글 카드(기획 변경 2026-11-02 · 앱 반영 전) — 작성자 줄 + 본문(6줄 넘으면 …더보기) + 사진 미리보기(옆으로 넘김) + 댓글 수 · 좋아요·댓글쓰기 줄 없음 · chatty-board-list 전용 */
+.c8-cbfeed{display:flex;flex-direction:column;gap:8px;background:var(--bgSubtle);padding-bottom:8px}
+.c8-cbfeed__card{display:flex;flex-direction:column;gap:12px;padding:16px 0;background:var(--bgBase);cursor:pointer}
+.c8-cbfeed__head{display:flex;align-items:center;gap:12px;padding:0 16px}
+.c8-cbfeed__who{flex:1;min-width:0;display:flex;flex-direction:column}
+.c8-cbfeed__who b{font:var(--font-bodySmBold);letter-spacing:var(--tracking-bodySmBold);color:var(--textPrimary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c8-cbfeed__who span{font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textTertiary);white-space:nowrap}
+.c8-cbfeed__notice{font-style:normal;font:var(--font-labelSm);color:var(--textBrand);background:var(--bgBrandSubtle);border-radius:4px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+.c8-cbfeed__head>img{width:24px;height:24px;flex:none;display:block}
+.c8-cbfeed__body{margin:0;padding:0 16px;font:var(--font-bodyMd);letter-spacing:var(--tracking-bodyMd);color:var(--textPrimary);white-space:pre-line;word-break:keep-all}
+.c8-cbfeed__body.is-clamped{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+.c8-cbfeed__more{margin-top:-8px;padding:0 16px;font:var(--font-bodyMd);color:var(--textTertiary)}
+.c8-cbfeed__photos{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.c8-cbfeed__photos::-webkit-scrollbar{display:none}
+.c8-cbfeed__photos i{flex:none;width:160px;height:160px;background:var(--bgRaised) center/cover}
+.c8-cbfeed__cmt{display:flex;gap:10px;padding:0 16px;font:var(--font-bodySm);letter-spacing:var(--tracking-bodySm);color:var(--textTertiary)}
+
+.c8-csheet:has(.c8-drp-confirm:last-child){padding-bottom:0}.c8-csheet .c8-drp-confirm:last-child{margin:20px 20px 32px} /* 시트 안 아래 단추 좌우 28 · 아래 끝 40(유실장 157964 · 깐깐이 157982) */
+/* 밝은 판(2026-11-17): 흰·옅은 회색으로 칠한 아이콘 그림(_iconPrimary #F5F5F5 · heart_inactive·comment_icon #D9D9D9)을 흰 바탕에서 iconPrimary에 가깝게 — 그림 파일을 다시 칠하면 걷어도 됨 */
+.c8-board-like img[src*="_iconPrimary"],.c8-board-opt__vis img,.c8-board-tool img,.c8-compose-cover__badge img[src*="_iconPrimary"]{filter:none;background-color:var(--ict-c,transparent);object-position:var(--ict-p,50% 50%);-webkit-mask:var(--ict,none) center/100% 100% no-repeat;mask:var(--ict,none) center/100% 100% no-repeat}
+.c8-cbfeed__cmt img{filter:none;background-color:var(--ict-c,transparent);object-position:var(--ict-p,50% 50%);-webkit-mask:var(--ict,none) center/100% 100% no-repeat;mask:var(--ict,none) center/100% 100% no-repeat}
+
+/* s54a · 크리스 160994 스타일 통일 · 깐깐이 161036 반송 ② — 채팅 화면은 class.css를 안 불러 공지 칸이 옛 꼴로 남음. 클래스 메인 기준(class.css 끝 s54a)과 같은 꼴을 여기에도 */
+.c8-notice-banner{background:#fff;border-radius:24px;box-shadow:0 4px 16px rgba(27,34,56,.10)}
+.c8-notice-banner .mega,.c8-notice-banner__head svg.mega{width:28px!important;height:28px!important;padding:6px;box-sizing:border-box;border-radius:50%;background:#E3E7F8}
+
+/* s77 크리스 161606·161610 «밑에 여백 · 아까 맞추지 않았어 밑에가 넓게?» — 마지막 묶음 → 시트 아래 끝 40(앱 값 · s63 메뉴 시트와 같음 · 옛 26) */
+/* s93 크리스 161998 «앙 그러자» — 채팅 상대 말풍선·게시판 카드·인용 칸 회색 #D9D9D9 → bgSubtle #EBEBEB(위 97·493·501줄) */
+/* 12-03 이은희 «선생님, 운영진 텍스트가 작성자, N분전 디자인 가이드와 동일하게 텍스트 굵기와 크기 통일» — 댓글 머리줄의 선생님·운영진 글자를 «작성자»·«N분 전»(em, labelSm 11px 500)과 같은 글자로 */
+html .c8-feed-comment__head .c8-trole{font:var(--font-labelSm)!important;letter-spacing:var(--tracking-labelSm)!important;color:var(--textSecondary)!important}
+html .c8-board-author__txt .c8-trole{font:var(--font-bodySm)!important;letter-spacing:var(--tracking-bodySm)!important;color:var(--textSecondary)!important}
+/* 12-03 이은희 «여기 디자인 가이드도 안맞는다. 사진/동영상 보기» — 보기 머리 이름(bodyMdBold 16) 뒤 선생님·운영진은 이름과 같은 크기·색, 굵기만 보통(bodyMd). 아래 날짜 줄 span 규칙이 걸려 14px 회색으로 보이던 것 */
+html .c8-viewer-title b .c8-trole{display:inline!important;font:inherit!important;letter-spacing:inherit!important;color:inherit!important;font-weight:400!important;margin-left:.25em} /* 사진, 동영상 보기: 선생님, 운영진 글자는 이름과 같은 크기, 색에 보통 굵기, 이름 뒤 한 칸 */
+html .c8-feed-comment__head>b,html .c8-feed-comment__head>.c8-bdg-vip{font-weight:800!important} /* 댓글 글쓴이 이름 강조(선생님, 운영진 글자는 위 줄대로 보통 굵기) */
