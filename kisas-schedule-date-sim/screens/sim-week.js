@@ -16,6 +16,7 @@
   };
   const sc=S[Q.get('s')||'1'];
   const START=+(Q.get('ws')||1);        // 주 시작 = 월요일(1)
+  const UI=Q.get('ui')||'a';            // a = 원형 선택, b = 정본 날짜 칸
   const TODAY_BTN=Q.get('tb')||'always'; // 오늘 단추 늘 보임
   const weekStart=(k)=>{const d=D(k);return K(add(d,-((d.getUTCDay()-START+7)%7)));};
   const tWeek=D(weekStart(sc.today));
@@ -40,11 +41,24 @@
     <span id="nextW" role="button" aria-label="다음주" data-view="다음주 화살표 · 한 주 이동" style="width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;color:var(--textTertiary);cursor:pointer"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     <span id="todayBtn" role="button" data-view="오늘 단추 · 누르면 오늘이 든 주로 가서 오늘 선택" style="position:absolute;right:16px;top:50%;transform:translateY(-50%);height:32px;padding:0 12px;border-radius:var(--radius-pill);background:var(--bgSurface);color:var(--textPrimary);display:inline-flex;align-items:center;font:var(--font-labelMdBold);letter-spacing:var(--tracking-labelMdBold);cursor:pointer">오늘</span>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(7,1fr);padding:8px 12px 4px" data-view="요일 머리(일~토)">${[0,1,2,3,4,5,6].map(i=>WD[(i+START)%7]).map(w=>`<span style="text-align:center;font:var(--font-labelMd);letter-spacing:var(--tracking-labelMd);color:var(--textTertiary)">${w}</span>`).join('')}</div>
+  <div style="display:${UI==='b'?'none':'grid'};grid-template-columns:repeat(7,1fr);padding:8px 12px 4px" data-view="요일 머리(월~일)">${[0,1,2,3,4,5,6].map(i=>WD[(i+START)%7]).map(w=>`<span style="text-align:center;font:var(--font-labelMd);letter-spacing:var(--tracking-labelMd);color:var(--textTertiary)">${w}</span>`).join('')}</div>
   <div id="pager" class="c8-qa-scroll" style="display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none" data-view="주 넘김 · 좌우로 밀면 지난주/다음주"></div>`;
   const pager=wrap.querySelector('#pager'), ym=wrap.querySelector('#ym'), tb=wrap.querySelector('#todayBtn');
+  if(UI==='b') pager.style.marginTop='12px';
 
+  function cellB(k){
+    const d=D(k), isSel=k===sel, isToday=k===sc.today, has=!!sc.sched[k];
+    const bg=isSel?'var(--bgBrand)':'var(--bgSurface)';
+    const wd=isSel?'var(--textInverse)':'var(--textTertiary)';
+    const num=isSel?'var(--textInverse)':isToday?'var(--textBrand)':'var(--textPrimary)';
+    return `<span data-k="${k}" data-view="날짜 칸(정본 모양)${isToday?' · 오늘':''}" style="position:relative;height:84px;border-radius:var(--radius-20);background:${bg};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;${isToday&&!isSel?'box-shadow:inset 0 0 0 1.5px var(--bgBrand);':''}">
+      <span style="font:var(--font-labelLg);letter-spacing:var(--tracking-labelLg);color:${wd}">${WD[d.getUTCDay()]}</span>
+      <i style="width:14px;height:1.5px;background:${wd};opacity:.5"></i>
+      <b style="font:var(--font-headingLg);font-weight:700;letter-spacing:var(--tracking-headingLg);color:${num}">${d.getUTCDate()}</b>
+      ${has?`<em data-view="일정 있는 날 점" style="position:absolute;bottom:6px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:${isSel?'var(--textInverse)':'var(--bgBrand)'}"></em>`:''}</span>`;
+  }
   function cell(k){
+    if(UI==='b') return cellB(k);
     const d=D(k), isSel=k===sel, isToday=k===sc.today, has=!!sc.sched[k];
     const fg=isSel?'var(--textInverse)':isToday?'var(--textBrand)':'var(--textPrimary)';
     return `<span data-k="${k}" style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:56px;cursor:pointer">
@@ -52,7 +66,7 @@
       <em style="position:absolute;bottom:0;width:5px;height:5px;border-radius:50%;background:${has?'var(--bgBrand)':'transparent'}" ${has?'data-view="일정 있는 날 점"':''}></em></span>`;
   }
   function drawPager(){
-    pager.innerHTML=weeks.map(w=>`<div data-w="${w}" style="flex:none;width:100%;scroll-snap-align:start;display:grid;grid-template-columns:repeat(7,1fr);padding:0 12px;box-sizing:border-box">${range(w,K(add(D(w),6))).map(cell).join('')}</div>`).join('');
+    pager.innerHTML=weeks.map(w=>`<div data-w="${w}" style="flex:none;width:100%;scroll-snap-align:start;display:grid;grid-template-columns:repeat(7,1fr);${UI==='b'?'gap:6px;padding:0 16px':'padding:0 12px'};box-sizing:border-box">${range(w,K(add(D(w),6))).map(cell).join('')}</div>`).join('');
     pager.querySelectorAll('[data-k]').forEach(c=>c.onclick=()=>{sel=c.dataset.k;update();});
   }
   function goWeek(k,smooth){
