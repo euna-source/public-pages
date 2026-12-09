@@ -5,7 +5,7 @@
   const WD='일월화수목금토';
   const range=(a,b)=>{const r=[];for(let d=D(a);d<=D(b);d=add(d,1))r.push(K(d));return r;};
   const camp=range('2027-01-11','2027-01-20');
-  const C1=[['오전','10:00','AI 작곡','팀 키워드 고르기','오프라인 · 키사스 캠프 본관 2층 미디실','김태윤 강사, 송나라 보컬 강사'],['오후','2:00','인문학 토론','이카루스 읽고 질문 만들기','오프라인 · 세미나실 B','James Miller']];
+  const C1=[['오전','10:00','AI 작곡','팀곡 키워드 고르기','오프라인 · 키사스 캠프 본관 2층 미디실','김태윤 강사, 송나라 보컬 강사'],['오후','2:00','인문학 토론','이카루스 읽고 질문 만들기','오프라인 · 세미나실 B','James Miller']];
   const POST={'2027-02-12':[['오후','4:00','보컬 레슨','포스트캠프 1회차 · 녹음 점검','온라인 · 줌','송나라 보컬 강사']],'2027-03-06':[['오전','11:00','AI 작곡','포스트캠프 2회차 · 편곡','온라인 · 줌','김태윤 강사']],'2027-04-10':[['오후','3:00','인문학 토론','포스트캠프 3회차 · 가사 발표','오프라인 · 한양대 ERICA','James Miller']]};
   const S={
     1:{today:'2026-12-09',sched:{}},
@@ -62,10 +62,9 @@
       list.forEach(r=>{const c=card.cloneNode(true);
         c.querySelector('.cbm-meet__date small').textContent=r[0];c.querySelector('.cbm-meet__date b').textContent=r[1];
         const tag=c.querySelector('.cbm-meet__main span span');if(tag)tag.textContent=r[2];
-        const tx=[...c.querySelectorAll('.cbm-meet__main div div, .cbm-meet__main div span, .cbm-meet__main b, .cbm-meet__main strong')].filter(e=>!e.children.length&&e.textContent.trim());
-        const map={'팀 키워드 고르기':r[3]};
-        tx.forEach(e=>{const s=e.textContent.trim(); if(s===tag?.textContent)return;
-          if(/^(팀 키워드|이카루스)/.test(s))e.textContent=r[3]; else if(/^(오프라인|온라인)/.test(s))e.textContent=r[4]; else if(/강사|Miller/.test(s))e.textContent=r[5];});
+        const tw=document.createTreeWalker(c.querySelector('.cbm-meet__main'),NodeFilter.SHOW_TEXT);let tn;
+        while((tn=tw.nextNode())){const v=tn.nodeValue.trim(); if(!v||v===r[2])continue;
+          if(/키워드|이카루스/.test(v))tn.nodeValue=r[3]; else if(/^(오프라인|온라인)/.test(v))tn.nodeValue=r[4]; else if(/강사|Miller/.test(v))tn.nodeValue=r[5];}
         c.style.marginBottom='12px';
         host.appendChild(c);});
     } else {
