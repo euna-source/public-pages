@@ -36,9 +36,9 @@
   wrap.style.padding='12px 0 0';
   wrap.innerHTML=`
   <div style="position:relative;display:flex;align-items:center;justify-content:center;height:44px;padding:0 16px" data-view="년/월 · 선택한 날짜의 년/월">
-    <span id="prevW" role="button" aria-label="지난주" data-view="지난주 화살표 · 한 주 이동" style="width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;color:var(--textTertiary);cursor:pointer"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span id="prevW" role="button" aria-label="이전 달" data-view="이전 달 화살표 · 그 달 1일 선택" style="width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;color:var(--textTertiary);cursor:pointer"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     <span id="ym" style="min-width:150px;text-align:center;font:var(--font-headingLg);font-weight:700;letter-spacing:var(--tracking-headingLg);color:var(--textPrimary)"></span>
-    <span id="nextW" role="button" aria-label="다음주" data-view="다음주 화살표 · 한 주 이동" style="width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;color:var(--textTertiary);cursor:pointer"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span id="nextW" role="button" aria-label="다음 달" data-view="다음 달 화살표 · 그 달 1일 선택" style="width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;color:var(--textTertiary);cursor:pointer"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     <span id="todayBtn" role="button" data-view="오늘 단추 · 누르면 오늘이 든 주로 가서 오늘 선택" style="position:absolute;right:16px;top:50%;transform:translateY(-50%);height:32px;padding:0 12px;border-radius:var(--radius-pill);background:var(--bgSurface);color:var(--textPrimary);display:inline-flex;align-items:center;font:var(--font-labelMdBold);letter-spacing:var(--tracking-labelMdBold);cursor:pointer">오늘</span>
   </div>
   <div style="display:${UI==='a'?'grid':'none'};grid-template-columns:repeat(7,1fr);padding:8px 12px 4px" data-view="요일 머리(월~일)">${[0,1,2,3,4,5,6].map(i=>WD[(i+START)%7]).map(w=>`<span style="text-align:center;font:var(--font-labelMd);letter-spacing:var(--tracking-labelMd);color:var(--textTertiary)">${w}</span>`).join('')}</div>
@@ -77,7 +77,7 @@
     pager.querySelectorAll('[data-k]').forEach(c=>c.onclick=()=>{sel=c.dataset.k;update();});
   }
   function goWeek(k,smooth){
-    if(UI==='b'){const el=pager.querySelector(`[data-k="${weekStart(k)}"]`);pager.scrollTo({left:el.offsetLeft-pager.offsetLeft-16,behavior:smooth?'smooth':'auto'});return;}
+    if(UI==='b'){const el=pager.querySelector(`[data-k="${weekStart(k)}"]`),se=pager.querySelector(`[data-k="${k}"]`);let x=el.offsetLeft-pager.offsetLeft-16;const xs=se.offsetLeft-pager.offsetLeft;if(xs+60>x+pager.clientWidth-16)x=xs+60+16-pager.clientWidth;pager.scrollTo({left:x,behavior:smooth?'smooth':'auto'});return;}
     const i=weeks.indexOf(weekStart(k));
     pager.scrollTo({left:i*pager.clientWidth,behavior:smooth?'smooth':'auto'});
   }
@@ -96,9 +96,10 @@
     if(w && w!==weekStart(sel)){const off=(D(sel).getUTCDay()-START+7)%7; sel=K(add(D(w),off)); update();}
   },120);});
   tb.onclick=()=>{sel=sc.today;update();goWeek(sel,true);};
-  const stepW=(n)=>{if(UI==='b'){sel=K(add(D(sel),7*n));update();goWeek(sel,true);}else pager.scrollBy({left:n*pager.clientWidth,behavior:'smooth'});};
-  wrap.querySelector('#prevW').onclick=()=>stepW(-1);
-  wrap.querySelector('#nextW').onclick=()=>stepW(1);
+  // 화살표 = 달 이동 · 그 달 1일을 고르고 1일이 든 주를 보여 줌
+  const stepM=(n)=>{const d=D(sel);sel=K(new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+n,1)));update();goWeek(sel,true);};
+  wrap.querySelector('#prevW').onclick=()=>stepM(-1);
+  wrap.querySelector('#nextW').onclick=()=>stepM(1);
 
   function drawBody(){
     const list=sc.sched[sel]||[];
