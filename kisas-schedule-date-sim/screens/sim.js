@@ -40,15 +40,18 @@
         const g=document.createElement('span');
         const newMonth=D(prev).getUTCMonth()!==D(k).getUTCMonth();
         g.setAttribute('data-view','날짜 건너뜀 표시 · 새 부품(디자인 확인 필요)');
-        g.style.cssText='flex:none;width:30px;height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--textTertiary);font:var(--font-labelMd);letter-spacing:var(--tracking-labelMd)';
-        g.innerHTML=newMonth?`<span style="white-space:nowrap;font-weight:700">${D(k).getUTCMonth()+1}월</span>`:'<span style="font-size:18px;line-height:1">⋮</span>';
+        g.style.cssText='flex:none;width:34px;height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--textTertiary);font:var(--font-labelMd);letter-spacing:var(--tracking-labelMd)';
+        const newYear=D(prev).getUTCFullYear()!==D(k).getUTCFullYear();
+        g.innerHTML=newMonth?`<span style="white-space:nowrap;font-weight:700;text-align:center;line-height:1.3">${newYear?String(D(k).getUTCFullYear()).slice(2)+'년<br>':''}${D(k).getUTCMonth()+1}월</span>`:'<span style="font-size:18px;line-height:1">⋮</span>';
         strip.appendChild(g);
       }
       const c=(k===sel?cellOn:cellOff).cloneNode(true);
       c.querySelector('span').textContent=WD[D(k).getUTCDay()];
       c.querySelector('b').textContent=D(k).getUTCDate();
       c.dataset.k=k;
-      if(sc.sched[k] && k!==sel){c.querySelector('i').style.cssText+=';background:var(--bgBrand);opacity:1';}
+      c.style.position='relative';
+      if(sc.sched[k]){const dot=document.createElement('em');dot.setAttribute('data-view','일정 있는 날 점 · 제안');
+        dot.style.cssText='position:absolute;bottom:10px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:'+(k===sel?'var(--textInverse)':'var(--bgBrand)');c.appendChild(dot);}
       c.onclick=()=>{sel=k;render(false);};
       strip.appendChild(c);
     });
@@ -87,5 +90,5 @@
   }
   render(true);
   const look=new URLSearchParams(location.search).get('look');
-  if(look){const el=strip.querySelector(`[data-k="${look}"]`); if(el) strip.scrollLeft=el.offsetLeft-16;}
+  if(look==='end'){strip.scrollLeft=strip.scrollWidth;} else if(look){const el=strip.querySelector(`[data-k="${look}"]`); if(el) strip.scrollLeft=el.offsetLeft-16;}
 })();
