@@ -41,9 +41,8 @@
     <span id="todayBtn" role="button" data-view="오늘 단추 · 누르면 오늘이 든 주로 가서 오늘 선택" style="position:absolute;right:16px;top:50%;transform:translateY(-50%);height:32px;padding:0 12px;border-radius:var(--radius-pill);background:var(--bgSurface);color:var(--textPrimary);display:inline-flex;align-items:center;font:var(--font-labelMdBold);letter-spacing:var(--tracking-labelMdBold);cursor:pointer">오늘</span>
   </div>
   <div style="display:grid;grid-template-columns:repeat(7,1fr);padding:8px 12px 4px" data-view="요일 머리(일~토)">${[0,1,2,3,4,5,6].map(i=>WD[(i+START)%7]).map(w=>`<span style="text-align:center;font:var(--font-labelMd);letter-spacing:var(--tracking-labelMd);color:var(--textTertiary)">${w}</span>`).join('')}</div>
-  <div id="pager" class="c8-qa-scroll" style="display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none" data-view="주 넘김 · 좌우로 밀면 지난주/다음주"></div>
-  <div id="selLabel" style="padding:16px 16px 0;font:var(--font-labelLg);letter-spacing:var(--tracking-labelLg);color:var(--textSecondary)" data-view="고른 날짜"></div>`;
-  const pager=wrap.querySelector('#pager'), ym=wrap.querySelector('#ym'), tb=wrap.querySelector('#todayBtn'), selLabel=wrap.querySelector('#selLabel');
+  <div id="pager" class="c8-qa-scroll" style="display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none" data-view="주 넘김 · 좌우로 밀면 지난주/다음주"></div>`;
+  const pager=wrap.querySelector('#pager'), ym=wrap.querySelector('#ym'), tb=wrap.querySelector('#todayBtn');
 
   function cell(k){
     const d=D(k), isSel=k===sel, isToday=k===sc.today, has=!!sc.sched[k];
@@ -64,7 +63,7 @@
     const d=D(sel);
     ym.innerHTML=`<span style="color:var(--textTertiary)">${d.getUTCFullYear()}년</span> ${d.getUTCMonth()+1}월`;
     tb.style.visibility=(TODAY_BTN==='always'||sel!==sc.today)?'visible':'hidden';
-    selLabel.textContent=`${d.getUTCMonth()+1}월 ${d.getUTCDate()}일 ${WD[d.getUTCDay()]}요일`;
+    document.body.dataset.sel=sel;
     const left=pager.scrollLeft; drawPager(); pager.scrollLeft=left;
     drawBody();
   }
@@ -80,7 +79,7 @@
 
   function drawBody(){
     const list=sc.sched[sel]||[];
-    host.innerHTML='<div style="height:16px"></div>';
+    host.innerHTML='<div style="height:20px"></div>';
     if(list.length){
       list.forEach(r=>{const c=card.cloneNode(true);
         c.querySelector('.cbm-meet__date small').textContent=r[0];c.querySelector('.cbm-meet__date b').textContent=r[1];
