@@ -83,7 +83,7 @@
   }
   function update(){
     const d=D(sel);
-    ym.innerHTML=`<span style="color:var(--textTertiary)">${d.getUTCFullYear()}년</span> ${d.getUTCMonth()+1}월`;
+    ym.textContent=`${d.getUTCFullYear()}년 ${d.getUTCMonth()+1}월`;
     tb.style.visibility=(TODAY_BTN==='always'||sel!==sc.today)?'visible':'hidden';
     document.body.dataset.sel=sel;
     const left=pager.scrollLeft; drawPager(); pager.scrollLeft=left;

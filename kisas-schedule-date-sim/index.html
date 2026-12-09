@@ -21,7 +21,7 @@ figcaption{font-size:13px;color:#999;margin-bottom:8px}
 .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:6px;background:#3a3a42;color:#ddd;margin-left:6px}
 </style></head><body>
 <header>
-<h1>[캠프 › 내 일정] 날짜 영역 · 주간 뷰 시뮬레이션 · A안 / B안</h1>
+<h1>[캠프 › 내 일정] 날짜 영역 · 주간 뷰 시뮬레이션 · <span style="color:#7da2ff">B안 확정</span> (A안은 비교용)</h1>
 <div class="note">정본 class-home 디자인 위에 날짜 영역만 주간 뷰로 바꿔 그렸습니다. 날짜 칸을 누르거나 주를 좌우로 밀고, 「오늘」과 「다음 일정 · 보기」를 눌러 볼 수 있습니다. 일정 데이터는 예시입니다.</div>
 <div class="rule"><ul id="rules">
 <li>첫 진입: 오늘이 든 한 주(월~일 7칸)를 보여 주고 오늘을 선택합니다.</li>
@@ -47,7 +47,7 @@ const SC=[
  {s:4,t:'④ 2/8 · 포스트캠프',d:'지난 캠프는 왼쪽으로 밀어서 봅니다. 다음 수업(2/12)은 이번 주 안에 점으로 보입니다.',q2:'at=2027-01-11',lc:'왼쪽으로 밀어 캠프 첫 주로 간 화면'}];
 document.getElementById('m').innerHTML=SC.map(x=>`<section><h2>${x.t}</h2><p>${x.d}</p><div class="row">
 <figure><figcaption>A안 · 첫 진입</figcaption><div class="ph"><iframe src="screens/sim-week.html?s=${x.s}" loading="lazy"></iframe></div></figure>
-<figure><figcaption>B안 정본 칸 · 첫 진입</figcaption><div class="ph"><iframe src="screens/sim-week.html?s=${x.s}&ui=b" loading="lazy"></iframe></div></figure>
+<figure><figcaption>B안(확정) · 첫 진입</figcaption><div class="ph"><iframe src="screens/sim-week.html?s=${x.s}&ui=b" loading="lazy"></iframe></div></figure>
 <figure><figcaption>A안 · ${x.lc}</figcaption><div class="ph"><iframe src="screens/sim-week.html?s=${x.s}&${x.q2}" loading="lazy"></iframe></div></figure>
 <figure><figcaption>B안 · ${x.lc}</figcaption><div class="ph"><iframe src="screens/sim-week.html?s=${x.s}&ui=b&${x.q2}" loading="lazy"></iframe></div></figure>
 </div></section>`).join('');
