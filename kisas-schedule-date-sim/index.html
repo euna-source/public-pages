@@ -21,7 +21,7 @@ figcaption{font-size:13px;color:#999;margin-bottom:8px}
 .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:6px;background:#3a3a42;color:#ddd;margin-left:6px}
 </style></head><body>
 <header>
-<h1>[캠프 › 내 일정] 날짜 영역 · 주간 뷰 시뮬레이션 · A안/B안</h1>
+<h1>[캠프 › 내 일정] 날짜 영역 · 주간 뷰 시뮬레이션 · A안 / B-1 / B-2</h1>
 <div class="note">정본 class-home 디자인 위에 날짜 영역만 주간 뷰로 바꿔 그렸습니다. 날짜 칸을 누르거나 주를 좌우로 밀고, 「오늘」과 「다음 일정 · 보기」를 눌러 볼 수 있습니다. 일정 데이터는 예시입니다.</div>
 <div class="rule"><ul id="rules">
 <li>첫 진입: 오늘이 든 한 주(월~일 7칸)를 보여 주고 오늘을 선택합니다.</li>
@@ -30,7 +30,9 @@ figcaption{font-size:13px;color:#999;margin-bottom:8px}
 <li>오늘 단추: 머리 오른쪽에 늘 보입니다. 누르면 오늘이 든 주로 가서 오늘을 선택합니다.</li>
 <li>오늘 표시: 오늘을 고르지 않았을 때 오늘 숫자를 파란 글자로 표시합니다(B안은 칸 테두리도 파랗게).</li>
 <li>고른 날짜 글(「12월 30일 수요일」)은 두지 않습니다.</li>
-<li>A안 = 원형 선택(요일 머리 따로) · B안 = 정본 날짜 칸을 크기·간격 그대로(60×80, 간격 8) 씀. 한 주가 화면보다 조금 넓어 토·일은 살짝 밀어서 봄. 날짜는 끊기지 않고 이어지며, 밀기만으로는 선택이 바뀌지 않음. 화살표는 선택을 한 주 앞뒤로 옮기고 그 주 월요일을 왼쪽에 맞춤.</li>
+<li>A안 = 원형 선택, 요일 머리 따로, 한 주 7칸이 한 화면.</li>
+<li>B-1 = 정본 날짜 칸을 크기·간격 그대로(60×80, 간격 8) 씀. 한 주가 화면보다 조금 넓어 토·일은 살짝 밀어서 봄. 날짜는 끊기지 않고 이어지며 밀기만으로는 선택이 바뀌지 않음. 화살표는 선택을 한 주 앞뒤로 옮기고 그 주 월요일을 왼쪽에 맞춤.</li>
+<li>B-2 = 정본 날짜 칸 모양을 한 주 7칸이 한 화면에 들어가게 폭만 줄임(약 46, 간격 6). 밀면 한 주씩 넘어가고 같은 요일이 골라짐(A안과 같은 동작).</li>
 <li>일정 있는 날: 숫자 아래 점.</li>
 <li>「다음 일정 · 보기」: 유지. 누르면 그 날짜가 든 주로 가서 그 날짜를 선택합니다.</li>
 <li>점 표시에 필요한 서버 값: 보이는 한 주(월~일)의 「일정 있는 날짜·개수」 기간 조회. 지금 서버는 하루 단위 조회와 다음 일정만 줍니다. <span class="tag">서버 협의 필요</span></li>
@@ -46,7 +48,10 @@ const SC=[
  {s:4,t:'④ 2/8 · 포스트캠프',d:'지난 캠프는 왼쪽으로 밀어서 봅니다. 다음 수업(2/12)은 이번 주 안에 점으로 보입니다.',q2:'at=2027-01-11',lc:'왼쪽으로 밀어 캠프 첫 주로 간 화면'}];
 document.getElementById('m').innerHTML=SC.map(x=>`<section><h2>${x.t}</h2><p>${x.d}</p><div class="row">
 <figure><figcaption>A안 · 첫 진입</figcaption><div class="ph"><iframe src="screens/sim-week.html?s=${x.s}" loading="lazy"></iframe></div></figure>
-<figure><figcaption>B안 · 첫 진입</figcaption><div class="ph"><iframe src="screens/sim-week.html?s=${x.s}&ui=b" loading="lazy"></iframe></div></figure>
-<figure><figcaption>B안 · ${x.lc}</figcaption><div class="ph"><iframe src="screens/sim-week.html?s=${x.s}&ui=b&${x.q2}" loading="lazy"></iframe></div></figure>
+<figure><figcaption>B-1 정본 칸 그대로 · 첫 진입</figcaption><div class="ph"><iframe src="screens/sim-week.html?s=${x.s}&ui=b" loading="lazy"></iframe></div></figure>
+<figure><figcaption>B-2 7일 한 화면 · 첫 진입</figcaption><div class="ph"><iframe src="screens/sim-week.html?s=${x.s}&ui=b2" loading="lazy"></iframe></div></figure>
+<figure><figcaption>A안 · ${x.lc}</figcaption><div class="ph"><iframe src="screens/sim-week.html?s=${x.s}&${x.q2}" loading="lazy"></iframe></div></figure>
+<figure><figcaption>B-1 · ${x.lc}</figcaption><div class="ph"><iframe src="screens/sim-week.html?s=${x.s}&ui=b&${x.q2}" loading="lazy"></iframe></div></figure>
+<figure><figcaption>B-2 · ${x.lc}</figcaption><div class="ph"><iframe src="screens/sim-week.html?s=${x.s}&ui=b2&${x.q2}" loading="lazy"></iframe></div></figure>
 </div></section>`).join('');
 </script></body></html>
