@@ -51,7 +51,7 @@
       c.dataset.k=k;
       c.style.position='relative';
       if(sc.sched[k]){const dot=document.createElement('em');dot.setAttribute('data-view','일정 있는 날 점 · 제안');
-        dot.style.cssText='position:absolute;bottom:10px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:'+(k===sel?'var(--textInverse)':'var(--bgBrand)');c.appendChild(dot);}
+        dot.style.cssText='position:absolute;bottom:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:'+(k===sel?'var(--textInverse)':'var(--bgBrand)');c.appendChild(dot);}
       c.onclick=()=>{sel=k;render(false);};
       strip.appendChild(c);
     });
