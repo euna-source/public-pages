@@ -44,18 +44,18 @@
   <div style="display:${UI==='b'?'none':'grid'};grid-template-columns:repeat(7,1fr);padding:8px 12px 4px" data-view="요일 머리(월~일)">${[0,1,2,3,4,5,6].map(i=>WD[(i+START)%7]).map(w=>`<span style="text-align:center;font:var(--font-labelMd);letter-spacing:var(--tracking-labelMd);color:var(--textTertiary)">${w}</span>`).join('')}</div>
   <div id="pager" class="c8-qa-scroll" style="display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none" data-view="주 넘김 · 좌우로 밀면 지난주/다음주"></div>`;
   const pager=wrap.querySelector('#pager'), ym=wrap.querySelector('#ym'), tb=wrap.querySelector('#todayBtn');
-  if(UI==='b') pager.style.marginTop='12px';
+  if(UI==='b'){pager.style.marginTop='12px';pager.style.gap='8px';pager.style.padding='0 16px';pager.style.scrollSnapType='none';}
 
   function cellB(k){
     const d=D(k), isSel=k===sel, isToday=k===sc.today, has=!!sc.sched[k];
     const bg=isSel?'var(--bgBrand)':'var(--bgSurface)';
     const wd=isSel?'var(--textInverse)':'var(--textTertiary)';
     const num=isSel?'var(--textInverse)':isToday?'var(--textBrand)':'var(--textPrimary)';
-    return `<span data-k="${k}" data-view="날짜 칸(정본 모양)${isToday?' · 오늘':''}" style="position:relative;height:84px;border-radius:var(--radius-20);background:${bg};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;${isToday&&!isSel?'box-shadow:inset 0 0 0 1.5px var(--bgBrand);':''}">
+    return `<span data-k="${k}" data-view="날짜 칸(정본 모양)${isToday?' · 오늘':''}" style="position:relative;flex:none;width:60px;height:80px;border-radius:var(--radius-20);background:${bg};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;${isToday&&!isSel?'box-shadow:inset 0 0 0 1.5px var(--bgBrand);':''}">
       <span style="font:var(--font-labelLg);letter-spacing:var(--tracking-labelLg);color:${wd}">${WD[d.getUTCDay()]}</span>
-      <i style="width:14px;height:1.5px;background:${wd};opacity:.5"></i>
+      <i style="width:16px;height:1.5px;background:${wd};opacity:.5"></i>
       <b style="font:var(--font-headingLg);font-weight:700;letter-spacing:var(--tracking-headingLg);color:${num}">${d.getUTCDate()}</b>
-      ${has?`<em data-view="일정 있는 날 점" style="position:absolute;bottom:6px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:${isSel?'var(--textInverse)':'var(--bgBrand)'}"></em>`:''}</span>`;
+      ${has?`<em data-view="일정 있는 날 점" style="position:absolute;bottom:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:${isSel?'var(--textInverse)':'var(--bgBrand)'}"></em>`:''}</span>`;
   }
   function cell(k){
     if(UI==='b') return cellB(k);
@@ -66,10 +66,17 @@
       <em style="position:absolute;bottom:0;width:5px;height:5px;border-radius:50%;background:${has?'var(--bgBrand)':'transparent'}" ${has?'data-view="일정 있는 날 점"':''}></em></span>`;
   }
   function drawPager(){
+    if(UI==='b'){
+      const all=[];weeks.forEach(w=>all.push(...range(w,K(add(D(w),6)))));
+      pager.innerHTML=all.map(cell).join('');
+      pager.querySelectorAll('[data-k]').forEach(c=>c.onclick=()=>{sel=c.dataset.k;update();});
+      return;
+    }
     pager.innerHTML=weeks.map(w=>`<div data-w="${w}" style="flex:none;width:100%;scroll-snap-align:start;display:grid;grid-template-columns:repeat(7,1fr);${UI==='b'?'gap:6px;padding:0 16px':'padding:0 12px'};box-sizing:border-box">${range(w,K(add(D(w),6))).map(cell).join('')}</div>`).join('');
     pager.querySelectorAll('[data-k]').forEach(c=>c.onclick=()=>{sel=c.dataset.k;update();});
   }
   function goWeek(k,smooth){
+    if(UI==='b'){const el=pager.querySelector(`[data-k="${weekStart(k)}"]`);pager.scrollTo({left:el.offsetLeft-pager.offsetLeft-16,behavior:smooth?'smooth':'auto'});return;}
     const i=weeks.indexOf(weekStart(k));
     pager.scrollTo({left:i*pager.clientWidth,behavior:smooth?'smooth':'auto'});
   }
@@ -83,13 +90,14 @@
   }
   // 주를 넘기면 선택은 넘긴 주의 같은 요일로 옮긴다
   let tmr;
-  pager.addEventListener('scroll',()=>{clearTimeout(tmr);tmr=setTimeout(()=>{
+  pager.addEventListener('scroll',()=>{if(UI==='b')return;clearTimeout(tmr);tmr=setTimeout(()=>{
     const w=weeks[Math.round(pager.scrollLeft/pager.clientWidth)];
     if(w && w!==weekStart(sel)){const off=(D(sel).getUTCDay()-START+7)%7; sel=K(add(D(w),off)); update();}
   },120);});
   tb.onclick=()=>{sel=sc.today;update();goWeek(sel,true);};
-  wrap.querySelector('#prevW').onclick=()=>pager.scrollBy({left:-pager.clientWidth,behavior:'smooth'});
-  wrap.querySelector('#nextW').onclick=()=>pager.scrollBy({left:pager.clientWidth,behavior:'smooth'});
+  const stepW=(n)=>{if(UI==='b'){sel=K(add(D(sel),7*n));update();goWeek(sel,true);}else pager.scrollBy({left:n*pager.clientWidth,behavior:'smooth'});};
+  wrap.querySelector('#prevW').onclick=()=>stepW(-1);
+  wrap.querySelector('#nextW').onclick=()=>stepW(1);
 
   function drawBody(){
     const list=sc.sched[sel]||[];
