@@ -795,8 +795,8 @@
     "slug": "c8-case-261212-pm",
     "mode": "main",
     "url": "https://euna-source.github.io/public-pages/c8-case-261212-pm/",
-    "last_kind": "new",
-    "last_sha256": "74a898802dec02a19b27b68e5ed601aa64ab9188ff8142ba1e9d3d5af879c086",
-    "timestamp": "2026-12-11T15:16:16.445637Z"
+    "last_kind": "redeploy",
+    "last_sha256": "4a0e23cc8373493ea1bcf856dd05a6fd0660528c99dc11300190890bacf70584",
+    "timestamp": "2026-12-11T15:22:01.311225Z"
   }
 }
