@@ -1510,5 +1510,13 @@
     "last_kind": "new",
     "last_sha256": "abfc938e2f887a9a9cab12f9b52fa9b6080cb3278031d6c1886637767eb7b4ff",
     "timestamp": "2026-12-11T01:10:20.327651Z"
+  },
+  "c8-voiceroom-decide-1211": {
+    "slug": "c8-voiceroom-decide-1211",
+    "mode": "main",
+    "url": "https://euna-source.github.io/public-pages/c8-voiceroom-decide-1211/",
+    "last_kind": "new",
+    "last_sha256": "3a058aea35aa27ed2cbce70e290326785a6e6475007c74e97cedb534acb78a3e",
+    "timestamp": "2026-12-11T10:37:44.149214Z"
   }
 }

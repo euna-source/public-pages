@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>보이스룸 정책 — 샐리 확인 5건</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#111;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:720px;margin:0 auto;padding:28px 18px 64px}
+h1{font-size:24px;line-height:1.35;margin:0 0 6px;font-weight:700}
+.sub{color:#555;margin:0 0 18px}
+.intro{margin:0 0 22px}
+.box{background:#f3f3f3;border-radius:10px;padding:16px 18px;margin:0 0 28px}
+.box h2{font-size:17px;margin:0 0 8px;font-weight:600}
+.box ul{margin:0 0 10px;padding-left:20px}
+.box li{margin:4px 0}
+.box .note{margin:0;color:#444;font-size:16px}
+.q{border:1px solid #ccc;border-radius:12px;padding:18px;margin:0 0 20px}
+.q h2{font-size:18px;margin:0 0 6px;font-weight:600;line-height:1.45}
+.q .qid{color:#777;font-weight:400;margin-right:6px}
+.why{color:#666;font-size:15px;margin:0 0 14px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid #ddd;border-radius:10px;padding:12px 14px;margin:0 0 10px;cursor:pointer}
+.opt:has(input:checked){border-color:#111;background:#f7f7f7}
+.opt input{margin:4px 0 0;flex:0 0 auto;width:18px;height:18px;accent-color:#111}
+.opt .body{flex:1 1 auto;min-width:0}
+.opt .lab{display:block}
+.opt .key{color:#555;margin-right:4px}
+.rec{display:inline-block;font-size:12px;line-height:1.4;border:1px solid #111;border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.detail{display:block;color:#666;font-size:15px;margin-top:4px}
+.custom{width:100%;margin-top:8px;font:inherit;font-size:16px;padding:8px 10px;border:1px solid #bbb;border-radius:8px}
+.memo{display:block;margin-top:12px;font-size:15px;color:#555}
+.memo input,.all textarea{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;padding:8px 10px;border:1px solid #bbb;border-radius:8px;color:#111}
+.already{margin:28px 0}
+.already h2,.all h2{font-size:18px;margin:0 0 8px;font-weight:600}
+.already ul{margin:0;padding-left:20px}
+.already li{margin:4px 0}
+.all textarea{min-height:96px;resize:vertical}
+.actions{margin:24px 0 0}
+#copy{font:inherit;font-size:17px;width:100%;padding:14px;border:0;border-radius:10px;background:#111;color:#fff;cursor:pointer}
+#status{min-height:1.6em;margin:10px 0 0;color:#333;text-align:center}
+#fallback{display:none;width:100%;min-height:240px;margin-top:10px;font:inherit;font-size:15px;padding:10px;border:1px solid #bbb;border-radius:8px}
+.reset{display:inline-block;margin-top:28px;font-size:14px;color:#666;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;font-family:inherit}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script id="data" type="application/json">{
+ "title": "보이스룸 정책 — 샐리 확인 5건",
+ "subtitle": "CCO-199 채팅 보이스룸 · 12/14 기획 공유 전에 정할 것",
+ "intro": "결정 필요 14건 중 9건은 기본값으로 정해 정책에 넣었고, 아래 5건만 남았어요. 추천을 골라 두었으니 다르게 하고 싶은 곳만 바꾸면 돼요. 고른 답은 이 기기에 자동 저장되고, 다 고른 뒤 「답 복사하기」를 눌러 키키에게 붙여 넣어 주세요.",
+ "explainer": {
+  "heading": "인원은 세 숫자로 나눠요",
+  "lines": [
+   "채팅방 정원 — 채팅방 멤버 수. 지금 100명이고, 오픈채팅은 나중에 크게 늘릴 수 있어요.",
+   "입장 상한 — 보이스룸에 동시에 들어올 수 있는 인원.",
+   "발표자 상한 — 말할 권한을 가진 인원(마이크를 켰는지와 상관없이)."
+  ],
+  "note": "보이스룸 두 숫자는 채팅방 정원과 떼어 서버 값으로 둡니다. 그래서 채팅방이 4,000명이 돼도 보이스룸은 서버 값만큼만 들어오고, 앱을 업데이트하지 않고 숫자를 바꿀 수 있어요. 참고로 카카오 보이스룸은 최대 1,500명에 말하는 사람은 진행자 포함 10명이에요. 듣기만 해도 1인당 시간만큼 비용이 들어서, 100명이 2시간 꽉 차면 방 하나에 약 12달러예요."
+ },
+ "questions": [
+  {
+   "id": "Q1",
+   "title": "보이스룸 인원과 시간",
+   "why": "개발이 서버 값과 만석 처리를 만들려면 처음 숫자가 필요해요. 나중에 앱 업데이트 없이 바꿀 수 있어요.",
+   "options": [
+    {
+     "key": "A",
+     "label": "전체 같이 대화 8명 · 발표자·청취자 100명(발표자 8명) · 방 최대 2시간 · 혼자 남으면 5분 뒤 종료",
+     "recommended": true,
+     "detail": "100명 채팅방이 모두 들을 수 있고, 다 같이 말하는 방은 소리가 엉키지 않게 작게. 8명이면 두 방식의 말하는 인원이 같아요."
+    },
+    {
+     "key": "B",
+     "label": "전체 같이 대화 6명 · 발표자·청취자 50명(발표자 6명) · 방 최대 1시간 · 혼자 남으면 5분 뒤 종료",
+     "detail": "비용과 진행 부담을 더 줄이는 쪽. 100명 채팅방에서 절반은 못 들어와요."
+    },
+    {
+     "key": "C",
+     "label": "전체 같이 대화 10명 · 발표자·청취자 200명(발표자 10명) · 방 최대 2시간 · 혼자 남으면 10분 뒤 종료",
+     "detail": "카카오에 가까운 쪽. 채팅방 정원을 200명으로 올리면 맞는 값이에요."
+    }
+   ],
+   "allow_custom": true
+  },
+  {
+   "id": "Q2",
+   "title": "보이스룸을 시작할 때 기본으로 골라 둘 방식",
+   "why": "12/7에는 「듣기 기본」으로 정했는데, 12/9 디자인 시안은 「전체 같이 대화」를 기본으로 골라 두었어요. 둘 중 하나로 맞춰야 해요.",
+   "options": [
+    {
+     "key": "A",
+     "label": "전체 같이 대화를 기본 선택",
+     "recommended": true,
+     "detail": "시안 그대로. 대부분 소규모 대화라 바로 말하는 쪽이 자연스럽고, 마이크는 어느 방식이든 꺼진 채 들어가요."
+    },
+    {
+     "key": "B",
+     "label": "발표자·청취자를 기본 선택",
+     "detail": "12/7 「듣기 기본」과 맞음. 큰 오픈채팅에서 소음이 적지만 작은 방에서는 손들기가 번거로워요."
+    }
+   ]
+  },
+  {
+   "id": "Q3",
+   "title": "오픈채팅에서 보이스룸을 열 수 있는 사람",
+   "why": "팀·프로젝트·1:1은 멤버 누구나 열어요. 오픈채팅은 처음 보는 사람이 많고 채팅방당 보이스룸이 하나뿐이라 따로 정해요.",
+   "options": [
+    {
+     "key": "A",
+     "label": "오픈채팅 방장만",
+     "recommended": true,
+     "detail": "광고로 낯선 사람이 몰리는 시기에 자리 독점과 시작 알림 남발을 막아요. 카카오도 방장·부방장만 열어요. 부운영자 기능이 생기면 넓혀요."
+    },
+    {
+     "key": "B",
+     "label": "오픈채팅 멤버 누구나",
+     "detail": "대화가 더 자주 열리지만, 한 사람이 자리를 차지하면 방장이 방을 끝내야 해요."
+    }
+   ]
+  },
+  {
+   "id": "Q4",
+   "title": "통화 중 참여자 프로필을 볼 때",
+   "why": "목표는 대화에서 프로필·노크로 이어지는 것인데, 지금 iOS는 보이스룸 화면을 벗어나면 퇴장이에요. 진행자가 사진을 누르면 방이 끝나요.",
+   "options": [
+    {
+     "key": "A",
+     "label": "통화 화면 위에 프로필을 시트로 열고, 닫으면 통화 화면으로 돌아옴",
+     "recommended": true,
+     "detail": "소리·마이크는 그대로. 미니 플레이어 없이도 돌아올 길이 있어 1/5 일정에 맞아요. 시트 안에서 더 깊이 들어가면 확인 뒤 퇴장."
+    },
+    {
+     "key": "B",
+     "label": "프로필 화면으로 이동해도 듣기·말하기 유지",
+     "detail": "더 자유롭지만 미니 플레이어가 없어 통화 화면으로 돌아오는 길을 새로 만들어야 해요."
+    },
+    {
+     "key": "C",
+     "label": "지금 iOS대로 — 확인 뒤 퇴장하고 프로필로 이동",
+     "detail": "개발이 가장 적지만 진행자가 누르면 방이 끝나고, 프로필 연결 목표가 약해져요."
+    }
+   ]
+  },
+  {
+   "id": "Q5",
+   "title": "다른 참여자의 마이크를 끄는 기능",
+   "why": "12/10 회의에서 개발은 「없으면 통제가 안 된다」고 했고, 시안에는 「청취자로 내리기」만 있어요. 전체 같이 대화 방에는 내리는 수단이 없어요.",
+   "options": [
+    {
+     "key": "A",
+     "label": "넣음 — 진행자·채팅방 관리자가 두 방식 모두에서 끌 수 있고, 꺼진 사람은 본인이 다시 켤 수 있음",
+     "recommended": true,
+     "detail": "소음이 나는 사람을 내보내지 않고 정리할 수 있어요. 시안에 참여자 시트 메뉴 하나를 더해야 해요."
+    },
+    {
+     "key": "B",
+     "label": "1차에서 뺌 — 내보내기로만 대응",
+     "detail": "디자인·개발이 줄지만, 마이크를 켜 둔 선의의 참여자도 내보내야 해요(그 방이 끝날 때까지 다시 못 들어옴)."
+    }
+   ]
+  }
+ ],
+ "already": {
+  "heading": "기본값으로 넣은 것 (바꾸고 싶으면 메모에)",
+  "lines": [
+   "1:1 채팅방도 포함 — 방식 선택 없이 두 사람이 바로 대화, 한 사람이 나가면 종료",
+   "통화 중 대화 방식 바꾸기는 1차에서 뺌 — 잘못 골랐으면 종료하고 다시 열기",
+   "모든 방식에서 마이크는 꺼진 채 입장·발표자 승격·전화 뒤 복귀",
+   "내보낸 사람은 그 보이스룸이 끝날 때까지 다시 못 들어옴",
+   "채팅방 관리자는 진행자가 아니어도 방을 끝낼 수 있음, 진행자를 내보내지는 못함",
+   "차단한 사람과 같은 방 — 입장은 막지 않고 내 기기에서만 그 사람 목소리 꺼짐",
+   "연령·약관(아고라 국외 이전)은 개인정보 담당·법무 확인으로 넘김"
+  ]
+ }
+}</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('data').textContent);
+var KEY='c8-voiceroom-decide-1211';
+var app=document.getElementById('app');
+function el(t,a,txt){var e=document.createElement(t);if(a)for(var k in a){if(k==='class')e.className=a[k];else e.setAttribute(k,a[k]);}if(txt!=null)e.textContent=txt;return e;}
+function defaults(){var s={q:{},all:''};D.questions.forEach(function(q){var r=q.options.filter(function(o){return o.recommended;})[0]||q.options[0];s.q[q.id]={pick:r.key,custom:'',memo:''};});return s;}
+function load(){var s=defaults();try{var v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.q){D.questions.forEach(function(q){if(v.q[q.id])s.q[q.id]=Object.assign(s.q[q.id],v.q[q.id]);});s.all=v.all||'';}}catch(e){}return s;}
+var S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+app.appendChild(el('h1',null,D.title));
+app.appendChild(el('p',{class:'sub'},D.subtitle));
+app.appendChild(el('p',{class:'intro'},D.intro));
+var bx=el('section',{class:'box'});bx.appendChild(el('h2',null,D.explainer.heading));
+var ul=el('ul');D.explainer.lines.forEach(function(l){ul.appendChild(el('li',null,l));});bx.appendChild(ul);
+bx.appendChild(el('p',{class:'note'},D.explainer.note));app.appendChild(bx);
+
+D.questions.forEach(function(q){
+  var st=S.q[q.id];
+  var c=el('section',{class:'q',id:'card-'+q.id});
+  var h=el('h2');h.appendChild(el('span',{class:'qid'},q.id));h.appendChild(document.createTextNode(q.title));c.appendChild(h);
+  c.appendChild(el('p',{class:'why'},q.why));
+  var opts=q.options.slice();if(q.allow_custom)opts.push({key:'custom',label:'직접 입력'});
+  opts.forEach(function(o){
+    var lb=el('label',{class:'opt'});
+    var inp=el('input',{type:'radio',name:q.id,value:o.key});if(st.pick===o.key)inp.checked=true;
+    var body=el('span',{class:'body'});var lab=el('span',{class:'lab'});
+    if(o.key!=='custom')lab.appendChild(el('span',{class:'key'},o.key));
+    lab.appendChild(document.createTextNode(o.label));
+    if(o.recommended)lab.appendChild(el('span',{class:'rec'},'추천'));
+    body.appendChild(lab);
+    if(o.detail)body.appendChild(el('span',{class:'detail'},o.detail));
+    if(o.key==='custom'){var ci=el('input',{type:'text',class:'custom','aria-label':q.id+' 직접 입력'});ci.value=st.custom||'';
+      ci.addEventListener('input',function(){st.custom=ci.value;if(ci.value){st.pick='custom';inp.checked=true;}save();});
+      ci.addEventListener('focus',function(){st.pick='custom';inp.checked=true;save();});body.appendChild(ci);}
+    inp.addEventListener('change',function(){if(inp.checked){st.pick=o.key;save();}});
+    lb.appendChild(inp);lb.appendChild(body);c.appendChild(lb);
+  });
+  var m=el('label',{class:'memo'},'메모(선택)');var mi=el('input',{type:'text'});mi.value=st.memo||'';
+  mi.addEventListener('input',function(){st.memo=mi.value;save();});m.appendChild(mi);c.appendChild(m);
+  app.appendChild(c);
+});
+
+var al=el('section',{class:'already'});al.appendChild(el('h2',null,D.already.heading));
+var ul2=el('ul');D.already.lines.forEach(function(l){ul2.appendChild(el('li',null,l));});al.appendChild(ul2);app.appendChild(al);
+
+var all=el('section',{class:'all'});var lab=el('label');lab.appendChild(el('h2',null,'전체 메모'));
+var ta=el('textarea');ta.value=S.all||'';ta.addEventListener('input',function(){S.all=ta.value;save();});lab.appendChild(ta);all.appendChild(lab);app.appendChild(all);
+
+var act=el('div',{class:'actions'});var btn=el('button',{id:'copy',type:'button'},'답 복사하기');
+var status=el('p',{id:'status','aria-live':'polite'});var fb=el('textarea',{id:'fallback',readonly:'readonly','aria-label':'복사할 답'});
+act.appendChild(btn);act.appendChild(status);act.appendChild(fb);app.appendChild(act);
+var rs=el('button',{class:'reset',type:'button'},'처음으로 되돌리기');app.appendChild(rs);
+
+function buildAnswer(){
+  var out=['보이스룸 정책 답 (2026-12-11 페이지)'];
+  D.questions.forEach(function(q){var st=S.q[q.id];var a;
+    if(st.pick==='custom'){a='직접 입력 '+(st.custom||'(비어 있음)');}
+    else{var o=q.options.filter(function(x){return x.key===st.pick;})[0]||q.options[0];a=o.key+(o.recommended?'(추천)':'')+' '+o.label;}
+    out.push(q.id+' '+q.title+': '+a);
+    if(st.memo&&st.memo.trim())out.push('  메모: '+st.memo.trim());
+  });
+  out.push('전체 메모: '+((S.all||'').trim()||'없음'));
+  return out.join('\n');
+}
+window.buildAnswer=buildAnswer;
+function showFallback(t){fb.value=t;fb.style.display='block';fb.focus();fb.select();status.textContent='아래 글을 길게 눌러 복사해 주세요.';}
+btn.addEventListener('click',function(){var t=buildAnswer();
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){status.textContent='복사했어요';fb.style.display='none';},function(){showFallback(t);});}
+  else showFallback(t);
+});
+rs.addEventListener('click',function(){if(confirm('고른 답과 메모를 모두 처음으로 되돌릴까요?')){try{localStorage.removeItem(KEY);}catch(e){}location.reload();}});
+})();
+</script>
+</body>
+</html>
