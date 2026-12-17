@@ -88,9 +88,9 @@ mark.filled{background:#fff3b0;color:inherit;border-radius:3px;padding:0 2px}.ve
 <div class="cover"><div class="container">
 <p class="eyebrow">크리에이터클럽 · 27.03.0 · 앱푸시 · 알림 목록 · 알림 설정</p>
 <h1>앱푸시 알림 정본 문서</h1>
-<p class="lede">27.03.0에서 앱이 보내는 모든 알림의 받는 사람, 보내는 때, 앱푸시를 끄는 곳, 눌렀을 때 열리는 화면을 정리했습니다. 알림마다 카드 하나로 정리하되, 문구가 같은 알림은 한 카드로 묶었습니다. 「보기」에서 「신규」·「변경」·「보내지 않음」을 고르면 27.03.0 변경분만 볼 수 있습니다.</p>
+<p class="lede">27.03.0에서 앱이 보내는 모든 알림의 받는 사람, 보내는 때, 앱푸시를 끄는 곳, 눌렀을 때 열리는 화면을 정리했습니다. 알림마다 카드 한 장을 사용했습니다. 문구가 같은 알림은 한 카드로 묶었습니다. 「보기」에서 「신규」·「변경」·「보내지 않음」을 선택하면 27.03.0에서 바뀐 내용만 볼 수 있습니다.</p>
 <div class="basis"><b>앱푸시를 끄는 순서와 스위치</b><p>휴대폰 권한과 「푸시 알림 받기」, 반응·관계·소식·채티 스위치, 프로젝트·팀·채팅방·더보기 스위치가 어떤 순서로 앱푸시를 막는지, 스위치를 켤 때 띄우는 팝업, 서버 저장 방식은 <a href="https://cre8orclub.atlassian.net/browse/CCO-177">CCO-177</a>(26.46.0 적용)에서 정했습니다. 이 페이지는 알림마다 받는 사람, 보내는 때, 문구, 누르면 가는 화면, 쌓이는 탭, 끄는 스위치를 담습니다.</p><p>앱을 보고 있을 때도 노크 도착·노크 수락·새 지원자·지원 수락 알림은 휴대폰 알림으로 띄웁니다(26.44.0~, CCQ-907). 그 밖의 반응·관계·소식 알림은 아직 정하지 않았습니다.</p></div>
-<div class="meta"><span>버전 27.03.0</span><span>27.03.0 그룹 채팅방 초대·종료 알림(CCO-202·CCO-204)과 보이스룸 알림(CCO-199) 반영, 확정</span><span>최종 업데이트 2026-12-17</span><span><a href="https://euna-source.github.io/public-pages/c8-app-push-canon-v26-42-0/">v26.42.0 보관본</a></span></div>
+<div class="meta"><span>버전 27.03.0</span><span>27.03.0 그룹 채팅방 초대·종료 알림(CCO-202·CCO-204)과 보이스룸 알림(CCO-199)을 반영하고 확정했습니다.</span><span>최종 업데이트 2026-12-17</span><span><a href="https://euna-source.github.io/public-pages/c8-app-push-canon-v26-42-0/">v26.42.0 보관본</a></span></div>
 <div class="hbtns"><button type="button" id="copyLink">링크 복사</button><button type="button" id="dlAi">AI 개발용 문서 내려받기</button><a href="https://euna-source.github.io/public-pages/c8-app-push-canon-v26-42-0/">v26.42.0 보관본(공통 규칙 9개·코드·딥링크 칸)</a><a href="#history">버전 기록</a></div><div class="stats"><div class="stat"><b>80</b><span>27.03.0 알림 · 카드 74장</span></div><div class="stat n"><b>5</b><span>신규 알림 · 카드 5장</span></div><div class="stat m"><b>11</b><span>변경 알림 · 카드 11장</span></div><div class="stat"><b>62</b><span>유지 알림 · 카드 56장</span></div><div class="stat x"><b>2</b><span>보내지 않는 알림 · 카드 2장</span></div></div>
 <p class="foot">숫자는 알림 개수입니다. 문구가 같은 알림 여러 개를 카드 하나로 묶은 곳이 있어서 카드 수가 더 적습니다. 예: 「새 프로젝트 · 일촌과 팔로워에게」 카드 1장 = 알림 2개. 아래 필터의 숫자는 카드 수입니다.</p>
 </div></div>
@@ -231,19 +231,19 @@ mark.filled{background:#fff3b0;color:inherit;border-radius:3px;padding:0 2px}.ve
 <div class="body">
  <dl><dt>받는 사람</dt><dd>지원자</dd><dt>보내는 때</dt><dd>리더가 지원을 거절했을 때</dd><dt>누르면 이동</dt><dd>모집 공고 · 하단 버튼 「수락되지 않음」</dd></dl>
  <div class="copy"><div class="cl">앱푸시</div><div class="push"><div class="ph"><span class="appic"></span>Cre8orClub<span class="now">지금</span></div><b><span class="v">{프로젝트 이름}</span></b><p>이번에는 함께하지 못하게 됐어요.</p></div><div class="cl">알림 목록</div><div class="lst"><span class="lab">프로젝트</span><p>이번에는 <span class="v">{프로젝트 이름}</span> 프로젝트에 함께하지 못하게 됐어요.</p></div></div>
-</div></article><article class="card" data-kind="mod" data-tab="관계" data-s="N14 멤버 내보내기 내보내진 멤버 리더가 프로젝트 멤버 관리에서 내보내기를 눌렀을 때. 내보내진 멤버는 프로젝트와 참여 중인 모든 채팅방에서 제외됩니다 개발 확인 관계 프로젝트 관계 ">
+</div></article><article class="card" data-kind="mod" data-tab="관계" data-s="N14 멤버 내보내기 내보내진 멤버 리더가 프로젝트 멤버 관리에서 내보내기를 누르면 보냅니다. 내보내진 멤버는 프로젝트와 참여 중인 모든 채팅방에서 제외됩니다. 개발 확인 관계 프로젝트 관계 ">
 <header><h3>멤버 내보내기</h3><span class="kind k-mod">변경</span><span class="aid">알림 정본 번호 N14</span></header>
 <div class="metas"><span class="chip tab-g">관계 탭</span><span class="meta-i"><em>라벨</em>프로젝트</span><span class="meta-i"><em>앱 설정</em>관계 알림</span><span class="meta-i"><em>메뉴에서 끄기</em>없음</span></div>
 <div class="body">
- <dl><dt>받는 사람</dt><dd>내보내진 멤버</dd><dt>보내는 때</dt><dd>리더가 프로젝트 멤버 관리에서 내보내기를 눌렀을 때. 내보내진 멤버는 프로젝트와 참여 중인 모든 채팅방에서 제외됩니다 <span class="dr">개발 확인</span></dd><dt>누르면 이동</dt><dd>모집 공고 · 하단 버튼 「참여 불가」</dd></dl>
+ <dl><dt>받는 사람</dt><dd>내보내진 멤버</dd><dt>보내는 때</dt><dd>리더가 프로젝트 멤버 관리에서 내보내기를 누르면 보냅니다. 내보내진 멤버는 프로젝트와 참여 중인 모든 채팅방에서 제외됩니다. <span class="dr">개발 확인</span></dd><dt>누르면 이동</dt><dd>모집 공고 · 하단 버튼 「참여 불가」</dd></dl>
  <div class="copy"><div class="cl">앱푸시</div><div class="push"><div class="ph"><span class="appic"></span>Cre8orClub<span class="now">지금</span></div><b><span class="v">{프로젝트 이름}</span></b><p>프로젝트 멤버에서 제외됐어요.</p></div><div class="cl">알림 목록</div><div class="lst"><span class="lab">프로젝트</span><p><span class="v">{프로젝트 이름}</span> 프로젝트 멤버에서 제외됐어요.</p></div></div>
-</div><p class="change"><b>27.03.0에서 바뀐 점</b> 보내는 때 설명 «프로젝트와 채팅방에서 모두 제외» → «프로젝트와 참여 중인 모든 채팅방에서 제외» · 알림 문구는 그대로 <span class="dr">개발 확인</span></p></article><article class="card" data-kind="mod" data-tab="관계" data-s="멤버 나감 리더 멤버가 프로젝트 설정에서 나갔을 때. 채팅방 나가기는 그 방만 나가는 것이라 보내지 않습니다. 리더가 내보낸 경우는 보내지 않습니다(내보내진 멤버에게 멤버 내보내기 알림이 갑니다) 관계 프로젝트 관계 ">
+</div><p class="change"><b>27.03.0에서 바뀐 점</b> 보내는 때의 설명을 «프로젝트와 채팅방에서 모두 제외»에서 «프로젝트와 참여 중인 모든 채팅방에서 제외»로 변경했습니다. 알림 문구는 그대로입니다. <span class="dr">개발 확인</span></p></article><article class="card" data-kind="mod" data-tab="관계" data-s="멤버 나감 리더 멤버가 프로젝트 설정에서 프로젝트를 나가면 보냅니다. 채팅방에서 나가면 해당 방에서만 나가므로 보내지 않습니다. 리더가 멤버를 내보낸 경우에도 보내지 않습니다. 내보내진 멤버에게는 멤버 내보내기 알림을 보냅니다. 관계 프로젝트 관계 ">
 <header><h3>멤버 나감</h3><span class="kind k-mod">변경</span></header>
 <div class="metas"><span class="chip tab-g">관계 탭</span><span class="meta-i"><em>라벨</em>프로젝트</span><span class="meta-i"><em>앱 설정</em>관계 알림</span><span class="meta-i"><em>메뉴에서 끄기</em>없음</span></div>
 <div class="body">
- <dl><dt>받는 사람</dt><dd>리더</dd><dt>보내는 때</dt><dd>멤버가 프로젝트 설정에서 나갔을 때. 채팅방 나가기는 그 방만 나가는 것이라 보내지 않습니다. 리더가 내보낸 경우는 보내지 않습니다(내보내진 멤버에게 멤버 내보내기 알림이 갑니다)</dd><dt>누르면 이동</dt><dd>프로젝트 멤버 관리 (리더용)</dd></dl>
+ <dl><dt>받는 사람</dt><dd>리더</dd><dt>보내는 때</dt><dd>멤버가 프로젝트 설정에서 프로젝트를 나가면 보냅니다. 채팅방에서 나가면 해당 방에서만 나가므로 보내지 않습니다. 리더가 멤버를 내보낸 경우에도 보내지 않습니다. 내보내진 멤버에게는 멤버 내보내기 알림을 보냅니다.</dd><dt>누르면 이동</dt><dd>프로젝트 멤버 관리 (리더용)</dd></dl>
  <div class="copy"><div class="cl">앱푸시</div><div class="push"><div class="ph"><span class="appic"></span>Cre8orClub<span class="now">지금</span></div><b><span class="v">{프로젝트 이름}</span></b><p><span class="v">{활동명}</span>님이 프로젝트에서 나갔어요.</p></div><div class="cl">알림 목록</div><div class="lst"><span class="lab">프로젝트</span><p><span class="v">{활동명}</span>님이 <span class="v">{프로젝트 이름}</span> 프로젝트에서 나갔어요.</p></div></div>
-</div><p class="change"><b>27.03.0에서 바뀐 점</b> 보내는 때에서 «프로젝트 채팅방 메뉴에서 나갔을 때»를 뺌. 채팅방 나가기는 소속 나감이 아님</p></article><article class="card" data-kind="same" data-tab="관계" data-s="N12 프로젝트 종료 · 멤버에게 멤버(리더 제외) 리더가 프로젝트 설정에서 프로젝트 종료하기를 눌렀을 때. 리더가 회원 탈퇴해 프로젝트가 종료됐을 때도 보냅니다 관계 프로젝트 관계 ">
+</div><p class="change"><b>27.03.0에서 바뀐 점</b> 보내는 때에서 «프로젝트 채팅방 메뉴에서 나갔을 때»를 삭제했습니다. 채팅방에서 나가도 프로젝트 소속은 유지됩니다.</p></article><article class="card" data-kind="same" data-tab="관계" data-s="N12 프로젝트 종료 · 멤버에게 멤버(리더 제외) 리더가 프로젝트 설정에서 프로젝트 종료하기를 눌렀을 때. 리더가 회원 탈퇴해 프로젝트가 종료됐을 때도 보냅니다 관계 프로젝트 관계 ">
 <header><h3>프로젝트 종료 · 멤버에게</h3><span class="kind k-same">유지</span><span class="aid">알림 정본 번호 N12</span></header>
 <div class="metas"><span class="chip tab-g">관계 탭</span><span class="meta-i"><em>라벨</em>프로젝트</span><span class="meta-i"><em>앱 설정</em>관계 알림</span><span class="meta-i"><em>메뉴에서 끄기</em>없음</span></div>
 <div class="body">
@@ -369,13 +369,13 @@ mark.filled{background:#fff3b0;color:inherit;border-radius:3px;padding:0 2px}.ve
 <div class="body">
  <dl><dt>받는 사람</dt><dd>언급된 멤버</dd><dt>보내는 때</dt><dd>일정 댓글이나 답글에서 @로 나를 언급했을 때</dd><dt>누르면 이동</dt><dd>일정 상세</dd></dl>
  <div class="copy"><div class="cl">앱푸시</div><div class="push"><div class="ph"><span class="appic"></span>Cre8orClub<span class="now">지금</span></div><p><span class="v">{활동명}</span>님이 일정에서 나를 언급했어요.</p></div><div class="cl">알림 목록</div><div class="lst"><span class="lab">멘션</span><p><span class="v">{활동명}</span>님이 일정에서 나를 언급했어요.</p></div></div>
-</div></article></div></div></section><section id="team" class="alertsec section"><div class="container"><div class="sec-head"><span class="sec-num">07</span><h2>팀</h2></div><p class=sec-note>초대·지원·나감·해체는 관계 탭에, 팀 포트폴리오는 소식 탭에 들어갑니다. 관계 알림은 팀 설정으로 끌 수 없습니다. 팀 알림의 토스트와 채팅방 메시지는 CCO-172를 따릅니다.</p><div class="cards"><article class="card" data-kind="mod" data-tab="관계" data-s="N1 팀 초대 초대받은 사람 팀 관리자가 나를 팀에 초대했을 때. 알림 목록 «전체»·«관계» 탭에 모두 보이고, 처리 전 행에만 [수락]·[거절]을 보입니다. 수락·거절 결과는 지금처럼 팀 관리자에게 보냅니다(팀 초대 수락·팀 초대 거절). 초대 유효 기간은 7일입니다 개발 확인 확인 팝업 «{팀 이름}» «팀 초대를 수락할까요?» «수락하면 팀 작업을 포트폴리오로 올릴 수 있어요.» [취소] · [초대 수락하기]. [초대 수락하기]를 누르면 그 팀의 팀 홈(팀원 화면)으로 이동하고 토스트 «팀에 합류했어요». 팀 채팅방에는 자동으로 참여하지 않고, 팀 홈의 팀 채팅방 목록에서 골라 참여합니다(CCO-202) 확인 팝업 «{팀 이름}» «팀 초대를 거절할까요?» «거절된 초대는 되돌릴 수 없어요.» [취소] · [초대 거절하기]. [초대 거절하기]를 누르면 알림 목록에 머물고 토스트 «팀 초대를 거절했어요» [수락]·[거절]만 없애고 상태 표시 없이 두 탭에 남깁니다. 수락·거절한 초대는 다시 수락·거절할 수 없습니다. [수락]·[거절]을 누르면 그 알림을 읽음으로 바꾸고, 확인 팝업에서 [취소]해도 읽음을 유지합니다 알림 목록의 그 초대 알림 버튼 밖을 누르면 그 팀 홈으로 이동합니다(팀원이 아니면 비팀원용, 팀원이면 팀원용). 초대 상태는 바뀌지 않습니다. 처리한 초대는 수락 뒤 팀원용 팀 홈, 거절 뒤 비팀원용 팀 홈으로 이동합니다. 처리할 수 없게 된 초대(이미 처리·초대 취소·만료·팀 해체)는 바뀐 상태를 보이고 사유 토스트 «이미 처리한 초대예요» 또는 «초대 기간이 지났어요»를 띄웁니다 같은 팀 초대에 응답하지 않은 사람이 팀 연락하기에서 지원하기를 고르면 보이는 [초대 확인하기]를 누르면 알림 목록의 그 초대 알림으로 이동합니다(팀 PTM-046 ③) 관계 팀 관계 ">
+</div></article></div></div></section><section id="team" class="alertsec section"><div class="container"><div class="sec-head"><span class="sec-num">07</span><h2>팀</h2></div><p class=sec-note>초대·지원·나감·해체는 관계 탭에, 팀 포트폴리오는 소식 탭에 들어갑니다. 관계 알림은 팀 설정으로 끌 수 없습니다. 팀 알림의 토스트와 채팅방 메시지는 CCO-172를 따릅니다.</p><div class="cards"><article class="card" data-kind="mod" data-tab="관계" data-s="N1 팀 초대 초대받은 사람 팀 관리자가 나를 팀에 초대하면 보냅니다. 알림 목록의 «전체»·«관계» 탭에 모두 표시합니다. 처리 전 알림 행에만 [수락]·[거절]을 표시합니다. 수락·거절 결과는 기존과 같이 팀 관리자에게 보냅니다(팀 초대 수락·팀 초대 거절). 초대 유효 기간은 7일입니다. 7일이 지나면 초대가 만료되고, 알림 보관 기간(7일)도 끝나 알림 행이 목록에서 빠집니다. 만료된 뒤에는 팀 관리자가 다시 초대할 수 있습니다. 개발 확인 확인 팝업에 «{팀 이름}» «팀 초대를 수락할까요?» «수락하면 팀 작업을 포트폴리오로 올릴 수 있어요.»를 표시합니다. 버튼은 [취소] · [초대 수락하기]입니다. [초대 수락하기]를 누르면 해당 팀 홈(팀원 화면)으로 이동합니다. «팀에 합류했어요» 토스트를 표시합니다. 팀 채팅방에는 자동으로 참여하지 않습니다. 팀 홈의 팀 채팅방 목록에서 원하는 채팅방을 선택해 참여합니다(CCO-202). 확인 팝업에 «{팀 이름}» «팀 초대를 거절할까요?» «거절된 초대는 되돌릴 수 없어요.»를 표시합니다. 버튼은 [취소] · [초대 거절하기]입니다. [초대 거절하기]를 누르면 알림 목록에 머뭅니다. «팀 초대를 거절했어요» 토스트를 표시합니다. [수락]·[거절]만 없앱니다. 알림 행은 상태 표시 없이 두 탭에 남깁니다. 처리한 초대는 다시 수락하거나 거절할 수 없습니다. [수락]·[거절]을 누르면 해당 알림을 읽음으로 처리합니다. 확인 팝업에서 [취소]를 눌러도 읽음 상태를 유지합니다. 알림 목록의 그 초대 알림 버튼 이외의 영역을 누르면 해당 팀 홈으로 이동합니다. 팀원이 아니면 비팀원 화면을, 팀원이면 팀원 화면을 표시합니다. 초대 상태는 바뀌지 않습니다. 수락한 뒤에는 팀원용 팀 홈으로 이동합니다. 거절한 뒤에는 비팀원용 팀 홈으로 이동합니다. 이미 처리했거나 초대 취소·만료·팀 해체로 처리할 수 없는 경우에는 변경된 상태를 표시합니다. 사유에 따라 «이미 처리한 초대예요» 또는 «초대 기간이 지났어요» 토스트를 표시합니다. 같은 팀의 초대에 응답하지 않은 사람이 팀 연락하기에서 지원하기를 선택하면 [초대 확인하기]를 표시합니다. 이 버튼을 누르면 알림 목록의 해당 초대 알림으로 이동합니다(팀 PTM-046 ③). 관계 팀 관계 ">
 <header><h3>팀 초대</h3><span class="kind k-mod">변경</span><span class="aid">알림 정본 번호 N1</span></header>
 <div class="metas"><span class="chip tab-g">관계 탭</span><span class="meta-i"><em>라벨</em>팀</span><span class="meta-i"><em>앱 설정</em>관계 알림</span><span class="meta-i"><em>메뉴에서 끄기</em>없음</span></div>
 <div class="body">
- <dl><dt>받는 사람</dt><dd>초대받은 사람</dd><dt>보내는 때</dt><dd>팀 관리자가 나를 팀에 초대했을 때. 알림 목록 «전체»·«관계» 탭에 모두 보이고, 처리 전 행에만 [수락]·[거절]을 보입니다. 수락·거절 결과는 지금처럼 팀 관리자에게 보냅니다(팀 초대 수락·팀 초대 거절). 초대 유효 기간은 7일입니다 <span class="dr">개발 확인</span></dd><dt>[수락]을 누르면</dt><dd>확인 팝업 «{팀 이름}» «팀 초대를 수락할까요?» «수락하면 팀 작업을 포트폴리오로 올릴 수 있어요.» [취소] · [초대 수락하기]. [초대 수락하기]를 누르면 그 팀의 팀 홈(팀원 화면)으로 이동하고 토스트 «팀에 합류했어요». 팀 채팅방에는 자동으로 참여하지 않고, 팀 홈의 팀 채팅방 목록에서 골라 참여합니다(CCO-202)</dd><dt>[거절]을 누르면</dt><dd>확인 팝업 «{팀 이름}» «팀 초대를 거절할까요?» «거절된 초대는 되돌릴 수 없어요.» [취소] · [초대 거절하기]. [초대 거절하기]를 누르면 알림 목록에 머물고 토스트 «팀 초대를 거절했어요»</dd><dt>처리한 뒤</dt><dd>[수락]·[거절]만 없애고 상태 표시 없이 두 탭에 남깁니다. 수락·거절한 초대는 다시 수락·거절할 수 없습니다. [수락]·[거절]을 누르면 그 알림을 읽음으로 바꾸고, 확인 팝업에서 [취소]해도 읽음을 유지합니다</dd><dt>앱푸시를 누르면</dt><dd>알림 목록의 그 초대 알림</dd><dt>알림 목록 행을 누르면</dt><dd>버튼 밖을 누르면 그 팀 홈으로 이동합니다(팀원이 아니면 비팀원용, 팀원이면 팀원용). 초대 상태는 바뀌지 않습니다. 처리한 초대는 수락 뒤 팀원용 팀 홈, 거절 뒤 비팀원용 팀 홈으로 이동합니다. 처리할 수 없게 된 초대(이미 처리·초대 취소·만료·팀 해체)는 바뀐 상태를 보이고 사유 토스트 «이미 처리한 초대예요» 또는 «초대 기간이 지났어요»를 띄웁니다</dd><dt>[초대 확인하기]</dt><dd>같은 팀 초대에 응답하지 않은 사람이 팀 연락하기에서 지원하기를 고르면 보이는 [초대 확인하기]를 누르면 알림 목록의 그 초대 알림으로 이동합니다(팀 PTM-046 ③)</dd><dt>적용</dt><dd>27.03.0(CCO-204)</dd></dl>
+ <dl><dt>받는 사람</dt><dd>초대받은 사람</dd><dt>보내는 때</dt><dd>팀 관리자가 나를 팀에 초대하면 보냅니다. 알림 목록의 «전체»·«관계» 탭에 모두 표시합니다. 처리 전 알림 행에만 [수락]·[거절]을 표시합니다. 수락·거절 결과는 기존과 같이 팀 관리자에게 보냅니다(팀 초대 수락·팀 초대 거절). 초대 유효 기간은 7일입니다. 7일이 지나면 초대가 만료되고, 알림 보관 기간(7일)도 끝나 알림 행이 목록에서 빠집니다. 만료된 뒤에는 팀 관리자가 다시 초대할 수 있습니다. <span class="dr">개발 확인</span></dd><dt>[수락]을 누르면</dt><dd>확인 팝업에 «{팀 이름}» «팀 초대를 수락할까요?» «수락하면 팀 작업을 포트폴리오로 올릴 수 있어요.»를 표시합니다. 버튼은 [취소] · [초대 수락하기]입니다. [초대 수락하기]를 누르면 해당 팀 홈(팀원 화면)으로 이동합니다. «팀에 합류했어요» 토스트를 표시합니다. 팀 채팅방에는 자동으로 참여하지 않습니다. 팀 홈의 팀 채팅방 목록에서 원하는 채팅방을 선택해 참여합니다(CCO-202).</dd><dt>[거절]을 누르면</dt><dd>확인 팝업에 «{팀 이름}» «팀 초대를 거절할까요?» «거절된 초대는 되돌릴 수 없어요.»를 표시합니다. 버튼은 [취소] · [초대 거절하기]입니다. [초대 거절하기]를 누르면 알림 목록에 머뭅니다. «팀 초대를 거절했어요» 토스트를 표시합니다.</dd><dt>처리한 뒤</dt><dd>[수락]·[거절]만 없앱니다. 알림 행은 상태 표시 없이 두 탭에 남깁니다. 처리한 초대는 다시 수락하거나 거절할 수 없습니다. [수락]·[거절]을 누르면 해당 알림을 읽음으로 처리합니다. 확인 팝업에서 [취소]를 눌러도 읽음 상태를 유지합니다.</dd><dt>앱푸시를 누르면</dt><dd>알림 목록의 그 초대 알림</dd><dt>알림 목록 행을 누르면</dt><dd>버튼 이외의 영역을 누르면 해당 팀 홈으로 이동합니다. 팀원이 아니면 비팀원 화면을, 팀원이면 팀원 화면을 표시합니다. 초대 상태는 바뀌지 않습니다. 수락한 뒤에는 팀원용 팀 홈으로 이동합니다. 거절한 뒤에는 비팀원용 팀 홈으로 이동합니다. 이미 처리했거나 초대 취소·만료·팀 해체로 처리할 수 없는 경우에는 변경된 상태를 표시합니다. 사유에 따라 «이미 처리한 초대예요» 또는 «초대 기간이 지났어요» 토스트를 표시합니다.</dd><dt>[초대 확인하기]</dt><dd>같은 팀의 초대에 응답하지 않은 사람이 팀 연락하기에서 지원하기를 선택하면 [초대 확인하기]를 표시합니다. 이 버튼을 누르면 알림 목록의 해당 초대 알림으로 이동합니다(팀 PTM-046 ③).</dd><dt>적용</dt><dd>27.03.0(CCO-204)</dd></dl>
  <div class="copy"><div class="cl">앱푸시</div><div class="push"><div class="ph"><span class="appic"></span>Cre8orClub<span class="now">지금</span></div><p><span class="v">{활동명}</span>님이 팀에 초대했어요.</p></div><div class="cl">알림 목록</div><div class="lst"><span class="lab">팀</span><p><span class="v">{활동명}</span>님이 나를 <span class="v">{팀 이름}</span> 팀에 초대했어요.<br>[수락] · [거절]</p></div></div>
-</div><p class="change"><b>27.03.0에서 바뀐 점</b> 처리하는 곳·이동 클럽 홈 팀 탭 → 알림 목록의 그 행, 수락하면 팀 홈(팀원 화면) · 수락해도 팀 채팅방 자동 참여 없음 · 처리한 뒤 상태 표시 없음 · 문구는 그대로</p></article><article class="card" data-kind="same" data-tab="관계" data-s="N2 팀 초대 수락 팀 관리자 초대받은 사람이 수락했을 때 관계 팀 관계 ">
+</div><p class="change"><b>27.03.0에서 바뀐 점</b> 초대 처리 위치와 이동 대상을 클럽 홈 팀 탭에서 알림 목록의 해당 초대 행으로 변경했습니다. 수락하면 팀 홈(팀원 화면)으로 이동합니다. 팀 채팅방에는 자동으로 참여하지 않습니다. 처리한 뒤에는 상태를 표시하지 않습니다. 알림 문구는 그대로입니다.</p></article><article class="card" data-kind="same" data-tab="관계" data-s="N2 팀 초대 수락 팀 관리자 초대받은 사람이 수락했을 때 관계 팀 관계 ">
 <header><h3>팀 초대 수락</h3><span class="kind k-same">유지</span><span class="aid">알림 정본 번호 N2</span></header>
 <div class="metas"><span class="chip tab-g">관계 탭</span><span class="meta-i"><em>라벨</em>팀</span><span class="meta-i"><em>앱 설정</em>관계 알림</span><span class="meta-i"><em>메뉴에서 끄기</em>없음</span></div>
 <div class="body">
@@ -399,13 +399,13 @@ mark.filled{background:#fff3b0;color:inherit;border-radius:3px;padding:0 2px}.ve
 <div class="body">
  <dl><dt>받는 사람</dt><dd>팀 관리자</dd><dt>보내는 때</dt><dd>팀 연락하기에서 지원하기를 선택해 지원했을 때. 지원을 취소했거나, 거절됐거나, 팀을 나간 뒤 다시 지원해도 다시 보냅니다. 취소한 뒤 다시 지원한 때는 횟수를 제한하지 않습니다. 지원을 취소하기 전에 받은 팀 지원 도착 알림은 앱푸시와 알림 목록에 그대로 두고, 누르면 확인 없이 멤버 관리로 이동합니다.</dd><dt>누르면 이동</dt><dd>팀 멤버 관리 (관리자용) · 지원자 목록 펼친 상태</dd><dt>적용</dt><dd>26.48.0(CCO-179)</dd></dl>
  <div class="copy"><div class="cl">앱푸시</div><div class="push"><div class="ph"><span class="appic"></span>Cre8orClub<span class="now">지금</span></div><b><span class="v">{팀 이름}</span></b><p><span class="v">{활동명}</span>님이 지원했어요.</p></div><div class="cl">알림 목록</div><div class="lst"><span class="lab">팀</span><p><span class="v">{활동명}</span>님이 <span class="v">{팀 이름}</span> 팀에 지원했어요.</p></div></div>
-</div></article><article class="card" data-kind="mod" data-tab="관계" data-s="팀 지원 수락 지원자 팀 관리자가 지원을 수락했을 때. 팀 채팅방에는 자동으로 참여하지 않습니다(CCO-202). 기존 팀원에게 가던 팀 새 멤버 입장 알림은 27.03.0부터 보내지 않습니다 관계 팀 관계 ">
+</div></article><article class="card" data-kind="mod" data-tab="관계" data-s="팀 지원 수락 지원자 팀 관리자가 지원을 수락하면 보냅니다. 팀 채팅방에는 자동으로 참여하지 않습니다(CCO-202). 기존 팀원에게 보내던 팀 새 멤버 입장 알림은 27.03.0부터 보내지 않습니다. 관계 팀 관계 ">
 <header><h3>팀 지원 수락</h3><span class="kind k-mod">변경</span></header>
 <div class="metas"><span class="chip tab-g">관계 탭</span><span class="meta-i"><em>라벨</em>팀</span><span class="meta-i"><em>앱 설정</em>관계 알림</span><span class="meta-i"><em>메뉴에서 끄기</em>없음</span></div>
 <div class="body">
- <dl><dt>받는 사람</dt><dd>지원자</dd><dt>보내는 때</dt><dd>팀 관리자가 지원을 수락했을 때. 팀 채팅방에는 자동으로 참여하지 않습니다(CCO-202). 기존 팀원에게 가던 팀 새 멤버 입장 알림은 27.03.0부터 보내지 않습니다</dd><dt>누르면 이동</dt><dd>팀 홈</dd><dt>적용</dt><dd>27.03.0(CCO-202)</dd></dl>
+ <dl><dt>받는 사람</dt><dd>지원자</dd><dt>보내는 때</dt><dd>팀 관리자가 지원을 수락하면 보냅니다. 팀 채팅방에는 자동으로 참여하지 않습니다(CCO-202). 기존 팀원에게 보내던 팀 새 멤버 입장 알림은 27.03.0부터 보내지 않습니다.</dd><dt>누르면 이동</dt><dd>팀 홈으로 이동합니다.</dd><dt>적용</dt><dd>27.03.0(CCO-202)</dd></dl>
  <div class="copy"><div class="cl">앱푸시</div><div class="push"><div class="ph"><span class="appic"></span>Cre8orClub<span class="now">지금</span></div><b><span class="v">{팀 이름}</span></b><p>팀원이 됐어요. 이제 함께 활동해 보세요.</p></div><div class="cl">알림 목록</div><div class="lst"><span class="lab">팀</span><p><span class="v">{팀 이름}</span> 팀원이 됐어요. 이제 함께 활동해 보세요.</p></div></div>
-</div><p class="change"><b>27.03.0에서 바뀐 점</b> 이동 팀 채팅방 → 팀 홈 · 문구 «팀 채팅방에서 인사를 나눠 보세요.» → «이제 함께 활동해 보세요.»(채팅방 자동 참여가 없어져서)</p></article><article class="card" data-kind="same" data-tab="관계" data-s="팀 지원 거절 지원자 팀 관리자가 지원을 거절했을 때 관계 팀 관계 ">
+</div><p class="change"><b>27.03.0에서 바뀐 점</b> 이동 대상을 팀 채팅방에서 팀 홈으로 변경했습니다. 팀 채팅방에 자동으로 참여하지 않으므로 문구를 «팀 채팅방에서 인사를 나눠 보세요.»에서 «이제 함께 활동해 보세요.»로 변경했습니다.</p></article><article class="card" data-kind="same" data-tab="관계" data-s="팀 지원 거절 지원자 팀 관리자가 지원을 거절했을 때 관계 팀 관계 ">
 <header><h3>팀 지원 거절</h3><span class="kind k-same">유지</span></header>
 <div class="metas"><span class="chip tab-g">관계 탭</span><span class="meta-i"><em>라벨</em>팀</span><span class="meta-i"><em>앱 설정</em>관계 알림</span><span class="meta-i"><em>메뉴에서 끄기</em>없음</span></div>
 <div class="body">
@@ -421,9 +421,9 @@ mark.filled{background:#fff3b0;color:inherit;border-radius:3px;padding:0 2px}.ve
 <header><h3>팀 해체</h3><span class="kind k-mod">변경</span><span class="aid">알림 정본 번호 N11</span></header>
 <div class="metas"><span class="chip tab-g">관계 탭</span><span class="meta-i"><em>라벨</em>팀</span><span class="meta-i"><em>앱 설정</em>관계 알림</span><span class="meta-i"><em>메뉴에서 끄기</em>없음</span></div>
 <div class="body">
- <dl><dt>받는 사람</dt><dd>팀원(해체한 관리자 제외)</dd><dt>보내는 때</dt><dd>팀 관리자가 팀을 해체했을 때</dd><dt>누르면 이동</dt><dd>채티 채팅 목록. 참여한 채팅방이 없으면 이동하지 않습니다 <span class="dr">개발 확인</span></dd></dl>
+ <dl><dt>받는 사람</dt><dd>팀원(해체한 관리자 제외)</dd><dt>보내는 때</dt><dd>팀 관리자가 팀을 해체했을 때</dd><dt>누르면 이동</dt><dd>채티 채팅 목록으로 이동합니다. 참여한 채팅방이 없으면 이동하지 않습니다. <span class="dr">개발 확인</span></dd></dl>
  <div class="copy"><div class="cl">앱푸시</div><div class="push"><div class="ph"><span class="appic"></span>Cre8orClub<span class="now">지금</span></div><b><span class="v">{팀 이름}</span></b><p>팀이 해체됐어요.</p></div><div class="cl">알림 목록</div><div class="lst"><span class="lab">팀</span><p><span class="v">{팀 이름}</span> 팀이 해체됐어요.<br>팀 포트폴리오는 그대로 남고, 참여한 채팅방은 <span class="v">{N월 N일}</span>까지 읽기만 할 수 있어요.</p></div></div>
-</div><p class="change"><b>27.03.0에서 바뀐 점</b> 이동 팀 채팅방(읽기 전용) → 채티 채팅 목록 · 문구 «채팅방은 …까지 읽기만» → «참여한 채팅방은 {N월 N일}까지 읽기만» <span class="dr">개발 확인</span></p></article><article class="card" data-kind="same" data-tab="관계" data-s="N6 팀 팔로우 받음 팀 관리자 멤버가 아닌 사람이 팀을 직접 팔로우했을 때. 자동 팔로우에는 보내지 않습니다 관계 팔로워 관계 ">
+</div><p class="change"><b>27.03.0에서 바뀐 점</b> 이동 대상을 팀 채팅방(읽기 전용)에서 채티 채팅 목록으로 변경했습니다. 문구를 «채팅방은 …까지 읽기만»에서 «참여한 채팅방은 {N월 N일}까지 읽기만»으로 변경했습니다. <span class="dr">개발 확인</span></p></article><article class="card" data-kind="same" data-tab="관계" data-s="N6 팀 팔로우 받음 팀 관리자 멤버가 아닌 사람이 팀을 직접 팔로우했을 때. 자동 팔로우에는 보내지 않습니다 관계 팔로워 관계 ">
 <header><h3>팀 팔로우 받음</h3><span class="kind k-same">유지</span><span class="aid">알림 정본 번호 N6</span></header>
 <div class="metas"><span class="chip tab-g">관계 탭</span><span class="meta-i"><em>라벨</em>팔로워</span><span class="meta-i"><em>앱 설정</em>관계 알림</span><span class="meta-i"><em>메뉴에서 끄기</em>없음</span></div>
 <div class="body">
@@ -441,7 +441,7 @@ mark.filled{background:#fff3b0;color:inherit;border-radius:3px;padding:0 2px}.ve
 <div class="body">
  <dl><dt>받는 사람</dt><dd>팀 팔로워(팀원 제외)</dd><dt>보내는 때</dt><dd>팔로우한 팀이 포트폴리오를 올렸을 때. 더보기에서 「알림 꺼짐」으로 둔 사람에게는 앱푸시도 알림 목록도 보내지 않습니다</dd><dt>누르면 이동</dt><dd>포트폴리오 상세</dd></dl>
  <div class="copy"><div class="cl">앱푸시</div><div class="push"><div class="ph"><span class="appic"></span>Cre8orClub<span class="now">지금</span></div><p><span class="v">{팀 이름}</span> 팀이 포트폴리오를 등록했어요.</p></div><div class="cl">알림 목록</div><div class="lst"><span class="lab">포트폴리오</span><p><span class="v">{팀 이름}</span> 팀이 포트폴리오를 등록했어요.</p></div></div>
-</div></article></div></div></section><section id="chat" class="alertsec section alt"><div class="container"><div class="sec-head"><span class="sec-num">08</span><h2>노크 · 채팅방</h2></div><p class=sec-note>노크와 채팅방 초대·종료는 관계 탭에 쌓이고 관계 알림 스위치로 끕니다. 채티 스위치는 알림 목록에 남지 않는 채팅방 알림만 맡습니다. 새 멤버 입장 2장은 27.03.0부터 보내지 않지만 기록으로 남겼습니다.</p><div class="cards"><article class="card" data-kind="same" data-tab="관계" data-s="#61 노크 도착 노크를 받은 사람 노크가 도착했을 때. 팀 연락하기(의뢰·기타)도 팀 관리자에게 이 알림으로 갑니다. 팀 관리자가 「노크 받지 않음」으로 설정해도 팀 연락의 첫 연락에는 이 알림을 보냅니다. 받은 사람이 「관심없음」을 눌러도 노크 알림은 알림 목록에 남습니다. 이 알림을 눌러 받은 노크 화면을 다시 열면 받아주기·관심없음을 다시 고를 수 있습니다. 두 사람이 동시에 서로 노크하면 1건만 보냅니다. 노크를 보낸 사람이 수락 전에 요청을 취소해 채팅방이 지워지면 받은 사람의 알림 목록에서 그 노크 알림도 지웁니다. 관계 지금과 같음 관계 ">
+</div></article></div></div></section><section id="chat" class="alertsec section alt"><div class="container"><div class="sec-head"><span class="sec-num">08</span><h2>노크 · 채팅방</h2></div><p class=sec-note>노크와 채팅방 초대·종료 알림은 관계 탭에 표시합니다. 앱푸시는 관계 알림 스위치로 끕니다. 채티 스위치는 알림 목록에 남지 않는 채팅방 알림에만 적용합니다. 새 멤버 입장 알림 2종은 27.03.0부터 보내지 않습니다. 카드 2장은 기록용으로 남겼습니다.</p><div class="cards"><article class="card" data-kind="same" data-tab="관계" data-s="#61 노크 도착 노크를 받은 사람 노크가 도착했을 때. 팀 연락하기(의뢰·기타)도 팀 관리자에게 이 알림으로 갑니다. 팀 관리자가 「노크 받지 않음」으로 설정해도 팀 연락의 첫 연락에는 이 알림을 보냅니다. 받은 사람이 「관심없음」을 눌러도 노크 알림은 알림 목록에 남습니다. 이 알림을 눌러 받은 노크 화면을 다시 열면 받아주기·관심없음을 다시 고를 수 있습니다. 두 사람이 동시에 서로 노크하면 1건만 보냅니다. 노크를 보낸 사람이 수락 전에 요청을 취소해 채팅방이 지워지면 받은 사람의 알림 목록에서 그 노크 알림도 지웁니다. 관계 지금과 같음 관계 ">
 <header><h3>노크 도착</h3><span class="kind k-same">유지</span><span class="aid">알림 정본 번호 #61</span></header>
 <div class="metas"><span class="chip tab-g">관계 탭</span><span class="meta-i"><em>라벨</em>지금과 같음</span><span class="meta-i"><em>앱 설정</em>관계 알림</span><span class="meta-i"><em>메뉴에서 끄기</em>없음</span></div>
 <div class="body">
@@ -453,71 +453,71 @@ mark.filled{background:#fff3b0;color:inherit;border-radius:3px;padding:0 2px}.ve
 <div class="body">
  <dl><dt>받는 사람</dt><dd>노크를 보낸 사람</dd><dt>보내는 때</dt><dd>상대가 내 노크를 수락했을 때. 팀 관리자가 팀 연락하기(의뢰·기타)를 수락했을 때도 연락한 사람에게 한 번 보냅니다</dd><dt>누르면 이동</dt><dd>노크로 열린 1:1 채팅방</dd></dl>
  <div class="copy"><div class="cl">앱푸시</div><div class="push"><div class="ph"><span class="appic"></span>Cre8orClub<span class="now">지금</span></div><p><span class="v">{활동명}</span>님이 노크를 수락했어요.</p></div><div class="cl">알림 목록</div><div class="lst"><span class="lab"></span><p><span class="v">{활동명}</span>님이 내 노크를 수락했어요.</p></div></div>
-</div></article><article class="card" data-kind="new" data-tab="관계" data-s="새로 라운지 초대 초대받은 회원 방장이 채팅방 메뉴 › 참여자 초대로 초대했을 때 «전체»·«관계» 탭에 모두 보입니다. 처리 전 행에만 [참여하기]·[거절]을 보입니다. 처리한 초대는 버튼만 없애고 상태 표시 없이 두 탭에 남기며, 누르면 상태를 알려 줍니다 초대는 7일 동안 유효합니다. 7일이 지나면 초대는 만료되지만 알림 행은 목록에 남습니다. 만료된 뒤에는 방장이 다시 초대할 수 있습니다 그 채팅방으로 이동하고 토스트 «채팅방에 참여했어요». 이미 참여 중이면 그 채팅방으로 이동하고 토스트 «이미 참여 중인 채팅방이에요». 채팅방이 종료됐으면 버튼만 없어집니다 알림은 보내지 않고 그 자리에서 안내 팝업 «정원이 가득 차서 참여할 수 없어요.» [확인]을 띄웁니다. 행과 버튼은 그대로 두고, 자리가 나면 다시 참여할 수 있습니다 버튼이 없어지고 알림 목록에 머물며 토스트 «초대를 거절했어요» 알림 목록의 그 초대 알림 처리 전에는 그 라운지 커버 페이지로 이동하고, 커버에서도 [참여하기]를 할 수 있습니다. 참여한 뒤에는 그 채팅방으로 이동합니다. 거절했거나 만료된 뒤에는 공개 라운지는 커버 페이지로 이동하고, 비공개 라운지는 토스트 «초대가 만료된 라운지예요»를 띄우고 목록에 머뭅니다. 채팅방이 종료됐으면 토스트 «종료된 채팅방이에요»를 띄우고 목록에 머뭅니다 관계 라운지 관계 ">
+</div></article><article class="card" data-kind="new" data-tab="관계" data-s="새로 라운지 초대 초대받은 회원 방장이 채팅방 메뉴 › 참여자 초대에서 초대하면 보냅니다. «전체»·«관계» 탭에 모두 표시합니다. 처리 전 알림 행에만 [참여하기]·[거절]을 표시합니다. 처리한 뒤에는 버튼만 없앱니다. 알림 행은 상태 표시 없이 두 탭에 남깁니다. 처리한 알림 행을 누르면 상태를 알려 줍니다. 초대는 7일 동안 유효합니다. 7일이 지나면 초대가 만료되고, 알림 보관 기간(7일)도 끝나 알림 행이 목록에서 빠집니다. 만료된 뒤에는 방장이 다시 초대할 수 있습니다. 해당 채팅방으로 이동합니다. «채팅방에 참여했어요» 토스트를 표시합니다. 이미 참여 중이면 해당 채팅방으로 이동합니다. 이때 «이미 참여 중인 채팅방이에요» 토스트를 표시합니다. 채팅방이 종료된 경우에는 버튼만 없앱니다. 알림은 보내지 않습니다. 현재 화면에 «정원이 가득 차서 참여할 수 없어요.» [확인] 안내 팝업을 표시합니다. 알림 행과 버튼은 그대로 둡니다. 자리가 나면 다시 참여할 수 있습니다. 버튼을 없앱니다. 알림 목록에 머뭅니다. «초대를 거절했어요» 토스트를 표시합니다. 알림 목록의 그 초대 알림 처리 전에는 해당 라운지 커버 페이지로 이동합니다. 커버 페이지에서도 [참여하기]를 누를 수 있습니다. 참여한 뒤에는 해당 채팅방으로 이동합니다. 거절한 뒤 알림 목록 행을 누르거나 초대가 만료된 뒤 앱푸시를 누르면 라운지 공개 범위에 따라 다르게 처리합니다. 공개 라운지는 커버 페이지로 이동합니다. 비공개 라운지는 «초대가 만료된 라운지예요» 토스트를 표시하고 알림 목록에 머뭅니다. 채팅방이 종료된 경우에는 «종료된 채팅방이에요» 토스트를 표시하고 알림 목록에 머뭅니다. 관계 라운지 관계 ">
 <header><h3>라운지 초대</h3><span class="kind k-new">신규</span></header>
 <div class="metas"><span class="chip tab-g">관계 탭</span><span class="meta-i"><em>라벨</em>라운지</span><span class="meta-i"><em>앱 설정</em>관계 알림</span><span class="meta-i"><em>메뉴에서 끄기</em>없음</span></div>
 <div class="body">
- <dl><dt>받는 사람</dt><dd>초대받은 회원</dd><dt>보내는 때</dt><dd>방장이 채팅방 메뉴 › 참여자 초대로 초대했을 때</dd><dt>알림 목록 행</dt><dd>«전체»·«관계» 탭에 모두 보입니다. 처리 전 행에만 [참여하기]·[거절]을 보입니다. 처리한 초대는 버튼만 없애고 상태 표시 없이 두 탭에 남기며, 누르면 상태를 알려 줍니다</dd><dt>초대 기간</dt><dd>초대는 7일 동안 유효합니다. 7일이 지나면 초대는 만료되지만 알림 행은 목록에 남습니다. 만료된 뒤에는 방장이 다시 초대할 수 있습니다</dd><dt>[참여하기]를 누르면</dt><dd>그 채팅방으로 이동하고 토스트 «채팅방에 참여했어요». 이미 참여 중이면 그 채팅방으로 이동하고 토스트 «이미 참여 중인 채팅방이에요». 채팅방이 종료됐으면 버튼만 없어집니다</dd><dt>정원이 찼을 때</dt><dd>알림은 보내지 않고 그 자리에서 안내 팝업 «정원이 가득 차서 참여할 수 없어요.» [확인]을 띄웁니다. 행과 버튼은 그대로 두고, 자리가 나면 다시 참여할 수 있습니다</dd><dt>[거절]을 누르면</dt><dd>버튼이 없어지고 알림 목록에 머물며 토스트 «초대를 거절했어요»</dd><dt>앱푸시를 누르면</dt><dd>알림 목록의 그 초대 알림</dd><dt>알림 목록 행을 누르면</dt><dd>처리 전에는 그 라운지 커버 페이지로 이동하고, 커버에서도 [참여하기]를 할 수 있습니다. 참여한 뒤에는 그 채팅방으로 이동합니다. 거절했거나 만료된 뒤에는 공개 라운지는 커버 페이지로 이동하고, 비공개 라운지는 토스트 «초대가 만료된 라운지예요»를 띄우고 목록에 머뭅니다. 채팅방이 종료됐으면 토스트 «종료된 채팅방이에요»를 띄우고 목록에 머뭅니다</dd><dt>적용</dt><dd>27.03.0(CCO-202·CCO-204)</dd></dl>
+ <dl><dt>받는 사람</dt><dd>초대받은 회원</dd><dt>보내는 때</dt><dd>방장이 채팅방 메뉴 › 참여자 초대에서 초대하면 보냅니다.</dd><dt>알림 목록 행</dt><dd>«전체»·«관계» 탭에 모두 표시합니다. 처리 전 알림 행에만 [참여하기]·[거절]을 표시합니다. 처리한 뒤에는 버튼만 없앱니다. 알림 행은 상태 표시 없이 두 탭에 남깁니다. 처리한 알림 행을 누르면 상태를 알려 줍니다.</dd><dt>초대 기간</dt><dd>초대는 7일 동안 유효합니다. 7일이 지나면 초대가 만료되고, 알림 보관 기간(7일)도 끝나 알림 행이 목록에서 빠집니다. 만료된 뒤에는 방장이 다시 초대할 수 있습니다.</dd><dt>[참여하기]를 누르면</dt><dd>해당 채팅방으로 이동합니다. «채팅방에 참여했어요» 토스트를 표시합니다. 이미 참여 중이면 해당 채팅방으로 이동합니다. 이때 «이미 참여 중인 채팅방이에요» 토스트를 표시합니다. 채팅방이 종료된 경우에는 버튼만 없앱니다.</dd><dt>정원이 찼을 때</dt><dd>알림은 보내지 않습니다. 현재 화면에 «정원이 가득 차서 참여할 수 없어요.» [확인] 안내 팝업을 표시합니다. 알림 행과 버튼은 그대로 둡니다. 자리가 나면 다시 참여할 수 있습니다.</dd><dt>[거절]을 누르면</dt><dd>버튼을 없앱니다. 알림 목록에 머뭅니다. «초대를 거절했어요» 토스트를 표시합니다.</dd><dt>앱푸시를 누르면</dt><dd>알림 목록의 그 초대 알림</dd><dt>알림 목록 행을 누르면</dt><dd>처리 전에는 해당 라운지 커버 페이지로 이동합니다. 커버 페이지에서도 [참여하기]를 누를 수 있습니다. 참여한 뒤에는 해당 채팅방으로 이동합니다. 거절한 뒤 알림 목록 행을 누르거나 초대가 만료된 뒤 앱푸시를 누르면 라운지 공개 범위에 따라 다르게 처리합니다. 공개 라운지는 커버 페이지로 이동합니다. 비공개 라운지는 «초대가 만료된 라운지예요» 토스트를 표시하고 알림 목록에 머뭅니다. 채팅방이 종료된 경우에는 «종료된 채팅방이에요» 토스트를 표시하고 알림 목록에 머뭅니다.</dd><dt>적용</dt><dd>27.03.0(CCO-202·CCO-204)</dd></dl>
  <div class="copy"><div class="cl">앱푸시</div><div class="push"><div class="ph"><span class="appic"></span>Cre8orClub<span class="now">지금</span></div><p><span class="v">{활동명}</span>님이 <span class="v">{라운지 이름}</span> 라운지에 초대했어요.</p></div><div class="cl">알림 목록</div><div class="lst"><span class="lab">라운지</span><p><span class="v">{활동명}</span>님이 <span class="v">{라운지 이름}</span> 라운지에 초대했어요.<br>[참여하기] · [거절]</p></div></div>
-</div></article><article class="card" data-kind="new" data-tab="관계" data-s="새로 프로젝트 채팅방 초대 초대된 참여자 리더가 채팅방에 초대해 바로 참여됐을 때. 수락 없이 바로 참여하므로 버튼이 없습니다. «전체»·«관계» 탭에 모두 보입니다 그 채팅방 그 채팅방 앱푸시나 알림 목록 행을 눌러도 채팅방에 자동으로 다시 참여시키지 않습니다 관계 프로젝트 관계 ">
+</div></article><article class="card" data-kind="new" data-tab="관계" data-s="새로 프로젝트 채팅방 초대 초대된 참여자 리더의 초대로 채팅방에 바로 참여하면 보냅니다. 별도 수락 절차가 없어 버튼을 표시하지 않습니다. «전체»·«관계» 탭에 모두 표시합니다. 그 채팅방 해당 채팅방으로 이동합니다. 앱푸시나 알림 목록 행을 눌러도 해당 채팅방에 자동으로 다시 참여하지 않습니다. 관계 프로젝트 관계 ">
 <header><h3>프로젝트 채팅방 초대</h3><span class="kind k-new">신규</span></header>
 <div class="metas"><span class="chip tab-g">관계 탭</span><span class="meta-i"><em>라벨</em>프로젝트</span><span class="meta-i"><em>앱 설정</em>관계 알림</span><span class="meta-i"><em>메뉴에서 끄기</em>없음</span></div>
 <div class="body">
- <dl><dt>받는 사람</dt><dd>초대된 참여자</dd><dt>보내는 때</dt><dd>리더가 채팅방에 초대해 바로 참여됐을 때. 수락 없이 바로 참여하므로 버튼이 없습니다. «전체»·«관계» 탭에 모두 보입니다</dd><dt>앱푸시를 누르면</dt><dd>그 채팅방</dd><dt>알림 목록 행을 누르면</dt><dd>그 채팅방</dd><dt>이미 나간 채팅방</dt><dd>앱푸시나 알림 목록 행을 눌러도 채팅방에 자동으로 다시 참여시키지 않습니다</dd><dt>적용</dt><dd>27.03.0(CCO-202·CCO-204)</dd></dl>
+ <dl><dt>받는 사람</dt><dd>초대된 참여자</dd><dt>보내는 때</dt><dd>리더의 초대로 채팅방에 바로 참여하면 보냅니다. 별도 수락 절차가 없어 버튼을 표시하지 않습니다. «전체»·«관계» 탭에 모두 표시합니다.</dd><dt>앱푸시를 누르면</dt><dd>그 채팅방</dd><dt>알림 목록 행을 누르면</dt><dd>해당 채팅방으로 이동합니다.</dd><dt>이미 나간 채팅방</dt><dd>앱푸시나 알림 목록 행을 눌러도 해당 채팅방에 자동으로 다시 참여하지 않습니다.</dd><dt>적용</dt><dd>27.03.0(CCO-202·CCO-204)</dd></dl>
  <div class="copy"><div class="cl">앱푸시</div><div class="push"><div class="ph"><span class="appic"></span>Cre8orClub<span class="now">지금</span></div><p><span class="v">{활동명}</span>님이 <span class="v">{프로젝트 이름}</span> 프로젝트의 <span class="v">{채팅방 이름}</span> 채팅방에 초대했어요.</p></div><div class="cl">알림 목록</div><div class="lst"><span class="lab">프로젝트</span><p><span class="v">{활동명}</span>님이 <span class="v">{프로젝트 이름}</span> 프로젝트의 <span class="v">{채팅방 이름}</span> 채팅방에 초대했어요.</p></div></div>
-</div></article><article class="card" data-kind="new" data-tab="관계" data-s="새로 팀 채팅방 초대 초대된 팀원 팀 관리자가 채팅방에 초대해 바로 참여됐을 때. 수락 없이 바로 참여하므로 버튼이 없습니다. «전체»·«관계» 탭에 모두 보입니다 그 채팅방 그 채팅방 앱푸시나 알림 목록 행을 눌러도 채팅방에 자동으로 다시 참여시키지 않습니다 관계 팀 관계 ">
+</div></article><article class="card" data-kind="new" data-tab="관계" data-s="새로 팀 채팅방 초대 초대된 팀원 팀 관리자의 초대로 채팅방에 바로 참여하면 보냅니다. 별도 수락 절차가 없어 버튼을 표시하지 않습니다. «전체»·«관계» 탭에 모두 표시합니다. 그 채팅방 해당 채팅방으로 이동합니다. 앱푸시나 알림 목록 행을 눌러도 해당 채팅방에 자동으로 다시 참여하지 않습니다. 관계 팀 관계 ">
 <header><h3>팀 채팅방 초대</h3><span class="kind k-new">신규</span></header>
 <div class="metas"><span class="chip tab-g">관계 탭</span><span class="meta-i"><em>라벨</em>팀</span><span class="meta-i"><em>앱 설정</em>관계 알림</span><span class="meta-i"><em>메뉴에서 끄기</em>없음</span></div>
 <div class="body">
- <dl><dt>받는 사람</dt><dd>초대된 팀원</dd><dt>보내는 때</dt><dd>팀 관리자가 채팅방에 초대해 바로 참여됐을 때. 수락 없이 바로 참여하므로 버튼이 없습니다. «전체»·«관계» 탭에 모두 보입니다</dd><dt>앱푸시를 누르면</dt><dd>그 채팅방</dd><dt>알림 목록 행을 누르면</dt><dd>그 채팅방</dd><dt>이미 나간 채팅방</dt><dd>앱푸시나 알림 목록 행을 눌러도 채팅방에 자동으로 다시 참여시키지 않습니다</dd><dt>적용</dt><dd>27.03.0(CCO-202·CCO-204)</dd></dl>
+ <dl><dt>받는 사람</dt><dd>초대된 팀원</dd><dt>보내는 때</dt><dd>팀 관리자의 초대로 채팅방에 바로 참여하면 보냅니다. 별도 수락 절차가 없어 버튼을 표시하지 않습니다. «전체»·«관계» 탭에 모두 표시합니다.</dd><dt>앱푸시를 누르면</dt><dd>그 채팅방</dd><dt>알림 목록 행을 누르면</dt><dd>해당 채팅방으로 이동합니다.</dd><dt>이미 나간 채팅방</dt><dd>앱푸시나 알림 목록 행을 눌러도 해당 채팅방에 자동으로 다시 참여하지 않습니다.</dd><dt>적용</dt><dd>27.03.0(CCO-202·CCO-204)</dd></dl>
  <div class="copy"><div class="cl">앱푸시</div><div class="push"><div class="ph"><span class="appic"></span>Cre8orClub<span class="now">지금</span></div><p><span class="v">{활동명}</span>님이 <span class="v">{팀 이름}</span> 팀의 <span class="v">{채팅방 이름}</span> 채팅방에 초대했어요.</p></div><div class="cl">알림 목록</div><div class="lst"><span class="lab">팀</span><p><span class="v">{활동명}</span>님이 <span class="v">{팀 이름}</span> 팀의 <span class="v">{채팅방 이름}</span> 채팅방에 초대했어요.</p></div></div>
-</div></article><article class="card" data-kind="new" data-tab="관계" data-s="새로 채팅방 종료 그 방에 남은 참여자(종료한 사람 제외) 리더·팀 관리자가 채팅방 하나를 종료했을 때. 팀 채팅방 종료는 팀 채팅방을 하나씩 종료할 수 있다고 확정된 뒤에 보냅니다. 프로젝트 종료·팀 해체로 방이 한꺼번에 끝날 때는 방마다 보내지 않고 프로젝트 종료·팀 해체 알림 하나만 보냅니다 관계 프로젝트 · 팀(방 종류를 따름) 관계 ">
+</div></article><article class="card" data-kind="new" data-tab="관계" data-s="새로 채팅방 종료 그 방에 남은 참여자(종료한 사람 제외) 리더·팀 관리자가 채팅방 하나를 종료하면 보냅니다. 팀 채팅방 종료 알림은 개별 채팅방 종료가 가능하다고 확정된 뒤에 보냅니다. 프로젝트 종료·팀 해체로 모든 채팅방이 한꺼번에 종료되면 채팅방별로 알림을 보내지 않습니다. 프로젝트 종료·팀 해체 알림 하나만 보냅니다. 관계 프로젝트 · 팀(방 종류를 따름) 관계 ">
 <header><h3>채팅방 종료</h3><span class="kind k-new">신규</span></header>
 <div class="metas"><span class="chip tab-g">관계 탭</span><span class="meta-i"><em>라벨</em>프로젝트 · 팀(방 종류를 따름)</span><span class="meta-i"><em>앱 설정</em>관계 알림</span><span class="meta-i"><em>메뉴에서 끄기</em>없음</span></div>
 <div class="body">
- <dl><dt>받는 사람</dt><dd>그 방에 남은 참여자(종료한 사람 제외)</dd><dt>보내는 때</dt><dd>리더·팀 관리자가 채팅방 하나를 종료했을 때. 팀 채팅방 종료는 팀 채팅방을 하나씩 종료할 수 있다고 확정된 뒤에 보냅니다. 프로젝트 종료·팀 해체로 방이 한꺼번에 끝날 때는 방마다 보내지 않고 프로젝트 종료·팀 해체 알림 하나만 보냅니다</dd><dt>누르면 이동</dt><dd>종료된 채팅방(2주 읽기 전용)</dd><dt>적용</dt><dd>27.03.0(CCO-202·CCO-204)</dd></dl>
+ <dl><dt>받는 사람</dt><dd>그 방에 남은 참여자(종료한 사람 제외)</dd><dt>보내는 때</dt><dd>리더·팀 관리자가 채팅방 하나를 종료하면 보냅니다. 팀 채팅방 종료 알림은 개별 채팅방 종료가 가능하다고 확정된 뒤에 보냅니다. 프로젝트 종료·팀 해체로 모든 채팅방이 한꺼번에 종료되면 채팅방별로 알림을 보내지 않습니다. 프로젝트 종료·팀 해체 알림 하나만 보냅니다.</dd><dt>누르면 이동</dt><dd>종료된 채팅방으로 이동합니다. 2주 동안 읽기만 가능합니다.</dd><dt>적용</dt><dd>27.03.0(CCO-202·CCO-204)</dd></dl>
  <div class="copy"><div class="cl">앱푸시</div><div class="push"><div class="ph"><span class="appic"></span>Cre8orClub<span class="now">지금</span></div><p><span class="v">{채팅방 이름}</span> 채팅방이 종료됐어요.</p></div><div class="cl">알림 목록</div><div class="lst"><span class="lab">프로젝트 · 팀(방 종류를 따름)</span><p><span class="v">{채팅방 이름}</span> 채팅방이 종료됐어요. <span class="v">{N월 N일}</span>까지 대화를 읽을 수 있어요.</p></div></div>
-</div></article><article class="card" data-kind="mod" data-tab="반응" data-s="노트 댓글 노트를 쓴 사람. 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 받습니다 채팅방에 내가 올린 노트에 댓글이 달렸을 때. 나만 보기 노트는 알림을 보내지 않습니다. 방을 나간 뒤 생긴 반응은 보내지 않습니다 반응 댓글 반응 ">
+</div></article><article class="card" data-kind="mod" data-tab="반응" data-s="노트 댓글 노트를 쓴 사람. 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 받습니다 채팅방에 내가 올린 노트에 댓글이 달리면 보냅니다. 나만 보기 노트에는 알림을 보내지 않습니다. 채팅방을 나간 뒤 발생한 반응은 알리지 않습니다. 반응 댓글 반응 ">
 <header><h3>노트 댓글</h3><span class="kind k-mod">변경</span></header>
 <div class="metas"><span class="chip tab-r">반응 탭</span><span class="meta-i"><em>라벨</em>댓글</span><span class="meta-i"><em>앱 설정</em>반응 알림</span><span class="meta-i"><em>메뉴에서 끄기</em>없음</span></div>
 <div class="body">
- <dl><dt>받는 사람</dt><dd>노트를 쓴 사람. 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 받습니다</dd><dt>보내는 때</dt><dd>채팅방에 내가 올린 노트에 댓글이 달렸을 때. 나만 보기 노트는 알림을 보내지 않습니다. 방을 나간 뒤 생긴 반응은 보내지 않습니다</dd><dt>누르면 이동</dt><dd>노트 상세. 예전 알림을 누르면 지금 볼 수 있는지 다시 확인하고, 채팅방에 자동으로 다시 참여시키지 않습니다</dd><dt>적용</dt><dd>27.03.0(CCO-202)</dd></dl>
+ <dl><dt>받는 사람</dt><dd>노트를 쓴 사람. 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 받습니다</dd><dt>보내는 때</dt><dd>채팅방에 내가 올린 노트에 댓글이 달리면 보냅니다. 나만 보기 노트에는 알림을 보내지 않습니다. 채팅방을 나간 뒤 발생한 반응은 알리지 않습니다.</dd><dt>누르면 이동</dt><dd>노트 상세로 이동합니다. 이전 알림을 누르면 현재 노트를 볼 수 있는지 다시 확인합니다. 채팅방에는 자동으로 다시 참여하지 않습니다.</dd><dt>적용</dt><dd>27.03.0(CCO-202)</dd></dl>
  <div class="copy"><div class="cl">앱푸시</div><div class="push"><div class="ph"><span class="appic"></span>Cre8orClub<span class="now">지금</span></div><p><span class="v">{활동명}</span>님이 내 노트에 댓글을 남겼어요.</p></div><div class="cl">알림 목록</div><div class="lst"><span class="lab">댓글</span><p><span class="v">{활동명}</span>님이 내 노트에 댓글을 남겼어요.</p></div></div>
-</div><p class="change"><b>27.03.0에서 바뀐 점</b> 받는 사람 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 · 방을 나간 뒤 생긴 반응은 보내지 않음</p></article><article class="card" data-kind="mod" data-tab="반응" data-s="노트 답글 댓글 쓴 사람. 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 받습니다 노트에 단 내 댓글에 답글이 달렸을 때. 방을 나간 뒤 생긴 반응은 보내지 않습니다 반응 댓글 반응 ">
+</div><p class="change"><b>27.03.0에서 바뀐 점</b> 현재 해당 채팅방에 참여 중이고 노트를 볼 수 있는 사람에게만 보냅니다. 채팅방을 나간 뒤 발생한 반응은 알리지 않습니다.</p></article><article class="card" data-kind="mod" data-tab="반응" data-s="노트 답글 댓글 쓴 사람. 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 받습니다 노트에 단 내 댓글에 답글이 달리면 보냅니다. 채팅방을 나간 뒤 발생한 반응은 알리지 않습니다. 반응 댓글 반응 ">
 <header><h3>노트 답글</h3><span class="kind k-mod">변경</span></header>
 <div class="metas"><span class="chip tab-r">반응 탭</span><span class="meta-i"><em>라벨</em>댓글</span><span class="meta-i"><em>앱 설정</em>반응 알림</span><span class="meta-i"><em>메뉴에서 끄기</em>없음</span></div>
 <div class="body">
- <dl><dt>받는 사람</dt><dd>댓글 쓴 사람. 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 받습니다</dd><dt>보내는 때</dt><dd>노트에 단 내 댓글에 답글이 달렸을 때. 방을 나간 뒤 생긴 반응은 보내지 않습니다</dd><dt>누르면 이동</dt><dd>노트 상세. 예전 알림을 누르면 지금 볼 수 있는지 다시 확인하고, 채팅방에 자동으로 다시 참여시키지 않습니다</dd><dt>적용</dt><dd>27.03.0(CCO-202)</dd></dl>
+ <dl><dt>받는 사람</dt><dd>댓글 쓴 사람. 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 받습니다</dd><dt>보내는 때</dt><dd>노트에 단 내 댓글에 답글이 달리면 보냅니다. 채팅방을 나간 뒤 발생한 반응은 알리지 않습니다.</dd><dt>누르면 이동</dt><dd>노트 상세로 이동합니다. 이전 알림을 누르면 현재 노트를 볼 수 있는지 다시 확인합니다. 채팅방에는 자동으로 다시 참여하지 않습니다.</dd><dt>적용</dt><dd>27.03.0(CCO-202)</dd></dl>
  <div class="copy"><div class="cl">앱푸시</div><div class="push"><div class="ph"><span class="appic"></span>Cre8orClub<span class="now">지금</span></div><p><span class="v">{활동명}</span>님이 내 댓글에 답글을 남겼어요.</p></div><div class="cl">알림 목록</div><div class="lst"><span class="lab">댓글</span><p><span class="v">{활동명}</span>님이 내 댓글에 답글을 남겼어요.</p></div></div>
-</div><p class="change"><b>27.03.0에서 바뀐 점</b> 받는 사람 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 · 방을 나간 뒤 생긴 반응은 보내지 않음</p></article><article class="card" data-kind="mod" data-tab="반응" data-s="노트 좋아요 노트를 쓴 사람. 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 받습니다 채팅방에 내가 올린 노트에 좋아요가 눌렸을 때. 프로젝트 게시글 좋아요와 같은 방식입니다. 방을 나간 뒤 생긴 반응은 보내지 않습니다 반응 좋아요 반응 ">
+</div><p class="change"><b>27.03.0에서 바뀐 점</b> 현재 해당 채팅방에 참여 중이고 노트를 볼 수 있는 사람에게만 보냅니다. 채팅방을 나간 뒤 발생한 반응은 알리지 않습니다.</p></article><article class="card" data-kind="mod" data-tab="반응" data-s="노트 좋아요 노트를 쓴 사람. 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 받습니다 채팅방에 내가 올린 노트에 좋아요가 눌리면 보냅니다. 프로젝트 게시글 좋아요와 같은 방식입니다. 채팅방을 나간 뒤 발생한 반응은 알리지 않습니다. 반응 좋아요 반응 ">
 <header><h3>노트 좋아요</h3><span class="kind k-mod">변경</span></header>
 <div class="metas"><span class="chip tab-r">반응 탭</span><span class="meta-i"><em>라벨</em>좋아요</span><span class="meta-i"><em>앱 설정</em>반응 알림</span><span class="meta-i"><em>메뉴에서 끄기</em>없음</span></div>
 <div class="body">
- <dl><dt>받는 사람</dt><dd>노트를 쓴 사람. 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 받습니다</dd><dt>보내는 때</dt><dd>채팅방에 내가 올린 노트에 좋아요가 눌렸을 때. 프로젝트 게시글 좋아요와 같은 방식입니다. 방을 나간 뒤 생긴 반응은 보내지 않습니다</dd><dt>누르면 이동</dt><dd>노트 상세. 예전 알림을 누르면 지금 볼 수 있는지 다시 확인하고, 채팅방에 자동으로 다시 참여시키지 않습니다</dd><dt>적용</dt><dd>27.03.0(CCO-202)</dd></dl>
+ <dl><dt>받는 사람</dt><dd>노트를 쓴 사람. 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 받습니다</dd><dt>보내는 때</dt><dd>채팅방에 내가 올린 노트에 좋아요가 눌리면 보냅니다. 프로젝트 게시글 좋아요와 같은 방식입니다. 채팅방을 나간 뒤 발생한 반응은 알리지 않습니다.</dd><dt>누르면 이동</dt><dd>노트 상세로 이동합니다. 이전 알림을 누르면 현재 노트를 볼 수 있는지 다시 확인합니다. 채팅방에는 자동으로 다시 참여하지 않습니다.</dd><dt>적용</dt><dd>27.03.0(CCO-202)</dd></dl>
  <div class="copy"><div class="cl">앱푸시</div><div class="push"><div class="ph"><span class="appic"></span>Cre8orClub<span class="now">지금</span></div><p><span class="v">{활동명}</span>님이 내 노트에 좋아요를 눌렀어요.</p></div><div class="cl">알림 목록</div><div class="lst"><span class="lab">좋아요</span><p><span class="v">{활동명}</span>님이 내 노트에 좋아요를 눌렀어요.</p></div></div>
-</div><p class="change"><b>27.03.0에서 바뀐 점</b> 받는 사람 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 · 방을 나간 뒤 생긴 반응은 보내지 않음</p></article><article class="card" data-kind="mod" data-tab="반응" data-s="노트 멘션 언급된 사람. 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 받습니다 노트 댓글이나 답글에서 @로 나를 언급했을 때. 방을 나간 뒤 생긴 반응은 보내지 않습니다 반응 멘션 반응 ">
+</div><p class="change"><b>27.03.0에서 바뀐 점</b> 현재 해당 채팅방에 참여 중이고 노트를 볼 수 있는 사람에게만 보냅니다. 채팅방을 나간 뒤 발생한 반응은 알리지 않습니다.</p></article><article class="card" data-kind="mod" data-tab="반응" data-s="노트 멘션 언급된 사람. 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 받습니다 노트 댓글이나 답글에서 @로 나를 언급하면 보냅니다. 채팅방을 나간 뒤 발생한 반응은 알리지 않습니다. 반응 멘션 반응 ">
 <header><h3>노트 멘션</h3><span class="kind k-mod">변경</span></header>
 <div class="metas"><span class="chip tab-r">반응 탭</span><span class="meta-i"><em>라벨</em>멘션</span><span class="meta-i"><em>앱 설정</em>반응 알림</span><span class="meta-i"><em>메뉴에서 끄기</em>없음</span></div>
 <div class="body">
- <dl><dt>받는 사람</dt><dd>언급된 사람. 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 받습니다</dd><dt>보내는 때</dt><dd>노트 댓글이나 답글에서 @로 나를 언급했을 때. 방을 나간 뒤 생긴 반응은 보내지 않습니다</dd><dt>누르면 이동</dt><dd>노트 상세. 예전 알림을 누르면 지금 볼 수 있는지 다시 확인하고, 채팅방에 자동으로 다시 참여시키지 않습니다</dd><dt>적용</dt><dd>27.03.0(CCO-202)</dd></dl>
+ <dl><dt>받는 사람</dt><dd>언급된 사람. 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 받습니다</dd><dt>보내는 때</dt><dd>노트 댓글이나 답글에서 @로 나를 언급하면 보냅니다. 채팅방을 나간 뒤 발생한 반응은 알리지 않습니다.</dd><dt>누르면 이동</dt><dd>노트 상세로 이동합니다. 이전 알림을 누르면 현재 노트를 볼 수 있는지 다시 확인합니다. 채팅방에는 자동으로 다시 참여하지 않습니다.</dd><dt>적용</dt><dd>27.03.0(CCO-202)</dd></dl>
  <div class="copy"><div class="cl">앱푸시</div><div class="push"><div class="ph"><span class="appic"></span>Cre8orClub<span class="now">지금</span></div><p><span class="v">{활동명}</span>님이 노트에서 나를 언급했어요.</p></div><div class="cl">알림 목록</div><div class="lst"><span class="lab">멘션</span><p><span class="v">{활동명}</span>님이 노트에서 나를 언급했어요.</p></div></div>
-</div><p class="change"><b>27.03.0에서 바뀐 점</b> 받는 사람 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 · 방을 나간 뒤 생긴 반응은 보내지 않음</p></article><article class="card" data-kind="mod" data-tab="반응" data-s="노트 댓글·답글 좋아요 노트에 댓글·답글을 쓴 사람. 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 받습니다 채팅방 노트에 단 내 댓글·답글에 좋아요가 눌렸을 때. 포트폴리오 댓글 공감과 같은 방식입니다. 방을 나간 뒤 생긴 반응은 보내지 않습니다 반응 좋아요 반응 ">
+</div><p class="change"><b>27.03.0에서 바뀐 점</b> 현재 해당 채팅방에 참여 중이고 노트를 볼 수 있는 사람에게만 보냅니다. 채팅방을 나간 뒤 발생한 반응은 알리지 않습니다.</p></article><article class="card" data-kind="mod" data-tab="반응" data-s="노트 댓글·답글 좋아요 노트에 댓글·답글을 쓴 사람. 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 받습니다 채팅방 노트에 단 내 댓글·답글에 좋아요가 눌리면 보냅니다. 포트폴리오 댓글 공감과 같은 방식입니다. 채팅방을 나간 뒤 발생한 반응은 알리지 않습니다. 반응 좋아요 반응 ">
 <header><h3>노트 댓글·답글 좋아요</h3><span class="kind k-mod">변경</span></header>
 <div class="metas"><span class="chip tab-r">반응 탭</span><span class="meta-i"><em>라벨</em>좋아요</span><span class="meta-i"><em>앱 설정</em>반응 알림</span><span class="meta-i"><em>메뉴에서 끄기</em>없음</span></div>
 <div class="body">
- <dl><dt>받는 사람</dt><dd>노트에 댓글·답글을 쓴 사람. 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 받습니다</dd><dt>보내는 때</dt><dd>채팅방 노트에 단 내 댓글·답글에 좋아요가 눌렸을 때. 포트폴리오 댓글 공감과 같은 방식입니다. 방을 나간 뒤 생긴 반응은 보내지 않습니다</dd><dt>누르면 이동</dt><dd>노트 상세. 예전 알림을 누르면 지금 볼 수 있는지 다시 확인하고, 채팅방에 자동으로 다시 참여시키지 않습니다</dd><dt>적용</dt><dd>27.03.0(CCO-202)</dd></dl>
+ <dl><dt>받는 사람</dt><dd>노트에 댓글·답글을 쓴 사람. 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 받습니다</dd><dt>보내는 때</dt><dd>채팅방 노트에 단 내 댓글·답글에 좋아요가 눌리면 보냅니다. 포트폴리오 댓글 공감과 같은 방식입니다. 채팅방을 나간 뒤 발생한 반응은 알리지 않습니다.</dd><dt>누르면 이동</dt><dd>노트 상세로 이동합니다. 이전 알림을 누르면 현재 노트를 볼 수 있는지 다시 확인합니다. 채팅방에는 자동으로 다시 참여하지 않습니다.</dd><dt>적용</dt><dd>27.03.0(CCO-202)</dd></dl>
  <div class="copy"><div class="cl">앱푸시</div><div class="push"><div class="ph"><span class="appic"></span>Cre8orClub<span class="now">지금</span></div><p><span class="v">{활동명}</span>님이 내 댓글에 공감했어요.</p></div><div class="cl">알림 목록</div><div class="lst"><span class="lab">좋아요</span><p><span class="v">{활동명}</span>님이 내 댓글에 공감했어요.</p></div></div>
-</div><p class="change"><b>27.03.0에서 바뀐 점</b> 받는 사람 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 · 방을 나간 뒤 생긴 반응은 보내지 않음</p></article><article class="card" data-kind="mod" data-tab="없음" data-s="#63 채팅방 새 메시지 방 참여자(보낸 사람 제외). 프로젝트·팀 소속이어도 그 방에 참여하지 않았으면 받지 않습니다 채팅방에 메시지·노트·공지·공유가 올라왔을 때. 나만 보기 노트에는 보내지 않고, 나중에 함께 보기로 바꿔도 보내지 않습니다. 글과 링크 없이 첨부만 있는 노트를 올리거나 공유하거나 공지로 등록하면, 내용 자리에 첨부 종류를 표시합니다. 사진만 있으면 「사진」, 동영상만 있으면 「동영상」, 섞여 있으면 「첨부파일」입니다. 개수는 붙이지 않습니다. 글이나 링크가 한 글자라도 있으면 내용을 그대로 표시합니다. 프로젝트 게시글·일정 공유는 위 [공유] 칸처럼 제목이나 일정 이름을 씁니다. 1:1 방은 제목이 {활동명}이고, 본문에는 활동명을 빼고 말머리와 내용만 씁니다. 예: [새글] {노트 내용} 이미 대화 중인 팀 관리자에게 팀 연락하기(의뢰·기타)를 보내면 노크 도착 대신 이 알림 1건만 갑니다. 알림 목록에는 남지 않습니다. 프로젝트·팀 설정 스위치는 그 프로젝트·팀의 모든 채팅방을 한꺼번에 끄고 켭니다. 채팅방 알림 버튼은 그 방만 끄고 켭니다. 방 버튼은 위 스위치가 켜져 있을 때만 적용하고, 위 스위치를 바꿔도 방 값은 그대로 둡니다. 「채티 알림」은 지금처럼 맨 위에서 막습니다. 초대·종료 알림은 이 두 층의 영향을 받지 않습니다   채티 프로젝트 설정 「채팅방 알림」 · 팀 「팀 채팅 새 메시지」(그 프로젝트·팀의 모든 채팅방) · 채팅방 알림 버튼(그 방만)">
+</div><p class="change"><b>27.03.0에서 바뀐 점</b> 현재 해당 채팅방에 참여 중이고 노트를 볼 수 있는 사람에게만 보냅니다. 채팅방을 나간 뒤 발생한 반응은 알리지 않습니다.</p></article><article class="card" data-kind="mod" data-tab="없음" data-s="#63 채팅방 새 메시지 방 참여자(보낸 사람 제외). 프로젝트·팀 소속이어도 그 방에 참여하지 않았으면 받지 않습니다 채팅방에 메시지·노트·공지·공유가 올라왔을 때. 나만 보기 노트에는 보내지 않고, 나중에 함께 보기로 바꿔도 보내지 않습니다. 글과 링크 없이 첨부만 있는 노트를 올리거나 공유하거나 공지로 등록하면, 내용 자리에 첨부 종류를 표시합니다. 사진만 있으면 「사진」, 동영상만 있으면 「동영상」, 섞여 있으면 「첨부파일」입니다. 개수는 붙이지 않습니다. 글이나 링크가 한 글자라도 있으면 내용을 그대로 표시합니다. 프로젝트 게시글·일정 공유는 위 [공유] 칸처럼 제목이나 일정 이름을 씁니다. 1:1 방은 제목이 {활동명}이고, 본문에는 활동명을 빼고 말머리와 내용만 씁니다. 예: [새글] {노트 내용} 이미 대화 중인 팀 관리자에게 팀 연락하기(의뢰·기타)를 보내면 노크 도착 대신 이 알림 1건만 갑니다. 알림 목록에는 남지 않습니다. 프로젝트·팀 설정 스위치로 해당 프로젝트·팀의 모든 채팅방 알림을 한꺼번에 켜거나 끕니다. 채팅방 알림 버튼으로는 해당 방의 알림만 켜거나 끕니다. 채팅방별 설정은 프로젝트·팀 설정 스위치가 켜져 있을 때만 적용합니다. 프로젝트·팀 설정 스위치를 변경해도 채팅방별 설정값은 유지합니다. 「채티 알림」을 끄면 기존과 같이 두 설정에 관계없이 알림을 차단합니다. 초대·종료 알림에는 두 단계의 설정이 적용되지 않습니다.   채티 프로젝트 설정 「채팅방 알림」 · 팀 「팀 채팅 새 메시지」(그 프로젝트·팀의 모든 채팅방) · 채팅방 알림 버튼(그 방만)">
 <header><h3>채팅방 새 메시지</h3><span class="kind k-mod">변경</span><span class="aid">알림 정본 번호 #63</span></header>
 <div class="metas"><span class="chip tab-n">목록에 안 남음</span><span class="meta-i"><em>앱 설정</em>채티 알림</span><span class="meta-i"><em>메뉴에서 끄기</em>프로젝트 설정 「채팅방 알림」 · 팀 「팀 채팅 새 메시지」(그 프로젝트·팀의 모든 채팅방) · 채팅방 알림 버튼(그 방만)</span></div>
 <div class="body">
- <dl><dt>받는 사람</dt><dd>방 참여자(보낸 사람 제외). 프로젝트·팀 소속이어도 그 방에 참여하지 않았으면 받지 않습니다</dd><dt>보내는 때</dt><dd>채팅방에 메시지·노트·공지·공유가 올라왔을 때. 나만 보기 노트에는 보내지 않고, 나중에 함께 보기로 바꿔도 보내지 않습니다.</dd><dt>첨부만 있을 때</dt><dd><mark class="filled">글과 링크 없이 첨부만 있는 노트를 올리거나 공유하거나 공지로 등록하면, 내용 자리에 첨부 종류를 표시합니다. 사진만 있으면 「사진」, 동영상만 있으면 「동영상」, 섞여 있으면 「첨부파일」입니다. 개수는 붙이지 않습니다. 글이나 링크가 한 글자라도 있으면 내용을 그대로 표시합니다. 프로젝트 게시글·일정 공유는 위 [공유] 칸처럼 제목이나 일정 이름을 씁니다.</mark></dd><dt>1:1 방</dt><dd><mark class="filled">1:1 방은 제목이 {활동명}이고, 본문에는 활동명을 빼고 말머리와 내용만 씁니다. 예: [새글] {노트 내용}</mark></dd><dt>이미 대화 중인 팀 연락</dt><dd><mark class="filled">이미 대화 중인 팀 관리자에게 팀 연락하기(의뢰·기타)를 보내면 노크 도착 대신 이 알림 1건만 갑니다. 알림 목록에는 남지 않습니다.</mark></dd><dt>끄는 곳 두 층</dt><dd>프로젝트·팀 설정 스위치는 그 프로젝트·팀의 모든 채팅방을 한꺼번에 끄고 켭니다. 채팅방 알림 버튼은 그 방만 끄고 켭니다. 방 버튼은 위 스위치가 켜져 있을 때만 적용하고, 위 스위치를 바꿔도 방 값은 그대로 둡니다. 「채티 알림」은 지금처럼 맨 위에서 막습니다. 초대·종료 알림은 이 두 층의 영향을 받지 않습니다</dd><dt>누르면 이동</dt><dd>그 채팅방</dd><dt>적용</dt><dd>27.03.0(CCO-202)</dd></dl>
+ <dl><dt>받는 사람</dt><dd>방 참여자(보낸 사람 제외). 프로젝트·팀 소속이어도 그 방에 참여하지 않았으면 받지 않습니다</dd><dt>보내는 때</dt><dd>채팅방에 메시지·노트·공지·공유가 올라왔을 때. 나만 보기 노트에는 보내지 않고, 나중에 함께 보기로 바꿔도 보내지 않습니다.</dd><dt>첨부만 있을 때</dt><dd><mark class="filled">글과 링크 없이 첨부만 있는 노트를 올리거나 공유하거나 공지로 등록하면, 내용 자리에 첨부 종류를 표시합니다. 사진만 있으면 「사진」, 동영상만 있으면 「동영상」, 섞여 있으면 「첨부파일」입니다. 개수는 붙이지 않습니다. 글이나 링크가 한 글자라도 있으면 내용을 그대로 표시합니다. 프로젝트 게시글·일정 공유는 위 [공유] 칸처럼 제목이나 일정 이름을 씁니다.</mark></dd><dt>1:1 방</dt><dd><mark class="filled">1:1 방은 제목이 {활동명}이고, 본문에는 활동명을 빼고 말머리와 내용만 씁니다. 예: [새글] {노트 내용}</mark></dd><dt>이미 대화 중인 팀 연락</dt><dd><mark class="filled">이미 대화 중인 팀 관리자에게 팀 연락하기(의뢰·기타)를 보내면 노크 도착 대신 이 알림 1건만 갑니다. 알림 목록에는 남지 않습니다.</mark></dd><dt>끄는 곳 두 층</dt><dd>프로젝트·팀 설정 스위치로 해당 프로젝트·팀의 모든 채팅방 알림을 한꺼번에 켜거나 끕니다. 채팅방 알림 버튼으로는 해당 방의 알림만 켜거나 끕니다. 채팅방별 설정은 프로젝트·팀 설정 스위치가 켜져 있을 때만 적용합니다. 프로젝트·팀 설정 스위치를 변경해도 채팅방별 설정값은 유지합니다. 「채티 알림」을 끄면 기존과 같이 두 설정에 관계없이 알림을 차단합니다. 초대·종료 알림에는 두 단계의 설정이 적용되지 않습니다.</dd><dt>누르면 이동</dt><dd>그 채팅방</dd><dt>적용</dt><dd>27.03.0(CCO-202)</dd></dl>
  <div class="copy"><div class="cl">앱푸시</div><div class="push"><div class="ph"><span class="appic"></span>Cre8orClub<span class="now">지금</span></div><b><span class="v">{방 이름}</span></b><p><span class="v">{활동명}</span>: <span class="v">{메시지}</span><br>[새글] <span class="v">{활동명}</span>: <span class="v">{노트 내용}</span><br>[공지] <span class="v">{활동명}</span>: <span class="v">{공지 내용}</span><br>[공유] <span class="v">{활동명}</span>: <span class="v">{게시글 제목 · 일정 이름}</span></p></div><div class="cl">알림 목록</div><div class="none">알림 목록에 남지 않습니다</div></div>
-</div><p class="change"><b>27.03.0에서 바뀐 점</b> 끄는 곳 프로젝트·팀 설정과 채팅방 알림 버튼이 같은 값 → 두 층(설정 스위치는 모든 채팅방, 방 버튼은 그 방만) · 받는 사람은 그대로</p></article><article class="card" data-kind="new" data-tab="없음" data-s="새로 보이스룸 시작 방 참여자(보이스룸을 시작한 사람 제외). 같은 프로젝트·팀의 다른 방 참여자에게는 보내지 않습니다 채팅방에서 보이스룸이 시작됐을 때 1건. 시작에 실패하면 보내지 않습니다. 채팅방에 올라가는 시작 안내 메시지에는 채팅방 새 메시지 앱푸시를 따로 보내지 않습니다 같은 채팅방의 시작 앱푸시는 10분에 한 번입니다. 10분 안에 다시 시작하면 앱푸시 없이 시작 안내 메시지만 남깁니다 1:1 채팅방에서 상대가 나간 뒤 시작하면 상대에게도 보냅니다(상대가 나간 뒤 메시지를 보냈을 때와 같은 기준)   채티 채팅방 알림 버튼(보이스룸만 따로 끄는 스위치 없음)">
+</div><p class="change"><b>27.03.0에서 바뀐 점</b> 기존에는 프로젝트·팀 설정과 채팅방 알림 버튼이 같은 설정값을 사용했습니다. 두 설정을 분리했습니다. 프로젝트·팀 설정 스위치는 모든 채팅방에 적용합니다. 채팅방 알림 버튼은 해당 방에만 적용합니다. 받는 사람은 그대로입니다.</p></article><article class="card" data-kind="new" data-tab="없음" data-s="새로 보이스룸 시작 방 참여자(보이스룸을 시작한 사람 제외). 같은 프로젝트·팀의 다른 방 참여자에게는 보내지 않습니다 채팅방에서 보이스룸이 시작됐을 때 1건. 시작에 실패하면 보내지 않습니다. 채팅방에 올라가는 시작 안내 메시지에는 채팅방 새 메시지 앱푸시를 따로 보내지 않습니다 같은 채팅방의 보이스룸 시작 앱푸시는 10분에 한 번만 보냅니다. 10분 안에 다시 시작하면 앱푸시 없이 시작 안내 메시지만 남깁니다. 1:1 채팅방에서 상대가 나간 뒤 보이스룸을 시작해도 상대에게 앱푸시를 보냅니다. 상대가 나간 뒤 메시지를 보낼 때와 같은 기준입니다.   채티 채팅방 알림 버튼(보이스룸만 따로 끄는 스위치 없음)">
 <header><h3>보이스룸 시작</h3><span class="kind k-new">신규</span></header>
 <div class="metas"><span class="chip tab-n">목록에 안 남음</span><span class="meta-i"><em>앱 설정</em>채티 알림</span><span class="meta-i"><em>메뉴에서 끄기</em>채팅방 알림 버튼(보이스룸만 따로 끄는 스위치 없음)</span></div>
 <div class="body">
- <dl><dt>받는 사람</dt><dd>방 참여자(보이스룸을 시작한 사람 제외). 같은 프로젝트·팀의 다른 방 참여자에게는 보내지 않습니다</dd><dt>보내는 때</dt><dd>채팅방에서 보이스룸이 시작됐을 때 1건. 시작에 실패하면 보내지 않습니다. 채팅방에 올라가는 시작 안내 메시지에는 채팅방 새 메시지 앱푸시를 따로 보내지 않습니다</dd><dt>10분에 한 번</dt><dd>같은 채팅방의 시작 앱푸시는 10분에 한 번입니다. 10분 안에 다시 시작하면 앱푸시 없이 시작 안내 메시지만 남깁니다</dd><dt>1:1 방</dt><dd>1:1 채팅방에서 상대가 나간 뒤 시작하면 상대에게도 보냅니다(상대가 나간 뒤 메시지를 보냈을 때와 같은 기준)</dd><dt>누르면 이동</dt><dd>그 채팅방(보이스룸에 자동으로 참여하지 않음). 보이스룸이 끝난 뒤 누르면 「종료된 보이스룸이에요」 토스트</dd><dt>적용</dt><dd>27.03.0(CCO-199)</dd></dl>
+ <dl><dt>받는 사람</dt><dd>방 참여자(보이스룸을 시작한 사람 제외). 같은 프로젝트·팀의 다른 방 참여자에게는 보내지 않습니다</dd><dt>보내는 때</dt><dd>채팅방에서 보이스룸이 시작됐을 때 1건. 시작에 실패하면 보내지 않습니다. 채팅방에 올라가는 시작 안내 메시지에는 채팅방 새 메시지 앱푸시를 따로 보내지 않습니다</dd><dt>10분에 한 번</dt><dd>같은 채팅방의 보이스룸 시작 앱푸시는 10분에 한 번만 보냅니다. 10분 안에 다시 시작하면 앱푸시 없이 시작 안내 메시지만 남깁니다.</dd><dt>1:1 방</dt><dd>1:1 채팅방에서 상대가 나간 뒤 보이스룸을 시작해도 상대에게 앱푸시를 보냅니다. 상대가 나간 뒤 메시지를 보낼 때와 같은 기준입니다.</dd><dt>누르면 이동</dt><dd>해당 채팅방으로 이동합니다. 보이스룸에는 자동으로 참여하지 않습니다. 보이스룸이 끝난 뒤 누르면 「종료된 보이스룸이에요」 토스트를 표시합니다.</dd><dt>적용</dt><dd>27.03.0(CCO-199)</dd></dl>
  <div class="copy"><div class="cl">앱푸시</div><div class="push"><div class="ph"><span class="appic"></span>Cre8orClub<span class="now">지금</span></div><b><span class="v">{방 이름}</span></b><p><span class="v">{활동명}</span>님이 보이스룸을 시작했어요</p></div><div class="cl">알림 목록</div><div class="none">알림 목록에 남지 않습니다</div></div>
 </div></article><article class="card" data-kind="stop" data-tab="없음" data-s="N5 프로젝트 새 멤버 입장 기존 멤버(들어온 사람·수락한 리더 제외) 지원이 수락되어 새 멤버가 프로젝트 채팅방에 들어왔을 때   채티 채팅방 알림 버튼 · 프로젝트 설정 「채팅방 알림」">
 <header><h3>프로젝트 새 멤버 입장</h3><span class="kind k-stop">27.03.0부터 보내지 않음</span><span class="aid">알림 정본 번호 N5</span></header>
@@ -525,13 +525,13 @@ mark.filled{background:#fff3b0;color:inherit;border-radius:3px;padding:0 2px}.ve
 <div class="body">
  <dl><dt>받는 사람</dt><dd>기존 멤버(들어온 사람·수락한 리더 제외)</dd><dt>보내는 때</dt><dd>지원이 수락되어 새 멤버가 프로젝트 채팅방에 들어왔을 때</dd><dt>누르면 이동</dt><dd>프로젝트 채팅방</dd></dl>
  <div class="copy"><div class="cl">앱푸시</div><div class="push"><div class="ph"><span class="appic"></span>Cre8orClub<span class="now">지금</span></div><b><span class="v">{프로젝트 이름}</span></b><p><span class="v">{활동명}</span>님이 프로젝트에 합류했어요. 먼저 인사를 건네 보세요.</p></div><div class="cl">알림 목록</div><div class="none">알림 목록에 남지 않습니다</div></div>
-</div><p class="change stop"><b>보내지 않는 이유</b> 지원이 수락돼도 채팅방에 자동으로 들어가지 않아 보낼 때가 사라졌습니다(CCO-202). 3.1.1에 한시로 켠 알림입니다(버전 기록 v3.1.1).</p></article><article class="card" data-kind="stop" data-tab="없음" data-s="N18 팀 새 멤버 입장 기존 팀원(관리자 제외) 팀 초대를 수락하거나 팀 지원이 수락되어 팀 채팅방에 들어왔을 때   채티 채팅방 알림 버튼 · 팀 「팀 채팅 새 메시지」">
+</div><p class="change stop"><b>보내지 않는 이유</b> 지원이 수락돼도 채팅방에 자동으로 참여하지 않으므로 알림을 보낼 시점이 사라졌습니다(CCO-202). 3.1.1에서 일시적으로 사용한 알림입니다(버전 기록 v3.1.1).</p></article><article class="card" data-kind="stop" data-tab="없음" data-s="N18 팀 새 멤버 입장 기존 팀원(관리자 제외) 팀 초대를 수락하거나 팀 지원이 수락되어 팀 채팅방에 들어왔을 때   채티 채팅방 알림 버튼 · 팀 「팀 채팅 새 메시지」">
 <header><h3>팀 새 멤버 입장</h3><span class="kind k-stop">27.03.0부터 보내지 않음</span><span class="aid">알림 정본 번호 N18</span></header>
 <div class="metas"><span class="chip tab-n">목록에 안 남음</span><span class="meta-i"><em>앱 설정</em>채티 알림</span><span class="meta-i"><em>메뉴에서 끄기</em>채팅방 알림 버튼 · 팀 「팀 채팅 새 메시지」</span></div>
 <div class="body">
  <dl><dt>받는 사람</dt><dd>기존 팀원(관리자 제외)</dd><dt>보내는 때</dt><dd>팀 초대를 수락하거나 팀 지원이 수락되어 팀 채팅방에 들어왔을 때</dd><dt>누르면 이동</dt><dd>팀 채팅방</dd></dl>
  <div class="copy"><div class="cl">앱푸시</div><div class="push"><div class="ph"><span class="appic"></span>Cre8orClub<span class="now">지금</span></div><b><span class="v">{팀 이름}</span></b><p><span class="v">{활동명}</span>님이 팀에 합류했어요. 먼저 인사를 건네 보세요.</p></div><div class="cl">알림 목록</div><div class="none">알림 목록에 남지 않습니다</div></div>
-</div><p class="change stop"><b>보내지 않는 이유</b> 팀 초대 수락·팀 지원 수락 뒤 채팅방에 자동으로 들어가지 않아 보낼 때가 사라졌습니다(CCO-202). 3.1.1에 한시로 켠 알림입니다(버전 기록 v3.1.1).</p></article></div></div></section><section id="system" class="alertsec section"><div class="container"><div class="sec-head"><span class="sec-num">09</span><h2>시스템</h2></div><p class=sec-note>서비스 상태를 알리는 알림입니다. 반응·관계·소식·채티 스위치와 상관없이 보내지만, 휴대폰 알림 권한과 「푸시 알림 받기」는 따릅니다. 앱을 보고 있을 때는 보내지 않습니다.</p><div class="cards"><article class="card" data-kind="same" data-tab="없음" data-s="#59 포트폴리오 업로드 실패 업로드한 본인 내 포트폴리오 업로드가 서버에서 실패했을 때. 알림 목록에도 남기는 안은 백로그에 있습니다   없음 (휴대폰 권한과 「푸시 알림 받기」만 따름) ">
+</div><p class="change stop"><b>보내지 않는 이유</b> 팀 초대나 팀 지원이 수락돼도 채팅방에 자동으로 참여하지 않으므로 알림을 보낼 시점이 사라졌습니다(CCO-202). 3.1.1에서 일시적으로 사용한 알림입니다(버전 기록 v3.1.1).</p></article></div></div></section><section id="system" class="alertsec section"><div class="container"><div class="sec-head"><span class="sec-num">09</span><h2>시스템</h2></div><p class=sec-note>서비스 상태를 알리는 알림입니다. 반응·관계·소식·채티 스위치와 상관없이 보내지만, 휴대폰 알림 권한과 「푸시 알림 받기」는 따릅니다. 앱을 보고 있을 때는 보내지 않습니다.</p><div class="cards"><article class="card" data-kind="same" data-tab="없음" data-s="#59 포트폴리오 업로드 실패 업로드한 본인 내 포트폴리오 업로드가 서버에서 실패했을 때. 알림 목록에도 남기는 안은 백로그에 있습니다   없음 (휴대폰 권한과 「푸시 알림 받기」만 따름) ">
 <header><h3>포트폴리오 업로드 실패</h3><span class="kind k-same">유지</span><span class="aid">알림 정본 번호 #59</span></header>
 <div class="metas"><span class="chip tab-n">목록에 안 남음</span><span class="meta-i"><em>앱 설정</em>없음 (휴대폰 권한과 「푸시 알림 받기」만 따름)</span><span class="meta-i"><em>메뉴에서 끄기</em>없음</span></div>
 <div class="body">
@@ -544,10 +544,10 @@ mark.filled{background:#fff3b0;color:inherit;border-radius:3px;padding:0 2px}.ve
  <dl><dt>받는 사람</dt><dd>업로드한 본인</dd><dt>보내는 때</dt><dd>내 포트폴리오 업로드가 서버에서 끝났을 때</dd><dt>누르면 이동</dt><dd>지금과 같음</dd></dl>
  <div class="copy"><div class="cl">앱푸시</div><div class="push"><div class="ph"><span class="appic"></span>Cre8orClub<span class="now">지금</span></div><p>포트폴리오 업로드가 완료됐어요.</p></div><div class="cl">알림 목록</div><div class="none">알림 목록에 남지 않습니다</div></div>
 </div></article></div></div></section>
-<section id="nosend" class="section"><div class="container"><div class="sec-head"><span class="sec-num">10</span><h2>보내지 않는 것</h2></div><p class=sec-note>아래 경우에는 앱푸시를 보내지 않고 알림 목록에도 남기지 않습니다.</p><div class="nosend"><div><b>자료실에 자료를 올릴 때</b><p>채팅방에도 표시되지 않고, 자료실 알림 스위치도 없습니다.</p></div><div><b>지원 마감 · 다시 모집</b><p>마감 뒤에도 받은 지원은 수락·거절할 수 있습니다. 기다리던 지원자는 수락·거절이나 프로젝트 종료 알림으로 결과를 받습니다.</p></div><div><b>지원 취소</b><p>지원자가 지원을 취소해도 리더·팀 관리자에게 알리지 않습니다. 취소한 뒤 다시 지원하면 새 지원자·팀 지원 도착 알림을 다시 보냅니다.</p></div><div><b>댓글 좋아요를 취소했다 다시 누를 때</b><p>처음 눌렀을 때 한 번만 알림을 보냅니다.</p></div><div><b>일정 정원이 찼을 때</b><p>버튼이 「신청 마감」으로 바뀌는 것으로 충분합니다.</p></div><div><b>프로젝트 종료 때 예정된 일정</b><p>일정마다 따로 보내지 않고 프로젝트 종료 알림으로 대신합니다.</p></div><div><b>프로젝트 삭제</b><p>프로젝트가 삭제돼도(리더 탈퇴 2주 뒤 삭제 포함) 멤버·지원자에게 알리지 않습니다.</p></div><div><b>팀 팔로우 취소</b><p>앱푸시와 알림 목록을 보내지 않습니다.</p></div><div><b>팀 정보 수정·팀 프로필 공유·팀 설정 알림 켜고 끄기</b><p>보내지 않습니다.</p></div><div><b>글·댓글 수정과 삭제</b><p>일정 수정·삭제만 참여자에게 알립니다.</p></div><div><b>라운지 입장 · 종료 · 내보내기, 프로젝트 · 팀 채팅방 참여 · 나가기</b><p>라운지는 누구나 드나드는 방이므로 참여자를 소속 멤버로 보지 않습니다. 입장·종료·내보내기는 채팅방 안 시스템 메시지로만 알립니다. 프로젝트·팀 채팅방에 참여하거나 나갈 때도 알림 없이 방 안 안내 메시지만 남깁니다.</p></div><div><b>라운지 초대 결과(참여 · 거절 · 만료)를 방장에게</b><p>보내지 않습니다. 프로젝트·팀 채팅방 초대는 바로 참여라 결과가 없고, 팀 멤버 초대 결과는 지금처럼 팀 관리자에게 보냅니다.</p></div><div><b>새 채팅방 만들기 · 기본 채팅방 생성</b><p>보내지 않습니다. 채팅방 목록에서 보이고, 비공개 채팅방은 초대로 알립니다.</p></div><div><b>채팅방 정원이 차서 참여 마감 · 참여 실패</b><p>알림은 보내지 않습니다. 그 자리에서 안내 팝업 «정원이 가득 차서 참여할 수 없어요.» [확인]을 띄우고, 초대는 그대로 남깁니다.</p></div><div><b>채팅방 공개 범위 · 참여자 인원 변경</b><p>보내지 않습니다.</p></div><div><b>종료된 채팅방의 읽기 기간 만료</b><p>보내지 않습니다.</p></div><div><b>프로젝트 종료 · 팀 해체로 채팅방이 한꺼번에 끝날 때</b><p>방마다 채팅방 종료 알림을 보내지 않고, 프로젝트 종료·팀 해체 알림 하나만 보냅니다(중복 방지).</p></div><div><b>팀 연락하기 수락 인사</b><p>수락하면 자동으로 가는 「팀에 연락 주셔서 감사해요.」에는 앱푸시를 보내지 않습니다.</p></div><div><b>수락 전 같은 사람이 다시 보낸 팀 연락</b><p>첫 연락 때만 노크 도착 알림을 한 번 보냅니다. 「관심없음」 처리나 취소 뒤 같은 사람이 다시 연락하면 새 채팅방이 열리고 노크 도착 알림을 다시 보냅니다.</p></div><div><mark class="filled"><b>수락 전 노크·팀 연락에 「관심없음」을 눌렀을 때</b></mark><p><mark class="filled">보낸 사람에게 거절 알림을 보내지 않습니다.</mark></p></div><div><b>노크 철회, 1:1 방·라운지 방 나가기, 안 읽은 메시지 재촉·리마인드</b><p>보내지 않습니다.</p></div><div><b>1:1 노크를 받아주면 자동으로 가는 인사 메시지</b><p>앱푸시를 보내지 않습니다.</p></div><div><b>차단·차단 해제, 회원 탈퇴</b><p>차단·차단 해제는 상대에게, 회원 탈퇴는 다른 사람에게 알리지 않습니다. 다만 리더가 탈퇴해 프로젝트가 끝나면 멤버·지원자에게 프로젝트 종료 알림을 보냅니다.</p></div><div><b>보이스룸 종료 · 입장 · 퇴장 · 시작 실패</b><p>보이스룸이 끝나도 앱푸시 없이 조용히 끝내고 채팅방 종료 안내 메시지로만 남깁니다. 시작에 실패해도 보내지 않습니다. 시작·종료 안내 메시지에는 채팅방 새 메시지 앱푸시를 보내지 않고, 통화 화면 안 발표 요청·이용 시간 연장 안내도 앱푸시로 보내지 않습니다.</p></div></div></div></section>
+<section id="nosend" class="section"><div class="container"><div class="sec-head"><span class="sec-num">10</span><h2>보내지 않는 것</h2></div><p class=sec-note>아래 경우에는 앱푸시를 보내지 않고 알림 목록에도 남기지 않습니다.</p><div class="nosend"><div><b>자료실에 자료를 올릴 때</b><p>채팅방에도 표시되지 않고, 자료실 알림 스위치도 없습니다.</p></div><div><b>지원 마감 · 다시 모집</b><p>마감 뒤에도 받은 지원은 수락·거절할 수 있습니다. 기다리던 지원자는 수락·거절이나 프로젝트 종료 알림으로 결과를 받습니다.</p></div><div><b>지원 취소</b><p>지원자가 지원을 취소해도 리더·팀 관리자에게 알리지 않습니다. 취소한 뒤 다시 지원하면 새 지원자·팀 지원 도착 알림을 다시 보냅니다.</p></div><div><b>댓글 좋아요를 취소했다 다시 누를 때</b><p>처음 눌렀을 때 한 번만 알림을 보냅니다.</p></div><div><b>일정 정원이 찼을 때</b><p>버튼이 「신청 마감」으로 바뀌는 것으로 충분합니다.</p></div><div><b>프로젝트 종료 때 예정된 일정</b><p>일정마다 따로 보내지 않고 프로젝트 종료 알림으로 대신합니다.</p></div><div><b>프로젝트 삭제</b><p>프로젝트가 삭제돼도(리더 탈퇴 2주 뒤 삭제 포함) 멤버·지원자에게 알리지 않습니다.</p></div><div><b>팀 팔로우 취소</b><p>앱푸시와 알림 목록을 보내지 않습니다.</p></div><div><b>팀 정보 수정·팀 프로필 공유·팀 설정 알림 켜고 끄기</b><p>보내지 않습니다.</p></div><div><b>글·댓글 수정과 삭제</b><p>일정 수정·삭제만 참여자에게 알립니다.</p></div><div><b>라운지 입장 · 종료 · 내보내기, 프로젝트 · 팀 채팅방 참여 · 나가기</b><p>라운지는 누구나 드나들 수 있어 참여자를 소속 멤버로 보지 않습니다. 라운지 입장·종료·내보내기는 채팅방 안의 시스템 메시지로만 알립니다. 프로젝트·팀 채팅방에 참여하거나 나갈 때도 알림 없이 채팅방 안에 안내 메시지만 남깁니다.</p></div><div><b>라운지 초대 결과(참여 · 거절 · 만료)를 방장에게</b><p>보내지 않습니다. 프로젝트·팀 채팅방은 초대 즉시 참여하므로 별도의 초대 결과가 없습니다. 팀 멤버 초대 결과는 기존과 같이 팀 관리자에게 보냅니다.</p></div><div><b>새 채팅방 만들기 · 기본 채팅방 생성</b><p>보내지 않습니다. 새로 만든 채팅방은 채팅방 목록에 표시합니다. 비공개 채팅방은 초대로 알립니다.</p></div><div><b>채팅방 정원이 차서 참여 마감 · 참여 실패</b><p>알림은 보내지 않습니다. 현재 화면에 «정원이 가득 차서 참여할 수 없어요.» [확인] 안내 팝업을 표시합니다. 초대는 그대로 유지합니다.</p></div><div><b>채팅방 공개 범위 · 참여자 인원 변경</b><p>보내지 않습니다.</p></div><div><b>종료된 채팅방의 읽기 기간 만료</b><p>보내지 않습니다.</p></div><div><b>프로젝트 종료 · 팀 해체로 채팅방이 한꺼번에 끝날 때</b><p>중복을 방지하기 위해 채팅방별 종료 알림은 보내지 않습니다. 프로젝트 종료·팀 해체 알림 하나만 보냅니다.</p></div><div><b>팀 연락하기 수락 인사</b><p>수락하면 자동으로 가는 「팀에 연락 주셔서 감사해요.」에는 앱푸시를 보내지 않습니다.</p></div><div><b>수락 전 같은 사람이 다시 보낸 팀 연락</b><p>첫 연락 때만 노크 도착 알림을 한 번 보냅니다. 「관심없음」 처리나 취소 뒤 같은 사람이 다시 연락하면 새 채팅방이 열리고 노크 도착 알림을 다시 보냅니다.</p></div><div><mark class="filled"><b>수락 전 노크·팀 연락에 「관심없음」을 눌렀을 때</b></mark><p><mark class="filled">보낸 사람에게 거절 알림을 보내지 않습니다.</mark></p></div><div><b>노크 철회, 1:1 방·라운지 방 나가기, 안 읽은 메시지 재촉·리마인드</b><p>보내지 않습니다.</p></div><div><b>1:1 노크를 받아주면 자동으로 가는 인사 메시지</b><p>앱푸시를 보내지 않습니다.</p></div><div><b>차단·차단 해제, 회원 탈퇴</b><p>차단·차단 해제는 상대에게, 회원 탈퇴는 다른 사람에게 알리지 않습니다. 다만 리더가 탈퇴해 프로젝트가 끝나면 멤버·지원자에게 프로젝트 종료 알림을 보냅니다.</p></div><div><b>보이스룸 종료 · 입장 · 퇴장 · 시작 실패</b><p>보이스룸 종료·입장·퇴장 시 앱푸시를 보내지 않습니다. 보이스룸이 끝나면 채팅방에 종료 안내 메시지만 남깁니다. 시작에 실패해도 앱푸시를 보내지 않습니다. 시작·종료 안내 메시지에는 채팅방 새 메시지 앱푸시를 보내지 않습니다. 통화 화면의 발표 요청·이용 시간 연장 안내도 앱푸시로 보내지 않습니다.</p></div></div></div></section>
 <section id="archived" class="section alt"><div class="container"><div class="sec-head"><span class="sec-num">11</span><h2>보관한 알림</h2></div><p class=sec-note>지금 보내지 않는 옛 알림입니다. 기능이 돌아오면 이 문서의 규칙에 맞춰 새로 설계합니다.</p><div class="nosend"><div><b>캐스팅 · 지원 · 제안 (구 2.0)</b><p>지원 내용 댓글 · 캐스팅 지원 접수 · 지원 내용 답글 · 캐스팅 댓글 · 새 캐스팅(일촌·구 팔로워·팔로워) · 캐스팅 답글(글쓴이·댓글 쓴 사람) · 캐스팅 댓글 좋아요 · 캐스팅 좋아요 · 캐스팅 답글 좋아요 · 보낸·받은 제안 댓글 · 새 제안 수신 · 제안 댓글 답글 · 보낸·받은 제안 답글</p></div><div><b>클럽 · 뮤즈 (구 운영)</b><p>클럽 운영 종료 · 클럽 종료(입장 회원·대기자) · 클럽 입장(기존·신규 회원) · 클럽 입장 승인 만료 · 클럽 입장 대기자 · 뮤즈 가입 환영(라운지·굿즈·특권 안내) · 클럽 오픈 · 클럽 입장 미승인</p></div><div><b>기타</b><p>베타 배지 부여</p></div></div></div></section>
-<section id="history" class="section"><div class="container"><div class="sec-head"><span class="sec-num">12</span><h2>버전 기록</h2></div><p class=sec-note>버전마다 무엇을 왜 바꿨는지 모았습니다. 판 이름을 누르면 펼쳐집니다. v26.42.0 이전 기록은 그때 쓴 글을 그대로 두어서, 지금과 다른 규칙이 있을 수 있습니다.</p><details class="ver" open><summary>27.03.0 초대 · 채팅방 알림 (12/17)</summary><p>같은 날 가안을 모두 확정하고 정본 앱(클럽 홈·채팅방 화면)과 문구를 맞췄습니다.</p><p>CCO-202(그룹 채팅방 구조 개선)·CCO-204(클럽 홈 개편)에서 생기거나 바뀌는 초대·채팅방 알림을 반영했습니다. 기준은 하나입니다. 소속이 바뀌는 일은 프로젝트·팀 알림으로, 특정 채팅방에서 생긴 일은 그 채팅방 알림으로 보내고, 권한이 없어진 곳으로는 보내지 않습니다.</p><p class="v1">신규 4: 라운지 초대 · 프로젝트 채팅방 초대 · 팀 채팅방 초대 · 채팅방 종료. 초대 3종은 알림 목록과 앱푸시로 모두 보냅니다.</p><p class="v1">변경 11장: 팀 초대(알림 목록에서 수락·거절, 수락하면 팀 홈) · 팀 지원 수락 · 멤버 나감 · 멤버 내보내기 · 팀 해체 · 채팅방 새 메시지(끄는 곳 두 층) · 노트 댓글·답글·좋아요·멘션·댓글/답글 좋아요(받는 사람).</p><p class="v1">27.03.0부터 보내지 않음 2: 프로젝트 새 멤버 입장 · 팀 새 멤버 입장. 지원·초대 수락 뒤 채팅방 자동 참여가 없어져 보낼 때가 사라졌습니다. 카드는 지우지 않고 남겼습니다.</p><p class="v1">「보내지 않는 것」에 라운지 초대 결과, 새 채팅방 만들기, 채팅방 정원 마감, 공개 범위·인원 변경, 읽기 기간 만료, 프로젝트 종료·팀 해체 때 방별 종료를 더하고, 프로젝트·팀 채팅방 참여·나가기와 보이스룸 시작 실패를 기존 줄에 합쳤습니다.</p><p class="v1">CCO-199 보이스룸 시작 보충: 같은 채팅방의 시작 앱푸시는 10분에 한 번이고, 1:1 채팅방에서 상대가 나간 뒤 시작하면 상대에게도 보냅니다.</p><p>알림 80개, 카드 74장입니다(신규 5 · 변경 11 · 유지 62 · 보내지 않음 2).</p></details><details class="ver" open><summary>27.03.0 보이스룸 추가 (12/15)</summary><p>CCO-199 보이스룸 시작 알림 카드를 더했습니다. 시작할 때 앱푸시 1건만 보내고, 종료는 앱푸시 없이 조용히 끝냅니다(「보내지 않는 것」).</p><p>구분(신규·변경·유지)을 27.03.0 기준으로 다시 매겼습니다. 26.46.0에서 새로 생기거나 바뀐 알림은 유지로 옮겼습니다.</p></details><details class="ver" open><summary>26.48.0 반영 (12/15)</summary><p>기획 정책 정본 v26.48.0(알림 종류별 기준표·알림 목록·알림 설정)에 맞췄습니다.</p><p class="v1">새 지원자: 취소한 뒤 다시 지원한 때는 횟수를 제한하지 않고, 지원을 취소하기 전에 받은 알림은 그대로 두며 누르면 확인 없이 프로젝트 멤버 관리로 이동합니다(PAT-025 ③⑦).</p><p class="v1">팀 지원 도착: 새 지원자와 같은 기준이고, 누르면 확인 없이 멤버 관리로 이동합니다(PAT-055 ③⑧).</p><p class="v1">일정 수정: 장소가 바뀐 때의 범위를 온라인·오프라인 구분, 장소·참여 방법 글로 맞췄습니다(PAT-041 ②).</p><p class="v1">앱을 보고 있을 때: 노크 도착·노크 수락·새 지원자·지원 수락 알림은 휴대폰 알림으로 띄우고, 그 밖의 반응·관계·소식 알림은 아직 정하지 않았습니다(PAT-003 ②·⑥, PAL-033 ①·③).</p></details><details class="ver" open><summary>v26.46.0 (11/9)</summary><p>팀 지원 도착 알림은 거절된 뒤 다시 지원해도 다시 보냅니다(11/11). 리더 탈퇴로 끝난 프로젝트의 종료 알림, 노크 유형이 여럿일 때의 알림 목록 문장, 댓글 좋아요를 다시 누를 때의 처리를 더했습니다. 「보내지 않는 것」에 지원 취소를 더했습니다. 검수한 카피를 반영했습니다. 댓글·답글 공감 알림은 「{활동명}님이 내 댓글에 공감했어요.」로, 내 댓글에 달린 답글 알림은 「{활동명}님이 내 댓글에 답글을 남겼어요.」로, 일정 댓글 알림은 「{활동명}님이 내 일정에 댓글을 남겼어요.」로 통일했습니다. 게시글·일정·노트 반응 알림의 앱푸시 제목에서 프로젝트·일정·채팅방 이름을 뺐습니다. 지원 수락·거절, 일정 삭제, 프로젝트 종료, 팀원 내보내기, 팀 포트폴리오 리스펙트·GOAT, 포트폴리오 업로드 실패 문구를 다듬었습니다. 받는 사람, 보내는 때, 이동 화면, 설정 조건은 그대로입니다.</p><p>서버 결정과 iOS 질의 답을 반영했습니다. 더보기 「알림 꺼짐」으로 둔 사람·팀의 새 포트폴리오·새 프로젝트 알림은 앱푸시도 알림 목록도 보내지 않습니다. 「푸시 알림 받기」를 끄면 시스템 알림과 운영자 알림도 앱푸시가 가지 않습니다. 게시글 멘션은 댓글·답글의 @언급에만 보냅니다. 프로젝트·팀 지원 알림은 다시 지원해도 다시 보내고, 누르면 지원자 목록을 펼친 채로 엽니다. 멤버 나감, 일정 수정, 일정 전날 안내의 보내는 때를 서버와 맞췄고, 포트폴리오 업로드 완료 카드를 더했습니다. 알림 75개, 카드 69장입니다(신규 26 · 변경 21 · 유지 28).</p></details><details class="ver"><summary>v26.46.0 (11/6)</summary><p>프로젝트와 팀이 클럽으로 옮겨 오고 프로젝트 게시판·일정과 팀 지원이 생기면서, 문서 기준을 26.46.0 알림 정책 최종안으로 옮겼습니다. 알림 74개, 카드 68장입니다(신규 26 · 변경 21 · 유지 27).</p><p>앱푸시를 끄는 순서와 스위치 규칙은 CCO-177을 따릅니다.</p><p>직전 판의 현행 49행 중 47행은 알림 카드에 정본 번호로 이었고, N4·N16은 「보내지 않는 것」의 라운지 항목으로 옮겼습니다. 백로그 2행 중 #23은 카드에 번호로 이었고 N10은 잇지 않았습니다. 구 2.0 알림 31행은 「보관한 알림」에 이름만 남겼습니다.</p><p>이 판에는 공통 규칙 9개와 코드·딥링크 칸을 담지 않았습니다. 폐지한다는 뜻이 아니며, 직전 판 v26.42.0 보관본(<a href="https://euna-source.github.io/public-pages/c8-app-push-canon-v26-42-0/">https://euna-source.github.io/public-pages/c8-app-push-canon-v26-42-0/</a>)에 그대로 있습니다.</p><p>직전 판과 티켓에 있던 규칙 5개를 이어서 적었습니다: 첨부만 있는 노트의 앱푸시 본문, 1:1 방의 제목과 본문, 「노크 받지 않음」 관리자에게 가는 팀 연락, 이미 대화 중인 팀 연락, 수락 전 「관심없음」. 첨부만 있는 노트에서 사진·동영상이 섞이면, 직전 판의 첫 번째 첨부 기준 대신 「첨부파일」로 표시합니다(11/6 확정, 운영 동작과 같음).</p></details><details class="ver"><summary>v26.42.0 (10/16 갱신 · 10/14 최초 반영)</summary><p>10/16: #63에 첨부만 있는 게시글 문구를 첫 번째 첨부 기준으로 확정했습니다. 글 또는 링크가 한 글자라도 있으면 {게시글 내용}을 그대로 표시합니다. 글과 링크가 모두 없고 첨부만 있으면 첫 번째 첨부의 종류 이름을 표시합니다 — 사진이면 「사진」, 동영상이면 「동영상」. 개수와 혼합 구분은 두지 않으며, 사진·동영상이 섞여 있어도 첫 번째 첨부만 봅니다. 오디오는 현재 지원하지 않아 대상에서 제외합니다. 제목·말머리·1:1 예외·미리보기 숨김 우선순위·발송 조건·5초 묶음·이동·알림목록 미저장 정책과 알림 총 82개를 유지합니다.</p><p>알림 수정 1 (26.41.0 대비). #63에 게시글 등록·공유·공지 푸시와 1:1 예외, 미발송 행동, 4KB 초과 처리, 숨김·삭제 규칙을 반영했습니다. 알림 총 82개 유지. 10/14 표시 정정: 각 행동의 앱푸시만 발송과 제목·본문 두 영역을 명시하고 Rule 06과 열 설명을 맞췄습니다.</p></details><details class="ver"><summary>v26.41.0 (10/7)</summary><p>알림 수정 10 (26.40.0 대비)</p><p class="v1">10 프로젝트 원복 (26.41.0) (10곳)</p><p class="v1c">10/1에 「캐스팅」으로 바꾼 기능 이름을 다시 「프로젝트」로 되돌렸습니다(09 캐스팅 개명의 원복). 알림 10개의 이름과 문구에서 이름만 바꿨습니다.</p><p class="v1c">토큰은 {프로젝트 이름}, 조사는 「프로젝트가·프로젝트를」로 씁니다. 09에서 함께 고친 문구 구조(제목 {프로젝트 이름} / 본문 상태 한 문장, 「지원 결과, …」 형식, N17 채팅방 문장 제외)는 그대로 둡니다.</p><p class="v1c">공통 규칙 04·06·08·09, #63의 방 이름 표기(행 이름·제목·문구), N16·N4의 설명, 채티 묶음 이름 「노크·프로젝트·채팅」과 묶음 설명, 버전 기록 01~08의 표기도 같이 되돌렸습니다. 「캐스팅·지원(구 2.0)」 묶음은 옛 웹 구인 게시판 알림이라 그대로 둡니다. GA 화면 이름(casting_*→project_*)과 방 종류 값도 같은 날 되돌렸습니다. 새 프로젝트 소식(#27·#28)은 앱푸시와 알림목록 문구를 나눴습니다. 앱푸시는 Rule 06대로 제목 1줄 「{활동명}님이 새 프로젝트를 열었어요.」만 쓰고, 알림목록은 「{활동명}님이 새 프로젝트를 열었어요. 프로젝트 내용을 확인해 보세요!」로 할 일 한 줄을 붙입니다. 묶음 02~04의 제목 「알림목록 — 반응 15」 등은 앱푸시가 안 나가는 묶음으로 읽혀 「반응 15」·「관계 4」·「소식 5 + 운영자 2」로 줄였습니다. 반응·관계·소식은 알림목록 분류 값이고, 앱푸시 여부는 행마다 앱푸시 칸이 정합니다.</p><p class="v2">수정 #6 프로젝트 멘션</p><p class="v2">수정 #27 새 프로젝트, 일촌에게</p><p class="v2">수정 #28 새 프로젝트, 팔로워에게</p><p class="v2">수정 #62 프로젝트 새 지원자</p><p class="v2">수정 #2 프로젝트 지원 수락</p><p class="v2">수정 N15 프로젝트 지원 거절 · 지원자에게</p><p class="v2">수정 N14 프로젝트 채팅방 내보내기 · 내보내진 참여자에게</p><p class="v2">수정 N12 프로젝트 삭제·종료 · 참여자에게</p><p class="v2">수정 N17 프로젝트 삭제·종료 · 지원자에게</p><p class="v2">수정 N5 프로젝트 새 참여자 입장 · 기존 참여자에게</p></details><details class="ver"><summary>v26.40.0 (10/1)</summary><p>알림 수정 10 (3.1.1 대비 · 구 3.1.2)</p><p class="v1">09 캐스팅 개명 (26.40.0) (10곳)</p><p class="v1c">9/30 정기미팅에서 「프로젝트」를 「캐스팅」으로 전면 개명하기로 했습니다(10/6 배포판부터, 기술 구조 변경 없음). 이에 맞춰 캐스팅 알림 10개의 이름과 문구를 고쳤습니다(10/1 Alpha QA).</p><p class="v1c">지원·수락·거절·내보내기·종료 푸시는 제목 {캐스팅 제목} / 본문 상태 한 문장으로 나눴습니다. 거절과 수락은 「지원 결과, …」 한 형식으로 맞췄습니다. 새 캐스팅 소식은 「새 캐스팅을 열었어요. 모집 내용을 확인해 보세요!」로 바꿨고, 멘션 문구는 그대로 둡니다.</p><p class="v1c">N17은 지원자가 채팅방에 들어간 적이 없어 채팅방 안내 문장을 넣지 않습니다. 딥링크 경로 ://project와 타입 이름은 코드 값이라 그대로 두었습니다. 공유 URL의 project→casting 변경은 별도 BE 요청입니다.</p><p class="v2">수정 #6 캐스팅 멘션</p><p class="v2">수정 #27 새 캐스팅, 일촌에게</p><p class="v2">수정 #28 새 캐스팅, 팔로워에게</p><p class="v2">수정 #62 캐스팅 새 지원자</p><p class="v2">수정 #2 캐스팅 지원 수락</p><p class="v2">수정 N15 캐스팅 지원 거절 · 지원자에게</p><p class="v2">수정 N14 캐스팅 채팅방 내보내기 · 내보내진 참여자에게</p><p class="v2">수정 N12 캐스팅 삭제·종료 · 참여자에게</p><p class="v2">수정 N17 캐스팅 삭제·종료 · 지원자에게</p><p class="v2">수정 N5 캐스팅 새 참여자 입장 · 기존 참여자에게</p></details><details class="ver"><summary>v3.1.1 (9/19~9/22)</summary><p>알림 신규 1 · 수정 3 · 규칙 신규 1 · 수정 2 (3.1.0 대비)</p><p class="v1">규칙 공통 규칙이 바뀐 곳</p><p class="v1c">/ 9/21Rule 09(활성화 푸시·한시)를 새로 세웠습니다. 사람이 적은 동안 의도적으로 보내는 푸시의 근거 규칙이고, 첫 적용은 N5·N18입니다. Rule 03에는 Rule 09로 넘기는 한 줄만 더했습니다.</p><p class="v1">08 결정 (3.1.1) (2곳)</p><p class="v1c">#63 채팅방 새 메시지에 본문 미리보기를 넣기로 했습니다. 리서치(260921, 옵시디언 알림-전수조사 「채팅푸시_본문미리보기_리서치」)로 확인한 내용은 이렇습니다. 카카오톡·LINE·WhatsApp·Telegram·Slack·Discord·Signal은 전부 기본이 「이름+본문」이고, 앱 내 끄기 스위치가 있습니다.</p><p class="v1c">iOS 미리보기 기본값은 「잠금 해제 시」(Face ID)입니다. Android VISIBILITY_PRIVATE+publicVersion은 OS 기본값에서 본문이 보입니다. 그래서 잠금 감지 재게시로 기본 숨김을 보장합니다.</p><p class="v1c">맥락 푸시 열기율은 14.4%, 일반은 4.19%입니다(Batch 2025). 정의: 잠금 해제 상태에서 제목은 방 이름(1:1은 활동명)입니다. 본문은 「{활동명}: {본문 앞 N자}」입니다. 잠금화면에서는 「새 메시지가 도착했어요」입니다.</p><p class="v1c">미리보기 OFF면 종전 문구입니다. 설정 2개 신설(메시지 내용 미리보기 ON · 잠금화면에서 내용 숨기기 ON, Android만). Rule 06에 한 줄을 추가했습니다. 같은 날 N4 라운지 입장은 라이브 실기기 확인으로 시스템 메시지 문구를 「{활동명}님이 들어오셨어요! 환영해주세요 👋」 + 프로필 카드로 고쳤습니다.</p><p class="v1c">이 행은 백로그에서 현행(채티)으로 옮겼습니다. N5·N18 시스템 메시지도 같은 형식으로 이미 라이브라 변경은 없습니다.</p><p class="v2">수정 #63 채팅방 새 메시지 (노크·프로젝트·팀·라운지)</p><p class="v2">수정 N4 라운지 입장</p><p class="v1">07 결정 (3.1.1) (2곳)</p><p class="v1c">반영 버전은 3.1.1입니다. 요청은 라운지·프로젝트·팀 채팅방에 새 참여자가 생기면 기존 참여자 전체에게 앱푸시를 보내 달라는 것이었습니다. 리서치해 보니 카카오톡 그룹·라운지, LINE, WhatsApp, Slack, Telegram은 입장을 방 안 시스템 메시지로만 남기고 푸시하지 않습니다.</p><p class="v1c">Discord는 서버 알림을 All로 켠 사람만 받습니다(BAND 리더 알림은 미확인). 관행과 Rule 03·04에 어긋나는 점을 확인했습니다. 그 뒤 요청자가 목적을 「앱에 사람이 없어 의도적으로 활성화」로 밝혀 결정했습니다. 프로젝트·팀만 보내고, 라운지는 제외합니다.</p><p class="v1c">Rule 09(활성화 푸시·한시)를 신설했습니다. Rule 03에는 넘김 한 줄을 넣었습니다. 행: N5 프로젝트 새 참여자 입장(신규, 구 「알림 없음」 자리, 백로그 → 채티) · N18 팀 새 멤버 입장(신규). 두 알림은 앱푸시만 보내고 알림목록에는 넣지 않습니다.</p><p class="v1c">제목은 방 이름이고, 본문은 「{활동명}님이 …에 합류했어요. 먼저 인사를 건네 보세요.」입니다. 합류마다 즉시 1건을 보냅니다(서버 묶음 없음 · 260921 코드 확인: 내용 기준 묶음 없음, 대상 수 배치만). 사용자당 상한은 운영 뒤 결정합니다(도입 시 없음). 스위치는 #63과 같은 채티 전체·방별 스위치를 봅니다.</p><p class="v1c">서버 운영 플래그를 둡니다. 중단 기준은 2026-10-31입니다(열기율 &lt; #63 또는 스위치 off율 상승 → 플래그 off, 방 종류별 판정). N4·N16(라운지)은 그대로 둡니다. 같은 날 문구도 손질했습니다.</p><p class="v1c">「2명 이상 30분 묶음 · 외 {N}명」 변형은 서버에 내용 묶음이 없어 뺐습니다(기기에서 같은 방은 notificationId=-roomId로 덮어씀). 채팅방 시스템 메시지는 C8 해요체로 통일했습니다(「…합류했어요」·「…입장했어요」, N4·N5·N18). 채팅 공통 정책 chatty.md의 「종료됩니다」 등 합쇼체 안내도 같이 손봐야 합니다. 개발 확인 항목은 합류 시스템 메시지의 안 읽음 집계와 도입 전 기준선 계측 유무입니다.</p><p class="v2">수정 N5 프로젝트 새 참여자 입장 · 기존 참여자에게</p><p class="v2">신규 N18 팀 새 멤버 입장 · 기존 팀 멤버에게</p><p class="v1c">→ <a href="#chat">N5·N18은 27.03.0부터 보내지 않습니다. 지원·초대 수락 뒤 채팅방 자동 참여가 없어져 보낼 때가 사라졌습니다(CCO-202). 카드는 「노크 · 채팅방」에 남겼습니다.</a></p></details><details class="ver"><summary>v3.1.0 (9/1~9/18)</summary><p>바뀐 알림 23</p><p class="v1">규칙 공통 규칙이 바뀐 곳</p><p class="v1c">/ 9/16Rule 04를 소속 기준으로 다시 갈랐습니다(라운지 제외). Rule 06에 대상 상태 알림 구성을, Rule 07에 팀 해체 절을 더했습니다. / 9/3Rule 07에 팔로우 해제 후 재팔로우 시 발송 기준을 더했습니다. / 9/2Rule 07의 팀 팔로우 상태와 알림 발송 기준을 다시 정리했습니다. / 9/1Rule 06·07을 수정 요청으로 새로 넣었습니다. Rule 01(활동명 없을 때)·Rule 08(팀 관련 대상)을 손봤고, 앱 아이콘 배지 규칙은 뺐습니다.</p><p class="v1">06 수정 요청 (2곳)</p><p class="v1c">프로젝트 삭제·종료 알림의 이동을 참여 상태에 따라 갈랐습니다. N12(참여자)는 이미 채팅방에 참여한 경우라 프로젝트 상세 대신 프로젝트 채팅방 상세로 이동합니다. 종료일까지 읽기 전용으로 남는 채팅방에서 안내를 봅니다. N17(지원자)은 수락·거절 전에 삭제·종료된 경우입니다. 채팅방에 참여한 적이 없어 이동 없이(연결값 없음) 보냅니다. #63 1:1 노크 방 푸시 문구는 {닉네임}을 {활동명}으로 통일했습니다(Rule 01).</p><p class="v2">신규 N12 프로젝트 삭제·종료 · 참여자에게</p><p class="v2">신규 N17 프로젝트 삭제·종료 · 지원자에게</p><p class="v1">05 수정 요청 (12곳)</p><p class="v1c">푸시 한 줄에는 이름이 들어가지 않습니다. 그래서 대상 상태 알림은 제목 = 대상 이름, 본문 = 상태 한 문장으로 정했습니다(Rule 06). 부정 결과 기준을 「내가 이미 소속·참여 중이거나 답을 기다리던 자리가 남의 손으로 끝났는가」로 다시 갈랐습니다. 라운지는 소속으로 보지 않습니다(Rule 04). Rule 07에 팀 해체 절을 두었습니다.</p><p class="v1c">행: N11 팀 해체 · N12 프로젝트 삭제·종료(참여자) · N17 프로젝트 삭제·종료(지원자) · N13 팀 멤버 내보내기 · N14 프로젝트 멤버 내보내기 · N15 지원 거절 · N16 라운지 알림 없음. 종전 「프로젝트 삭제·지원 거절 → 발송 금지」는 N12·N17·N15로 대체했습니다. 채팅방 안의 종료 안내(「이 채팅방은 N월 DD일 종료됩니다」)는 채팅 공통 정책이라 여기 적지 않습니다. 같은 날 합의된 UX 문구 변경은 6건입니다.</p><p class="v1c">#3 팀 포폴 푸시 「팀 포폴에 {활동명}님이 리스펙트를 보냈어요.」 · #59 「포폴 업로드 실패. 파일을 다시 올려 주세요.」 · #62 푸시 「{활동명}님이 프로젝트에 지원했어요.」(「지원 현황 보기」 제거) · N8 푸시 「{활동명}님이 팀 초대를 거절했어요.」(「멤버 현황 보기」 제거) · N9 푸시 「{활동명}님이 팀에서 나갔어요.」 · N9 알림목록 「…팀에서 나갔어요. 멤버 현황을 확인해 주세요.」. 다섯 푸시는 제목 필드에 전체 문구를 넣고, 본문은 없습니다.</p><p class="v2">신규 N11 팀 해체 · 팀 멤버 전용</p><p class="v2">신규 N12 프로젝트 삭제·종료 · 참여자에게</p><p class="v2">신규 N17 프로젝트 삭제·종료 · 지원자에게</p><p class="v2">신규 N13 팀 멤버 내보내기 · 내보내진 멤버에게</p><p class="v2">신규 N14 프로젝트 멤버 내보내기 · 내보내진 참여자에게</p><p class="v2">신규 N15 프로젝트 지원 거절 · 지원자에게</p><p class="v2">신규 N16 라운지 종료·내보내기</p><p class="v2">수정 #3 포폴 리스펙트</p><p class="v2">수정 #59 포폴 업로드 실패</p><p class="v2">수정 #62 프로젝트 새 지원자</p><p class="v2">신규 N8 팀 초대 거절 · 팀 관리자 전용</p><p class="v2">신규 N9 팀 멤버 나감 · 팀 관리자 전용</p><p class="v1">04 수정 요청 (1곳)</p><p class="v1c">「팀 팔로우 받음」(N6)의 수신자를 팀 관리자만으로 명시했습니다. 팀 멤버는 팀 팔로우 알림을 받지 않습니다. 팀 멤버가 팀 팔로우 상태로 팀을 나가기만 한 경우에는 보내지 않습니다. 다만 나간 뒤 팔로우를 해제하고 일반 사용자로서 다시 팀을 팔로우하면 새 팔로우로 보고 팀 관리자에게 보냅니다. Rule 07과 N6에 반영했습니다.</p><p class="v2">신규 N6 팀 팔로우 받음 · 팀 관리자 전용</p><p class="v1">03 수정 요청 (1곳)</p><p class="v1c">팀을 만들거나 팀에 합류하면 해당 팀을 자동으로 팔로우합니다. 팀 멤버와 팀 팔로워 조건을 모두 충족하면 팀 멤버 알림(N3)만 보냅니다. 팀 팔로워와 개인 팔로워 조건을 모두 충족하면 팀 팔로워 알림(N7)만 보냅니다. 자동 팔로우에는 「팀 팔로우 받음」 알림(N6)을 보내지 않습니다. 팀을 나가면 팀 멤버 상태만 해제하고, 팀 팔로우는 유지합니다. 관련 내용은 Rule 07과 N3·N6·N7·#26에 반영했습니다.</p><p class="v2">수정 #26 새 포트폴리오 · 개인 팔로워에게</p><p class="v1">02 확정 규칙 (6곳)</p><p class="v1c">알림 최종 확정안 (공통 규칙·리스펙트·GOAT·팀·라운지·노크·프로젝트)</p><p class="v2">신규 N1 팀 초대 · 초대받은 크리에이터 전용</p><p class="v2">신규 N2 팀 초대 수락 · 팀 관리자 전용</p><p class="v2">신규 N3 팀 포트폴리오 등록 · 나머지 팀 멤버에게</p><p class="v2">신규 N6 팀 팔로우 받음 · 팀 관리자 전용</p><p class="v2">신규 N7 팀 새 포트폴리오 · 팀 팔로워에게</p><p class="v2">신규 N10 업로드 실패, 앱 내 알림 추가</p><p class="v1">01 수정 요청 (4곳)</p><p class="v1c">담당 열 삭제 · 앱 아이콘 배지 숫자 스펙 제외 · #value 치환 순서(Rule 01) · 읽음 기준(Rule 05) · 앱푸시는 앱 아이콘 + 제목 1줄에 지칭 대상이 있으면 대표 이미지를 덧붙이고, 알림목록은 문장형으로 분리(Rule 06) · 팀 팔로우 도입과 팀 알림 중복 방지 기준(Rule 07, 팀 PRD 초안 D-01 번복·N6·N7 가안) · 리스펙트·노크 채널별 문안 분기 · 리스펙트 취소 정책</p><p class="v2">수정 #22 포폴 GOAT</p><p class="v2">수정 #61 노크 도착</p><p class="v2">수정 #1 노크 수락</p><p class="v2">수정 #2 프로젝트 참여 수락</p></details></div></section>
-<footer><div class="container">카드 오른쪽 위 「알림 정본 번호」는 앱푸시 알림 정본 v26.42.0에서 해당 알림에 붙인 번호입니다. 개발에서 이 번호로 기존 알림을 찾을 수 있습니다. 그 뒤에 생긴 알림에는 번호가 없습니다. 문구 안의 <span class="v">{보라 글씨}</span>는 실제 값으로 바뀌는 자리입니다. <mark class="filled">노란 표시</mark>는 v26.42.0 판과 티켓의 규칙을 이어 적은 곳입니다. 「27.03.0부터 보내지 않음」 카드는 기록으로 남긴 것이고 27.03.0에서는 보내지 않습니다.</div></footer>
+<section id="history" class="section"><div class="container"><div class="sec-head"><span class="sec-num">12</span><h2>버전 기록</h2></div><p class=sec-note>버전마다 무엇을 왜 바꿨는지 모았습니다. 판 이름을 누르면 펼쳐집니다. v26.42.0 이전 기록은 그때 쓴 글을 그대로 두어서, 지금과 다른 규칙이 있을 수 있습니다.</p><details class="ver" open><summary>27.03.0 초대 · 채팅방 알림 (12/17)</summary><p>같은 날 가안을 모두 확정했습니다. 정본 앱의 클럽 홈·채팅방 화면과 문구를 통일했습니다.</p><p>설명 문장을 다듬고, 초대가 만료되면 알림도 목록에서 빠지도록 바로잡았습니다.</p><p>CCO-202(그룹 채팅방 구조 개선)·CCO-204(클럽 홈 개편)에서 추가되거나 변경된 초대·채팅방 알림을 반영했습니다. 소속이 바뀌면 프로젝트·팀 알림으로 보냅니다. 특정 채팅방에서 발생한 일은 해당 채팅방 알림으로 보냅니다. 접근 권한이 없어진 곳으로는 보내지 않습니다.</p><p class="v1">신규 4: 라운지 초대 · 프로젝트 채팅방 초대 · 팀 채팅방 초대 · 채팅방 종료. 초대 3종은 알림 목록과 앱푸시로 모두 보냅니다.</p><p class="v1">변경 11장: 팀 초대(알림 목록에서 수락·거절, 수락하면 팀 홈으로 이동) · 팀 지원 수락 · 멤버 나감 · 멤버 내보내기 · 팀 해체 · 채팅방 새 메시지(끄는 곳 두 층) · 노트 댓글·답글·좋아요·멘션·댓글/답글 좋아요(받는 사람).</p><p class="v1">27.03.0부터 보내지 않음 2: 프로젝트 새 멤버 입장 · 팀 새 멤버 입장. 지원·초대 수락 뒤 채팅방에 자동으로 참여하지 않으므로 알림을 보낼 시점이 사라졌습니다. 카드는 기록용으로 남겼습니다.</p><p class="v1">「보내지 않는 것」에 라운지 초대 결과, 새 채팅방 만들기, 채팅방 정원 마감, 공개 범위·인원 변경, 읽기 기간 만료, 프로젝트 종료·팀 해체 시 채팅방별 종료를 추가했습니다. 프로젝트·팀 채팅방 참여·나가기와 보이스룸 시작 실패는 기존 항목에 합쳤습니다.</p><p class="v1">CCO-199 보이스룸 시작 보충: 같은 채팅방의 시작 앱푸시는 10분에 한 번만 보냅니다. 1:1 채팅방에서 상대가 나간 뒤 보이스룸을 시작해도 상대에게 보냅니다.</p><p>알림 80개, 카드 74장입니다(신규 5 · 변경 11 · 유지 62 · 보내지 않음 2).</p></details><details class="ver" open><summary>27.03.0 보이스룸 추가 (12/15)</summary><p>CCO-199 보이스룸 시작 알림 카드를 더했습니다. 시작할 때 앱푸시 1건만 보내고, 종료는 앱푸시 없이 조용히 끝냅니다(「보내지 않는 것」).</p><p>구분(신규·변경·유지)을 27.03.0 기준으로 다시 매겼습니다. 26.46.0에서 새로 생기거나 바뀐 알림은 유지로 옮겼습니다.</p></details><details class="ver" open><summary>26.48.0 반영 (12/15)</summary><p>기획 정책 정본 v26.48.0(알림 종류별 기준표·알림 목록·알림 설정)에 맞췄습니다.</p><p class="v1">새 지원자: 취소한 뒤 다시 지원한 때는 횟수를 제한하지 않고, 지원을 취소하기 전에 받은 알림은 그대로 두며 누르면 확인 없이 프로젝트 멤버 관리로 이동합니다(PAT-025 ③⑦).</p><p class="v1">팀 지원 도착: 새 지원자와 같은 기준이고, 누르면 확인 없이 멤버 관리로 이동합니다(PAT-055 ③⑧).</p><p class="v1">일정 수정: 장소가 바뀐 때의 범위를 온라인·오프라인 구분, 장소·참여 방법 글로 맞췄습니다(PAT-041 ②).</p><p class="v1">앱을 보고 있을 때: 노크 도착·노크 수락·새 지원자·지원 수락 알림은 휴대폰 알림으로 띄우고, 그 밖의 반응·관계·소식 알림은 아직 정하지 않았습니다(PAT-003 ②·⑥, PAL-033 ①·③).</p></details><details class="ver" open><summary>v26.46.0 (11/9)</summary><p>팀 지원 도착 알림은 거절된 뒤 다시 지원해도 다시 보냅니다(11/11). 리더 탈퇴로 끝난 프로젝트의 종료 알림, 노크 유형이 여럿일 때의 알림 목록 문장, 댓글 좋아요를 다시 누를 때의 처리를 더했습니다. 「보내지 않는 것」에 지원 취소를 더했습니다. 검수한 카피를 반영했습니다. 댓글·답글 공감 알림은 「{활동명}님이 내 댓글에 공감했어요.」로, 내 댓글에 달린 답글 알림은 「{활동명}님이 내 댓글에 답글을 남겼어요.」로, 일정 댓글 알림은 「{활동명}님이 내 일정에 댓글을 남겼어요.」로 통일했습니다. 게시글·일정·노트 반응 알림의 앱푸시 제목에서 프로젝트·일정·채팅방 이름을 뺐습니다. 지원 수락·거절, 일정 삭제, 프로젝트 종료, 팀원 내보내기, 팀 포트폴리오 리스펙트·GOAT, 포트폴리오 업로드 실패 문구를 다듬었습니다. 받는 사람, 보내는 때, 이동 화면, 설정 조건은 그대로입니다.</p><p>서버 결정과 iOS 질의 답을 반영했습니다. 더보기 「알림 꺼짐」으로 둔 사람·팀의 새 포트폴리오·새 프로젝트 알림은 앱푸시도 알림 목록도 보내지 않습니다. 「푸시 알림 받기」를 끄면 시스템 알림과 운영자 알림도 앱푸시가 가지 않습니다. 게시글 멘션은 댓글·답글의 @언급에만 보냅니다. 프로젝트·팀 지원 알림은 다시 지원해도 다시 보내고, 누르면 지원자 목록을 펼친 채로 엽니다. 멤버 나감, 일정 수정, 일정 전날 안내의 보내는 때를 서버와 맞췄고, 포트폴리오 업로드 완료 카드를 더했습니다. 알림 75개, 카드 69장입니다(신규 26 · 변경 21 · 유지 28).</p></details><details class="ver"><summary>v26.46.0 (11/6)</summary><p>프로젝트와 팀이 클럽으로 옮겨 오고 프로젝트 게시판·일정과 팀 지원이 생기면서, 문서 기준을 26.46.0 알림 정책 최종안으로 옮겼습니다. 알림 74개, 카드 68장입니다(신규 26 · 변경 21 · 유지 27).</p><p>앱푸시를 끄는 순서와 스위치 규칙은 CCO-177을 따릅니다.</p><p>직전 판의 현행 49행 중 47행은 알림 카드에 정본 번호로 이었고, N4·N16은 「보내지 않는 것」의 라운지 항목으로 옮겼습니다. 백로그 2행 중 #23은 카드에 번호로 이었고 N10은 잇지 않았습니다. 구 2.0 알림 31행은 「보관한 알림」에 이름만 남겼습니다.</p><p>이 판에는 공통 규칙 9개와 코드·딥링크 칸을 담지 않았습니다. 폐지한다는 뜻이 아니며, 직전 판 v26.42.0 보관본(<a href="https://euna-source.github.io/public-pages/c8-app-push-canon-v26-42-0/">https://euna-source.github.io/public-pages/c8-app-push-canon-v26-42-0/</a>)에 그대로 있습니다.</p><p>직전 판과 티켓에 있던 규칙 5개를 이어서 적었습니다: 첨부만 있는 노트의 앱푸시 본문, 1:1 방의 제목과 본문, 「노크 받지 않음」 관리자에게 가는 팀 연락, 이미 대화 중인 팀 연락, 수락 전 「관심없음」. 첨부만 있는 노트에서 사진·동영상이 섞이면, 직전 판의 첫 번째 첨부 기준 대신 「첨부파일」로 표시합니다(11/6 확정, 운영 동작과 같음).</p></details><details class="ver"><summary>v26.42.0 (10/16 갱신 · 10/14 최초 반영)</summary><p>10/16: #63에 첨부만 있는 게시글 문구를 첫 번째 첨부 기준으로 확정했습니다. 글 또는 링크가 한 글자라도 있으면 {게시글 내용}을 그대로 표시합니다. 글과 링크가 모두 없고 첨부만 있으면 첫 번째 첨부의 종류 이름을 표시합니다 — 사진이면 「사진」, 동영상이면 「동영상」. 개수와 혼합 구분은 두지 않으며, 사진·동영상이 섞여 있어도 첫 번째 첨부만 봅니다. 오디오는 현재 지원하지 않아 대상에서 제외합니다. 제목·말머리·1:1 예외·미리보기 숨김 우선순위·발송 조건·5초 묶음·이동·알림목록 미저장 정책과 알림 총 82개를 유지합니다.</p><p>알림 수정 1 (26.41.0 대비). #63에 게시글 등록·공유·공지 푸시와 1:1 예외, 미발송 행동, 4KB 초과 처리, 숨김·삭제 규칙을 반영했습니다. 알림 총 82개 유지. 10/14 표시 정정: 각 행동의 앱푸시만 발송과 제목·본문 두 영역을 명시하고 Rule 06과 열 설명을 맞췄습니다.</p></details><details class="ver"><summary>v26.41.0 (10/7)</summary><p>알림 수정 10 (26.40.0 대비)</p><p class="v1">10 프로젝트 원복 (26.41.0) (10곳)</p><p class="v1c">10/1에 「캐스팅」으로 바꾼 기능 이름을 다시 「프로젝트」로 되돌렸습니다(09 캐스팅 개명의 원복). 알림 10개의 이름과 문구에서 이름만 바꿨습니다.</p><p class="v1c">토큰은 {프로젝트 이름}, 조사는 「프로젝트가·프로젝트를」로 씁니다. 09에서 함께 고친 문구 구조(제목 {프로젝트 이름} / 본문 상태 한 문장, 「지원 결과, …」 형식, N17 채팅방 문장 제외)는 그대로 둡니다.</p><p class="v1c">공통 규칙 04·06·08·09, #63의 방 이름 표기(행 이름·제목·문구), N16·N4의 설명, 채티 묶음 이름 「노크·프로젝트·채팅」과 묶음 설명, 버전 기록 01~08의 표기도 같이 되돌렸습니다. 「캐스팅·지원(구 2.0)」 묶음은 옛 웹 구인 게시판 알림이라 그대로 둡니다. GA 화면 이름(casting_*→project_*)과 방 종류 값도 같은 날 되돌렸습니다. 새 프로젝트 소식(#27·#28)은 앱푸시와 알림목록 문구를 나눴습니다. 앱푸시는 Rule 06대로 제목 1줄 「{활동명}님이 새 프로젝트를 열었어요.」만 쓰고, 알림목록은 「{활동명}님이 새 프로젝트를 열었어요. 프로젝트 내용을 확인해 보세요!」로 할 일 한 줄을 붙입니다. 묶음 02~04의 제목 「알림목록 — 반응 15」 등은 앱푸시가 안 나가는 묶음으로 읽혀 「반응 15」·「관계 4」·「소식 5 + 운영자 2」로 줄였습니다. 반응·관계·소식은 알림목록 분류 값이고, 앱푸시 여부는 행마다 앱푸시 칸이 정합니다.</p><p class="v2">수정 #6 프로젝트 멘션</p><p class="v2">수정 #27 새 프로젝트, 일촌에게</p><p class="v2">수정 #28 새 프로젝트, 팔로워에게</p><p class="v2">수정 #62 프로젝트 새 지원자</p><p class="v2">수정 #2 프로젝트 지원 수락</p><p class="v2">수정 N15 프로젝트 지원 거절 · 지원자에게</p><p class="v2">수정 N14 프로젝트 채팅방 내보내기 · 내보내진 참여자에게</p><p class="v2">수정 N12 프로젝트 삭제·종료 · 참여자에게</p><p class="v2">수정 N17 프로젝트 삭제·종료 · 지원자에게</p><p class="v2">수정 N5 프로젝트 새 참여자 입장 · 기존 참여자에게</p></details><details class="ver"><summary>v26.40.0 (10/1)</summary><p>알림 수정 10 (3.1.1 대비 · 구 3.1.2)</p><p class="v1">09 캐스팅 개명 (26.40.0) (10곳)</p><p class="v1c">9/30 정기미팅에서 「프로젝트」를 「캐스팅」으로 전면 개명하기로 했습니다(10/6 배포판부터, 기술 구조 변경 없음). 이에 맞춰 캐스팅 알림 10개의 이름과 문구를 고쳤습니다(10/1 Alpha QA).</p><p class="v1c">지원·수락·거절·내보내기·종료 푸시는 제목 {캐스팅 제목} / 본문 상태 한 문장으로 나눴습니다. 거절과 수락은 「지원 결과, …」 한 형식으로 맞췄습니다. 새 캐스팅 소식은 「새 캐스팅을 열었어요. 모집 내용을 확인해 보세요!」로 바꿨고, 멘션 문구는 그대로 둡니다.</p><p class="v1c">N17은 지원자가 채팅방에 들어간 적이 없어 채팅방 안내 문장을 넣지 않습니다. 딥링크 경로 ://project와 타입 이름은 코드 값이라 그대로 두었습니다. 공유 URL의 project→casting 변경은 별도 BE 요청입니다.</p><p class="v2">수정 #6 캐스팅 멘션</p><p class="v2">수정 #27 새 캐스팅, 일촌에게</p><p class="v2">수정 #28 새 캐스팅, 팔로워에게</p><p class="v2">수정 #62 캐스팅 새 지원자</p><p class="v2">수정 #2 캐스팅 지원 수락</p><p class="v2">수정 N15 캐스팅 지원 거절 · 지원자에게</p><p class="v2">수정 N14 캐스팅 채팅방 내보내기 · 내보내진 참여자에게</p><p class="v2">수정 N12 캐스팅 삭제·종료 · 참여자에게</p><p class="v2">수정 N17 캐스팅 삭제·종료 · 지원자에게</p><p class="v2">수정 N5 캐스팅 새 참여자 입장 · 기존 참여자에게</p></details><details class="ver"><summary>v3.1.1 (9/19~9/22)</summary><p>알림 신규 1 · 수정 3 · 규칙 신규 1 · 수정 2 (3.1.0 대비)</p><p class="v1">규칙 공통 규칙이 바뀐 곳</p><p class="v1c">/ 9/21Rule 09(활성화 푸시·한시)를 새로 세웠습니다. 사람이 적은 동안 의도적으로 보내는 푸시의 근거 규칙이고, 첫 적용은 N5·N18입니다. Rule 03에는 Rule 09로 넘기는 한 줄만 더했습니다.</p><p class="v1">08 결정 (3.1.1) (2곳)</p><p class="v1c">#63 채팅방 새 메시지에 본문 미리보기를 넣기로 했습니다. 리서치(260921, 옵시디언 알림-전수조사 「채팅푸시_본문미리보기_리서치」)로 확인한 내용은 이렇습니다. 카카오톡·LINE·WhatsApp·Telegram·Slack·Discord·Signal은 전부 기본이 「이름+본문」이고, 앱 내 끄기 스위치가 있습니다.</p><p class="v1c">iOS 미리보기 기본값은 「잠금 해제 시」(Face ID)입니다. Android VISIBILITY_PRIVATE+publicVersion은 OS 기본값에서 본문이 보입니다. 그래서 잠금 감지 재게시로 기본 숨김을 보장합니다.</p><p class="v1c">맥락 푸시 열기율은 14.4%, 일반은 4.19%입니다(Batch 2025). 정의: 잠금 해제 상태에서 제목은 방 이름(1:1은 활동명)입니다. 본문은 「{활동명}: {본문 앞 N자}」입니다. 잠금화면에서는 「새 메시지가 도착했어요」입니다.</p><p class="v1c">미리보기 OFF면 종전 문구입니다. 설정 2개 신설(메시지 내용 미리보기 ON · 잠금화면에서 내용 숨기기 ON, Android만). Rule 06에 한 줄을 추가했습니다. 같은 날 N4 라운지 입장은 라이브 실기기 확인으로 시스템 메시지 문구를 「{활동명}님이 들어오셨어요! 환영해주세요 👋」 + 프로필 카드로 고쳤습니다.</p><p class="v1c">이 행은 백로그에서 현행(채티)으로 옮겼습니다. N5·N18 시스템 메시지도 같은 형식으로 이미 라이브라 변경은 없습니다.</p><p class="v2">수정 #63 채팅방 새 메시지 (노크·프로젝트·팀·라운지)</p><p class="v2">수정 N4 라운지 입장</p><p class="v1">07 결정 (3.1.1) (2곳)</p><p class="v1c">반영 버전은 3.1.1입니다. 요청은 라운지·프로젝트·팀 채팅방에 새 참여자가 생기면 기존 참여자 전체에게 앱푸시를 보내 달라는 것이었습니다. 리서치해 보니 카카오톡 그룹·라운지, LINE, WhatsApp, Slack, Telegram은 입장을 방 안 시스템 메시지로만 남기고 푸시하지 않습니다.</p><p class="v1c">Discord는 서버 알림을 All로 켠 사람만 받습니다(BAND 리더 알림은 미확인). 관행과 Rule 03·04에 어긋나는 점을 확인했습니다. 그 뒤 요청자가 목적을 「앱에 사람이 없어 의도적으로 활성화」로 밝혀 결정했습니다. 프로젝트·팀만 보내고, 라운지는 제외합니다.</p><p class="v1c">Rule 09(활성화 푸시·한시)를 신설했습니다. Rule 03에는 넘김 한 줄을 넣었습니다. 행: N5 프로젝트 새 참여자 입장(신규, 구 「알림 없음」 자리, 백로그 → 채티) · N18 팀 새 멤버 입장(신규). 두 알림은 앱푸시만 보내고 알림목록에는 넣지 않습니다.</p><p class="v1c">제목은 방 이름이고, 본문은 「{활동명}님이 …에 합류했어요. 먼저 인사를 건네 보세요.」입니다. 합류마다 즉시 1건을 보냅니다(서버 묶음 없음 · 260921 코드 확인: 내용 기준 묶음 없음, 대상 수 배치만). 사용자당 상한은 운영 뒤 결정합니다(도입 시 없음). 스위치는 #63과 같은 채티 전체·방별 스위치를 봅니다.</p><p class="v1c">서버 운영 플래그를 둡니다. 중단 기준은 2026-10-31입니다(열기율 &lt; #63 또는 스위치 off율 상승 → 플래그 off, 방 종류별 판정). N4·N16(라운지)은 그대로 둡니다. 같은 날 문구도 손질했습니다.</p><p class="v1c">「2명 이상 30분 묶음 · 외 {N}명」 변형은 서버에 내용 묶음이 없어 뺐습니다(기기에서 같은 방은 notificationId=-roomId로 덮어씀). 채팅방 시스템 메시지는 C8 해요체로 통일했습니다(「…합류했어요」·「…입장했어요」, N4·N5·N18). 채팅 공통 정책 chatty.md의 「종료됩니다」 등 합쇼체 안내도 같이 손봐야 합니다. 개발 확인 항목은 합류 시스템 메시지의 안 읽음 집계와 도입 전 기준선 계측 유무입니다.</p><p class="v2">수정 N5 프로젝트 새 참여자 입장 · 기존 참여자에게</p><p class="v2">신규 N18 팀 새 멤버 입장 · 기존 팀 멤버에게</p><p class="v1c">→ <a href="#chat">N5·N18은 27.03.0부터 보내지 않습니다. 지원·초대 수락 뒤 채팅방에 자동으로 참여하지 않으므로 알림을 보낼 시점이 사라졌습니다(CCO-202). 카드는 「노크 · 채팅방」에 남겼습니다.</a></p></details><details class="ver"><summary>v3.1.0 (9/1~9/18)</summary><p>바뀐 알림 23</p><p class="v1">규칙 공통 규칙이 바뀐 곳</p><p class="v1c">/ 9/16Rule 04를 소속 기준으로 다시 갈랐습니다(라운지 제외). Rule 06에 대상 상태 알림 구성을, Rule 07에 팀 해체 절을 더했습니다. / 9/3Rule 07에 팔로우 해제 후 재팔로우 시 발송 기준을 더했습니다. / 9/2Rule 07의 팀 팔로우 상태와 알림 발송 기준을 다시 정리했습니다. / 9/1Rule 06·07을 수정 요청으로 새로 넣었습니다. Rule 01(활동명 없을 때)·Rule 08(팀 관련 대상)을 손봤고, 앱 아이콘 배지 규칙은 뺐습니다.</p><p class="v1">06 수정 요청 (2곳)</p><p class="v1c">프로젝트 삭제·종료 알림의 이동을 참여 상태에 따라 갈랐습니다. N12(참여자)는 이미 채팅방에 참여한 경우라 프로젝트 상세 대신 프로젝트 채팅방 상세로 이동합니다. 종료일까지 읽기 전용으로 남는 채팅방에서 안내를 봅니다. N17(지원자)은 수락·거절 전에 삭제·종료된 경우입니다. 채팅방에 참여한 적이 없어 이동 없이(연결값 없음) 보냅니다. #63 1:1 노크 방 푸시 문구는 {닉네임}을 {활동명}으로 통일했습니다(Rule 01).</p><p class="v2">신규 N12 프로젝트 삭제·종료 · 참여자에게</p><p class="v2">신규 N17 프로젝트 삭제·종료 · 지원자에게</p><p class="v1">05 수정 요청 (12곳)</p><p class="v1c">푸시 한 줄에는 이름이 들어가지 않습니다. 그래서 대상 상태 알림은 제목 = 대상 이름, 본문 = 상태 한 문장으로 정했습니다(Rule 06). 부정 결과 기준을 「내가 이미 소속·참여 중이거나 답을 기다리던 자리가 남의 손으로 끝났는가」로 다시 갈랐습니다. 라운지는 소속으로 보지 않습니다(Rule 04). Rule 07에 팀 해체 절을 두었습니다.</p><p class="v1c">행: N11 팀 해체 · N12 프로젝트 삭제·종료(참여자) · N17 프로젝트 삭제·종료(지원자) · N13 팀 멤버 내보내기 · N14 프로젝트 멤버 내보내기 · N15 지원 거절 · N16 라운지 알림 없음. 종전 「프로젝트 삭제·지원 거절 → 발송 금지」는 N12·N17·N15로 대체했습니다. 채팅방 안의 종료 안내(「이 채팅방은 N월 DD일 종료됩니다」)는 채팅 공통 정책이라 여기 적지 않습니다. 같은 날 합의된 UX 문구 변경은 6건입니다.</p><p class="v1c">#3 팀 포폴 푸시 「팀 포폴에 {활동명}님이 리스펙트를 보냈어요.」 · #59 「포폴 업로드 실패. 파일을 다시 올려 주세요.」 · #62 푸시 「{활동명}님이 프로젝트에 지원했어요.」(「지원 현황 보기」 제거) · N8 푸시 「{활동명}님이 팀 초대를 거절했어요.」(「멤버 현황 보기」 제거) · N9 푸시 「{활동명}님이 팀에서 나갔어요.」 · N9 알림목록 「…팀에서 나갔어요. 멤버 현황을 확인해 주세요.」. 다섯 푸시는 제목 필드에 전체 문구를 넣고, 본문은 없습니다.</p><p class="v2">신규 N11 팀 해체 · 팀 멤버 전용</p><p class="v2">신규 N12 프로젝트 삭제·종료 · 참여자에게</p><p class="v2">신규 N17 프로젝트 삭제·종료 · 지원자에게</p><p class="v2">신규 N13 팀 멤버 내보내기 · 내보내진 멤버에게</p><p class="v2">신규 N14 프로젝트 멤버 내보내기 · 내보내진 참여자에게</p><p class="v2">신규 N15 프로젝트 지원 거절 · 지원자에게</p><p class="v2">신규 N16 라운지 종료·내보내기</p><p class="v2">수정 #3 포폴 리스펙트</p><p class="v2">수정 #59 포폴 업로드 실패</p><p class="v2">수정 #62 프로젝트 새 지원자</p><p class="v2">신규 N8 팀 초대 거절 · 팀 관리자 전용</p><p class="v2">신규 N9 팀 멤버 나감 · 팀 관리자 전용</p><p class="v1">04 수정 요청 (1곳)</p><p class="v1c">「팀 팔로우 받음」(N6)의 수신자를 팀 관리자만으로 명시했습니다. 팀 멤버는 팀 팔로우 알림을 받지 않습니다. 팀 멤버가 팀 팔로우 상태로 팀을 나가기만 한 경우에는 보내지 않습니다. 다만 나간 뒤 팔로우를 해제하고 일반 사용자로서 다시 팀을 팔로우하면 새 팔로우로 보고 팀 관리자에게 보냅니다. Rule 07과 N6에 반영했습니다.</p><p class="v2">신규 N6 팀 팔로우 받음 · 팀 관리자 전용</p><p class="v1">03 수정 요청 (1곳)</p><p class="v1c">팀을 만들거나 팀에 합류하면 해당 팀을 자동으로 팔로우합니다. 팀 멤버와 팀 팔로워 조건을 모두 충족하면 팀 멤버 알림(N3)만 보냅니다. 팀 팔로워와 개인 팔로워 조건을 모두 충족하면 팀 팔로워 알림(N7)만 보냅니다. 자동 팔로우에는 「팀 팔로우 받음」 알림(N6)을 보내지 않습니다. 팀을 나가면 팀 멤버 상태만 해제하고, 팀 팔로우는 유지합니다. 관련 내용은 Rule 07과 N3·N6·N7·#26에 반영했습니다.</p><p class="v2">수정 #26 새 포트폴리오 · 개인 팔로워에게</p><p class="v1">02 확정 규칙 (6곳)</p><p class="v1c">알림 최종 확정안 (공통 규칙·리스펙트·GOAT·팀·라운지·노크·프로젝트)</p><p class="v2">신규 N1 팀 초대 · 초대받은 크리에이터 전용</p><p class="v2">신규 N2 팀 초대 수락 · 팀 관리자 전용</p><p class="v2">신규 N3 팀 포트폴리오 등록 · 나머지 팀 멤버에게</p><p class="v2">신규 N6 팀 팔로우 받음 · 팀 관리자 전용</p><p class="v2">신규 N7 팀 새 포트폴리오 · 팀 팔로워에게</p><p class="v2">신규 N10 업로드 실패, 앱 내 알림 추가</p><p class="v1">01 수정 요청 (4곳)</p><p class="v1c">담당 열 삭제 · 앱 아이콘 배지 숫자 스펙 제외 · #value 치환 순서(Rule 01) · 읽음 기준(Rule 05) · 앱푸시는 앱 아이콘 + 제목 1줄에 지칭 대상이 있으면 대표 이미지를 덧붙이고, 알림목록은 문장형으로 분리(Rule 06) · 팀 팔로우 도입과 팀 알림 중복 방지 기준(Rule 07, 팀 PRD 초안 D-01 번복·N6·N7 가안) · 리스펙트·노크 채널별 문안 분기 · 리스펙트 취소 정책</p><p class="v2">수정 #22 포폴 GOAT</p><p class="v2">수정 #61 노크 도착</p><p class="v2">수정 #1 노크 수락</p><p class="v2">수정 #2 프로젝트 참여 수락</p></details></div></section>
+<footer><div class="container">카드 오른쪽 위 「알림 정본 번호」는 앱푸시 알림 정본 v26.42.0에서 해당 알림에 붙인 번호입니다. 개발에서 이 번호로 기존 알림을 찾을 수 있습니다. 이후 추가된 알림에는 번호가 없습니다. 문구 안의 <span class="v">{보라 글씨}</span>는 실제 값으로 바뀌는 자리입니다. <mark class="filled">노란 표시</mark>는 v26.42.0 판과 티켓의 규칙을 이어 적은 곳입니다. 「27.03.0부터 보내지 않음」 카드는 기록용으로 남겼습니다. 해당 알림은 27.03.0부터 보내지 않습니다.</div></footer>
 <script>
 const st={k:'all',t:'all',q:''};
 function apply(){document.querySelectorAll('.card').forEach(c=>{const ok=(st.k==='all'||c.dataset.kind===st.k)&&(st.t==='all'||c.dataset.tab===st.t)&&(!st.q||c.dataset.s.toLowerCase().includes(st.q));c.style.display=ok?'':'none'});
@@ -557,10 +557,10 @@ document.querySelectorAll('.filters .t').forEach(b=>b.onclick=()=>{document.quer
 document.getElementById('q').oninput=e=>{st.q=e.target.value.trim().toLowerCase();apply()};
 </script><script type="text/plain" id="canon-md"># 앱푸시 알림 정본 문서
 
-&gt; 27.03.0에서 앱이 보내는 모든 알림의 받는 사람, 보내는 때, 앱푸시를 끄는 곳, 눌렀을 때 열리는 화면을 정리했습니다. 알림마다 카드 하나로 정리하되, 문구가 같은 알림은 한 카드로 묶었습니다. 「보기」에서 「신규」·「변경」·「보내지 않음」을 고르면 27.03.0 변경분만 볼 수 있습니다.
+&gt; 27.03.0에서 앱이 보내는 모든 알림의 받는 사람, 보내는 때, 앱푸시를 끄는 곳, 눌렀을 때 열리는 화면을 정리했습니다. 알림마다 카드 한 장을 사용했습니다. 문구가 같은 알림은 한 카드로 묶었습니다. 「보기」에서 「신규」·「변경」·「보내지 않음」을 선택하면 27.03.0에서 바뀐 내용만 볼 수 있습니다.
 
 - 버전 27.03.0
-- 27.03.0 그룹 채팅방 초대·종료 알림(CCO-202·CCO-204)과 보이스룸 알림(CCO-199) 반영, 확정
+- 27.03.0 그룹 채팅방 초대·종료 알림(CCO-202·CCO-204)과 보이스룸 알림(CCO-199)을 반영하고 확정했습니다.
 - 최종 업데이트 2026-12-17
 - 공개 주소: https://docs.dev.cre8orclub.com/alert/2026-12-15-%EC%95%B1%ED%91%B8%EC%8B%9C-%EC%95%8C%EB%A6%BC-%EC%A0%95%EB%B3%B8.html
 - v26.42.0 보관본(공통 규칙 9개·코드·딥링크 칸): https://euna-source.github.io/public-pages/c8-app-push-canon-v26-42-0/
@@ -574,7 +574,7 @@ document.getElementById('q').oninput=e=>{st.q=e.target.value.trim().toLowerCase(
 
 앱을 보고 있을 때도 노크 도착·노크 수락·새 지원자·지원 수락 알림은 휴대폰 알림으로 띄웁니다(26.44.0~, CCQ-907). 그 밖의 반응·관계·소식 알림은 아직 정하지 않았습니다.
 
-「알림 정본 번호」는 v26.42.0에서 그 알림에 붙인 번호입니다. 그 뒤에 생긴 알림에는 번호가 없습니다. {중괄호}는 실제 값으로 바뀌는 자리입니다. 「27.03.0부터 보내지 않음」 카드는 기록으로 남긴 것이고 27.03.0에서는 보내지 않습니다.
+「알림 정본 번호」는 v26.42.0에서 각 알림에 부여한 번호입니다. 이후 추가된 알림에는 번호가 없습니다. {중괄호}는 실제 값으로 바뀌는 자리입니다. 「27.03.0부터 보내지 않음」 카드는 기록용으로 남겼습니다. 해당 알림은 27.03.0부터 보내지 않습니다.
 
 ## 포트폴리오 · 영감
 
@@ -935,13 +935,13 @@ document.getElementById('q').oninput=e=>{st.q=e.target.value.trim().toLowerCase(
 - 앱 설정: 관계 알림
 - 메뉴에서 끄기: 없음
 - 받는 사람: 내보내진 멤버
-- 보내는 때: 리더가 프로젝트 멤버 관리에서 내보내기를 눌렀을 때. 내보내진 멤버는 프로젝트와 참여 중인 모든 채팅방에서 제외됩니다 [개발 확인]
+- 보내는 때: 리더가 프로젝트 멤버 관리에서 내보내기를 누르면 보냅니다. 내보내진 멤버는 프로젝트와 참여 중인 모든 채팅방에서 제외됩니다. [개발 확인]
 - 누르면 이동: 모집 공고 · 하단 버튼 「참여 불가」
 - 앱푸시 제목: {프로젝트 이름}
 - 앱푸시 본문: 프로젝트 멤버에서 제외됐어요.
 - 알림 목록 라벨: 프로젝트
 - 알림 목록: {프로젝트 이름} 프로젝트 멤버에서 제외됐어요.
-- 27.03.0에서 바뀐 점: 보내는 때 설명 «프로젝트와 채팅방에서 모두 제외» → «프로젝트와 참여 중인 모든 채팅방에서 제외» · 알림 문구는 그대로 [개발 확인]
+- 27.03.0에서 바뀐 점: 보내는 때의 설명을 «프로젝트와 채팅방에서 모두 제외»에서 «프로젝트와 참여 중인 모든 채팅방에서 제외»로 변경했습니다. 알림 문구는 그대로입니다. [개발 확인]
 
 ### 멤버 나감
 
@@ -951,13 +951,13 @@ document.getElementById('q').oninput=e=>{st.q=e.target.value.trim().toLowerCase(
 - 앱 설정: 관계 알림
 - 메뉴에서 끄기: 없음
 - 받는 사람: 리더
-- 보내는 때: 멤버가 프로젝트 설정에서 나갔을 때. 채팅방 나가기는 그 방만 나가는 것이라 보내지 않습니다. 리더가 내보낸 경우는 보내지 않습니다(내보내진 멤버에게 멤버 내보내기 알림이 갑니다)
+- 보내는 때: 멤버가 프로젝트 설정에서 프로젝트를 나가면 보냅니다. 채팅방에서 나가면 해당 방에서만 나가므로 보내지 않습니다. 리더가 멤버를 내보낸 경우에도 보내지 않습니다. 내보내진 멤버에게는 멤버 내보내기 알림을 보냅니다.
 - 누르면 이동: 프로젝트 멤버 관리 (리더용)
 - 앱푸시 제목: {프로젝트 이름}
 - 앱푸시 본문: {활동명}님이 프로젝트에서 나갔어요.
 - 알림 목록 라벨: 프로젝트
 - 알림 목록: {활동명}님이 {프로젝트 이름} 프로젝트에서 나갔어요.
-- 27.03.0에서 바뀐 점: 보내는 때에서 «프로젝트 채팅방 메뉴에서 나갔을 때»를 뺌. 채팅방 나가기는 소속 나감이 아님
+- 27.03.0에서 바뀐 점: 보내는 때에서 «프로젝트 채팅방 메뉴에서 나갔을 때»를 삭제했습니다. 채팅방에서 나가도 프로젝트 소속은 유지됩니다.
 
 ### 프로젝트 종료 · 멤버에게
 
@@ -1287,18 +1287,18 @@ document.getElementById('q').oninput=e=>{st.q=e.target.value.trim().toLowerCase(
 - 앱 설정: 관계 알림
 - 메뉴에서 끄기: 없음
 - 받는 사람: 초대받은 사람
-- 보내는 때: 팀 관리자가 나를 팀에 초대했을 때. 알림 목록 «전체»·«관계» 탭에 모두 보이고, 처리 전 행에만 [수락]·[거절]을 보입니다. 수락·거절 결과는 지금처럼 팀 관리자에게 보냅니다(팀 초대 수락·팀 초대 거절). 초대 유효 기간은 7일입니다 [개발 확인]
-- [수락]을 누르면: 확인 팝업 «{팀 이름}» «팀 초대를 수락할까요?» «수락하면 팀 작업을 포트폴리오로 올릴 수 있어요.» [취소] · [초대 수락하기]. [초대 수락하기]를 누르면 그 팀의 팀 홈(팀원 화면)으로 이동하고 토스트 «팀에 합류했어요». 팀 채팅방에는 자동으로 참여하지 않고, 팀 홈의 팀 채팅방 목록에서 골라 참여합니다(CCO-202)
-- [거절]을 누르면: 확인 팝업 «{팀 이름}» «팀 초대를 거절할까요?» «거절된 초대는 되돌릴 수 없어요.» [취소] · [초대 거절하기]. [초대 거절하기]를 누르면 알림 목록에 머물고 토스트 «팀 초대를 거절했어요»
-- 처리한 뒤: [수락]·[거절]만 없애고 상태 표시 없이 두 탭에 남깁니다. 수락·거절한 초대는 다시 수락·거절할 수 없습니다. [수락]·[거절]을 누르면 그 알림을 읽음으로 바꾸고, 확인 팝업에서 [취소]해도 읽음을 유지합니다
+- 보내는 때: 팀 관리자가 나를 팀에 초대하면 보냅니다. 알림 목록의 «전체»·«관계» 탭에 모두 표시합니다. 처리 전 알림 행에만 [수락]·[거절]을 표시합니다. 수락·거절 결과는 기존과 같이 팀 관리자에게 보냅니다(팀 초대 수락·팀 초대 거절). 초대 유효 기간은 7일입니다. 7일이 지나면 초대가 만료되고, 알림 보관 기간(7일)도 끝나 알림 행이 목록에서 빠집니다. 만료된 뒤에는 팀 관리자가 다시 초대할 수 있습니다. [개발 확인]
+- [수락]을 누르면: 확인 팝업에 «{팀 이름}» «팀 초대를 수락할까요?» «수락하면 팀 작업을 포트폴리오로 올릴 수 있어요.»를 표시합니다. 버튼은 [취소] · [초대 수락하기]입니다. [초대 수락하기]를 누르면 해당 팀 홈(팀원 화면)으로 이동합니다. «팀에 합류했어요» 토스트를 표시합니다. 팀 채팅방에는 자동으로 참여하지 않습니다. 팀 홈의 팀 채팅방 목록에서 원하는 채팅방을 선택해 참여합니다(CCO-202).
+- [거절]을 누르면: 확인 팝업에 «{팀 이름}» «팀 초대를 거절할까요?» «거절된 초대는 되돌릴 수 없어요.»를 표시합니다. 버튼은 [취소] · [초대 거절하기]입니다. [초대 거절하기]를 누르면 알림 목록에 머뭅니다. «팀 초대를 거절했어요» 토스트를 표시합니다.
+- 처리한 뒤: [수락]·[거절]만 없앱니다. 알림 행은 상태 표시 없이 두 탭에 남깁니다. 처리한 초대는 다시 수락하거나 거절할 수 없습니다. [수락]·[거절]을 누르면 해당 알림을 읽음으로 처리합니다. 확인 팝업에서 [취소]를 눌러도 읽음 상태를 유지합니다.
 - 앱푸시를 누르면: 알림 목록의 그 초대 알림
-- 알림 목록 행을 누르면: 버튼 밖을 누르면 그 팀 홈으로 이동합니다(팀원이 아니면 비팀원용, 팀원이면 팀원용). 초대 상태는 바뀌지 않습니다. 처리한 초대는 수락 뒤 팀원용 팀 홈, 거절 뒤 비팀원용 팀 홈으로 이동합니다. 처리할 수 없게 된 초대(이미 처리·초대 취소·만료·팀 해체)는 바뀐 상태를 보이고 사유 토스트 «이미 처리한 초대예요» 또는 «초대 기간이 지났어요»를 띄웁니다
-- [초대 확인하기]: 같은 팀 초대에 응답하지 않은 사람이 팀 연락하기에서 지원하기를 고르면 보이는 [초대 확인하기]를 누르면 알림 목록의 그 초대 알림으로 이동합니다(팀 PTM-046 ③)
+- 알림 목록 행을 누르면: 버튼 이외의 영역을 누르면 해당 팀 홈으로 이동합니다. 팀원이 아니면 비팀원 화면을, 팀원이면 팀원 화면을 표시합니다. 초대 상태는 바뀌지 않습니다. 수락한 뒤에는 팀원용 팀 홈으로 이동합니다. 거절한 뒤에는 비팀원용 팀 홈으로 이동합니다. 이미 처리했거나 초대 취소·만료·팀 해체로 처리할 수 없는 경우에는 변경된 상태를 표시합니다. 사유에 따라 «이미 처리한 초대예요» 또는 «초대 기간이 지났어요» 토스트를 표시합니다.
+- [초대 확인하기]: 같은 팀의 초대에 응답하지 않은 사람이 팀 연락하기에서 지원하기를 선택하면 [초대 확인하기]를 표시합니다. 이 버튼을 누르면 알림 목록의 해당 초대 알림으로 이동합니다(팀 PTM-046 ③).
 - 앱푸시: {활동명}님이 팀에 초대했어요.
 - 알림 목록 라벨: 팀
 - 알림 목록: {활동명}님이 나를 {팀 이름} 팀에 초대했어요. / [수락] · [거절]
 - 적용: 27.03.0(CCO-204)
-- 27.03.0에서 바뀐 점: 처리하는 곳·이동 클럽 홈 팀 탭 → 알림 목록의 그 행, 수락하면 팀 홈(팀원 화면) · 수락해도 팀 채팅방 자동 참여 없음 · 처리한 뒤 상태 표시 없음 · 문구는 그대로
+- 27.03.0에서 바뀐 점: 초대 처리 위치와 이동 대상을 클럽 홈 팀 탭에서 알림 목록의 해당 초대 행으로 변경했습니다. 수락하면 팀 홈(팀원 화면)으로 이동합니다. 팀 채팅방에는 자동으로 참여하지 않습니다. 처리한 뒤에는 상태를 표시하지 않습니다. 알림 문구는 그대로입니다.
 
 ### 팀 초대 수락
 
@@ -1369,14 +1369,14 @@ document.getElementById('q').oninput=e=>{st.q=e.target.value.trim().toLowerCase(
 - 앱 설정: 관계 알림
 - 메뉴에서 끄기: 없음
 - 받는 사람: 지원자
-- 보내는 때: 팀 관리자가 지원을 수락했을 때. 팀 채팅방에는 자동으로 참여하지 않습니다(CCO-202). 기존 팀원에게 가던 팀 새 멤버 입장 알림은 27.03.0부터 보내지 않습니다
-- 누르면 이동: 팀 홈
+- 보내는 때: 팀 관리자가 지원을 수락하면 보냅니다. 팀 채팅방에는 자동으로 참여하지 않습니다(CCO-202). 기존 팀원에게 보내던 팀 새 멤버 입장 알림은 27.03.0부터 보내지 않습니다.
+- 누르면 이동: 팀 홈으로 이동합니다.
 - 앱푸시 제목: {팀 이름}
 - 앱푸시 본문: 팀원이 됐어요. 이제 함께 활동해 보세요.
 - 알림 목록 라벨: 팀
 - 알림 목록: {팀 이름} 팀원이 됐어요. 이제 함께 활동해 보세요.
 - 적용: 27.03.0(CCO-202)
-- 27.03.0에서 바뀐 점: 이동 팀 채팅방 → 팀 홈 · 문구 «팀 채팅방에서 인사를 나눠 보세요.» → «이제 함께 활동해 보세요.»(채팅방 자동 참여가 없어져서)
+- 27.03.0에서 바뀐 점: 이동 대상을 팀 채팅방에서 팀 홈으로 변경했습니다. 팀 채팅방에 자동으로 참여하지 않으므로 문구를 «팀 채팅방에서 인사를 나눠 보세요.»에서 «이제 함께 활동해 보세요.»로 변경했습니다.
 
 ### 팀 지원 거절
 
@@ -1419,12 +1419,12 @@ document.getElementById('q').oninput=e=>{st.q=e.target.value.trim().toLowerCase(
 - 메뉴에서 끄기: 없음
 - 받는 사람: 팀원(해체한 관리자 제외)
 - 보내는 때: 팀 관리자가 팀을 해체했을 때
-- 누르면 이동: 채티 채팅 목록. 참여한 채팅방이 없으면 이동하지 않습니다 [개발 확인]
+- 누르면 이동: 채티 채팅 목록으로 이동합니다. 참여한 채팅방이 없으면 이동하지 않습니다. [개발 확인]
 - 앱푸시 제목: {팀 이름}
 - 앱푸시 본문: 팀이 해체됐어요.
 - 알림 목록 라벨: 팀
 - 알림 목록: {팀 이름} 팀이 해체됐어요. / 팀 포트폴리오는 그대로 남고, 참여한 채팅방은 {N월 N일}까지 읽기만 할 수 있어요.
-- 27.03.0에서 바뀐 점: 이동 팀 채팅방(읽기 전용) → 채티 채팅 목록 · 문구 «채팅방은 …까지 읽기만» → «참여한 채팅방은 {N월 N일}까지 읽기만» [개발 확인]
+- 27.03.0에서 바뀐 점: 이동 대상을 팀 채팅방(읽기 전용)에서 채티 채팅 목록으로 변경했습니다. 문구를 «채팅방은 …까지 읽기만»에서 «참여한 채팅방은 {N월 N일}까지 읽기만»으로 변경했습니다. [개발 확인]
 
 ### 팀 팔로우 받음
 
@@ -1473,7 +1473,7 @@ document.getElementById('q').oninput=e=>{st.q=e.target.value.trim().toLowerCase(
 
 ## 노크 · 채팅방
 
-노크와 채팅방 초대·종료는 관계 탭에 쌓이고 관계 알림 스위치로 끕니다. 채티 스위치는 알림 목록에 남지 않는 채팅방 알림만 맡습니다. 새 멤버 입장 2장은 27.03.0부터 보내지 않지만 기록으로 남겼습니다.
+노크와 채팅방 초대·종료 알림은 관계 탭에 표시합니다. 앱푸시는 관계 알림 스위치로 끕니다. 채티 스위치는 알림 목록에 남지 않는 채팅방 알림에만 적용합니다. 새 멤버 입장 알림 2종은 27.03.0부터 보내지 않습니다. 카드 2장은 기록용으로 남겼습니다.
 
 ### 노크 도착
 
@@ -1511,14 +1511,14 @@ document.getElementById('q').oninput=e=>{st.q=e.target.value.trim().toLowerCase(
 - 앱 설정: 관계 알림
 - 메뉴에서 끄기: 없음
 - 받는 사람: 초대받은 회원
-- 보내는 때: 방장이 채팅방 메뉴 › 참여자 초대로 초대했을 때
-- 알림 목록 행: «전체»·«관계» 탭에 모두 보입니다. 처리 전 행에만 [참여하기]·[거절]을 보입니다. 처리한 초대는 버튼만 없애고 상태 표시 없이 두 탭에 남기며, 누르면 상태를 알려 줍니다
-- 초대 기간: 초대는 7일 동안 유효합니다. 7일이 지나면 초대는 만료되지만 알림 행은 목록에 남습니다. 만료된 뒤에는 방장이 다시 초대할 수 있습니다
-- [참여하기]를 누르면: 그 채팅방으로 이동하고 토스트 «채팅방에 참여했어요». 이미 참여 중이면 그 채팅방으로 이동하고 토스트 «이미 참여 중인 채팅방이에요». 채팅방이 종료됐으면 버튼만 없어집니다
-- 정원이 찼을 때: 알림은 보내지 않고 그 자리에서 안내 팝업 «정원이 가득 차서 참여할 수 없어요.» [확인]을 띄웁니다. 행과 버튼은 그대로 두고, 자리가 나면 다시 참여할 수 있습니다
-- [거절]을 누르면: 버튼이 없어지고 알림 목록에 머물며 토스트 «초대를 거절했어요»
+- 보내는 때: 방장이 채팅방 메뉴 › 참여자 초대에서 초대하면 보냅니다.
+- 알림 목록 행: «전체»·«관계» 탭에 모두 표시합니다. 처리 전 알림 행에만 [참여하기]·[거절]을 표시합니다. 처리한 뒤에는 버튼만 없앱니다. 알림 행은 상태 표시 없이 두 탭에 남깁니다. 처리한 알림 행을 누르면 상태를 알려 줍니다.
+- 초대 기간: 초대는 7일 동안 유효합니다. 7일이 지나면 초대가 만료되고, 알림 보관 기간(7일)도 끝나 알림 행이 목록에서 빠집니다. 만료된 뒤에는 방장이 다시 초대할 수 있습니다.
+- [참여하기]를 누르면: 해당 채팅방으로 이동합니다. «채팅방에 참여했어요» 토스트를 표시합니다. 이미 참여 중이면 해당 채팅방으로 이동합니다. 이때 «이미 참여 중인 채팅방이에요» 토스트를 표시합니다. 채팅방이 종료된 경우에는 버튼만 없앱니다.
+- 정원이 찼을 때: 알림은 보내지 않습니다. 현재 화면에 «정원이 가득 차서 참여할 수 없어요.» [확인] 안내 팝업을 표시합니다. 알림 행과 버튼은 그대로 둡니다. 자리가 나면 다시 참여할 수 있습니다.
+- [거절]을 누르면: 버튼을 없앱니다. 알림 목록에 머뭅니다. «초대를 거절했어요» 토스트를 표시합니다.
 - 앱푸시를 누르면: 알림 목록의 그 초대 알림
-- 알림 목록 행을 누르면: 처리 전에는 그 라운지 커버 페이지로 이동하고, 커버에서도 [참여하기]를 할 수 있습니다. 참여한 뒤에는 그 채팅방으로 이동합니다. 거절했거나 만료된 뒤에는 공개 라운지는 커버 페이지로 이동하고, 비공개 라운지는 토스트 «초대가 만료된 라운지예요»를 띄우고 목록에 머뭅니다. 채팅방이 종료됐으면 토스트 «종료된 채팅방이에요»를 띄우고 목록에 머뭅니다
+- 알림 목록 행을 누르면: 처리 전에는 해당 라운지 커버 페이지로 이동합니다. 커버 페이지에서도 [참여하기]를 누를 수 있습니다. 참여한 뒤에는 해당 채팅방으로 이동합니다. 거절한 뒤 알림 목록 행을 누르거나 초대가 만료된 뒤 앱푸시를 누르면 라운지 공개 범위에 따라 다르게 처리합니다. 공개 라운지는 커버 페이지로 이동합니다. 비공개 라운지는 «초대가 만료된 라운지예요» 토스트를 표시하고 알림 목록에 머뭅니다. 채팅방이 종료된 경우에는 «종료된 채팅방이에요» 토스트를 표시하고 알림 목록에 머뭅니다.
 - 앱푸시: {활동명}님이 {라운지 이름} 라운지에 초대했어요.
 - 알림 목록 라벨: 라운지
 - 알림 목록: {활동명}님이 {라운지 이름} 라운지에 초대했어요. / [참여하기] · [거절]
@@ -1532,10 +1532,10 @@ document.getElementById('q').oninput=e=>{st.q=e.target.value.trim().toLowerCase(
 - 앱 설정: 관계 알림
 - 메뉴에서 끄기: 없음
 - 받는 사람: 초대된 참여자
-- 보내는 때: 리더가 채팅방에 초대해 바로 참여됐을 때. 수락 없이 바로 참여하므로 버튼이 없습니다. «전체»·«관계» 탭에 모두 보입니다
+- 보내는 때: 리더의 초대로 채팅방에 바로 참여하면 보냅니다. 별도 수락 절차가 없어 버튼을 표시하지 않습니다. «전체»·«관계» 탭에 모두 표시합니다.
 - 앱푸시를 누르면: 그 채팅방
-- 알림 목록 행을 누르면: 그 채팅방
-- 이미 나간 채팅방: 앱푸시나 알림 목록 행을 눌러도 채팅방에 자동으로 다시 참여시키지 않습니다
+- 알림 목록 행을 누르면: 해당 채팅방으로 이동합니다.
+- 이미 나간 채팅방: 앱푸시나 알림 목록 행을 눌러도 해당 채팅방에 자동으로 다시 참여하지 않습니다.
 - 앱푸시: {활동명}님이 {프로젝트 이름} 프로젝트의 {채팅방 이름} 채팅방에 초대했어요.
 - 알림 목록 라벨: 프로젝트
 - 알림 목록: {활동명}님이 {프로젝트 이름} 프로젝트의 {채팅방 이름} 채팅방에 초대했어요.
@@ -1549,10 +1549,10 @@ document.getElementById('q').oninput=e=>{st.q=e.target.value.trim().toLowerCase(
 - 앱 설정: 관계 알림
 - 메뉴에서 끄기: 없음
 - 받는 사람: 초대된 팀원
-- 보내는 때: 팀 관리자가 채팅방에 초대해 바로 참여됐을 때. 수락 없이 바로 참여하므로 버튼이 없습니다. «전체»·«관계» 탭에 모두 보입니다
+- 보내는 때: 팀 관리자의 초대로 채팅방에 바로 참여하면 보냅니다. 별도 수락 절차가 없어 버튼을 표시하지 않습니다. «전체»·«관계» 탭에 모두 표시합니다.
 - 앱푸시를 누르면: 그 채팅방
-- 알림 목록 행을 누르면: 그 채팅방
-- 이미 나간 채팅방: 앱푸시나 알림 목록 행을 눌러도 채팅방에 자동으로 다시 참여시키지 않습니다
+- 알림 목록 행을 누르면: 해당 채팅방으로 이동합니다.
+- 이미 나간 채팅방: 앱푸시나 알림 목록 행을 눌러도 해당 채팅방에 자동으로 다시 참여하지 않습니다.
 - 앱푸시: {활동명}님이 {팀 이름} 팀의 {채팅방 이름} 채팅방에 초대했어요.
 - 알림 목록 라벨: 팀
 - 알림 목록: {활동명}님이 {팀 이름} 팀의 {채팅방 이름} 채팅방에 초대했어요.
@@ -1566,8 +1566,8 @@ document.getElementById('q').oninput=e=>{st.q=e.target.value.trim().toLowerCase(
 - 앱 설정: 관계 알림
 - 메뉴에서 끄기: 없음
 - 받는 사람: 그 방에 남은 참여자(종료한 사람 제외)
-- 보내는 때: 리더·팀 관리자가 채팅방 하나를 종료했을 때. 팀 채팅방 종료는 팀 채팅방을 하나씩 종료할 수 있다고 확정된 뒤에 보냅니다. 프로젝트 종료·팀 해체로 방이 한꺼번에 끝날 때는 방마다 보내지 않고 프로젝트 종료·팀 해체 알림 하나만 보냅니다
-- 누르면 이동: 종료된 채팅방(2주 읽기 전용)
+- 보내는 때: 리더·팀 관리자가 채팅방 하나를 종료하면 보냅니다. 팀 채팅방 종료 알림은 개별 채팅방 종료가 가능하다고 확정된 뒤에 보냅니다. 프로젝트 종료·팀 해체로 모든 채팅방이 한꺼번에 종료되면 채팅방별로 알림을 보내지 않습니다. 프로젝트 종료·팀 해체 알림 하나만 보냅니다.
+- 누르면 이동: 종료된 채팅방으로 이동합니다. 2주 동안 읽기만 가능합니다.
 - 앱푸시: {채팅방 이름} 채팅방이 종료됐어요.
 - 알림 목록 라벨: 프로젝트 · 팀(방 종류를 따름)
 - 알림 목록: {채팅방 이름} 채팅방이 종료됐어요. {N월 N일}까지 대화를 읽을 수 있어요.
@@ -1581,13 +1581,13 @@ document.getElementById('q').oninput=e=>{st.q=e.target.value.trim().toLowerCase(
 - 앱 설정: 반응 알림
 - 메뉴에서 끄기: 없음
 - 받는 사람: 노트를 쓴 사람. 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 받습니다
-- 보내는 때: 채팅방에 내가 올린 노트에 댓글이 달렸을 때. 나만 보기 노트는 알림을 보내지 않습니다. 방을 나간 뒤 생긴 반응은 보내지 않습니다
-- 누르면 이동: 노트 상세. 예전 알림을 누르면 지금 볼 수 있는지 다시 확인하고, 채팅방에 자동으로 다시 참여시키지 않습니다
+- 보내는 때: 채팅방에 내가 올린 노트에 댓글이 달리면 보냅니다. 나만 보기 노트에는 알림을 보내지 않습니다. 채팅방을 나간 뒤 발생한 반응은 알리지 않습니다.
+- 누르면 이동: 노트 상세로 이동합니다. 이전 알림을 누르면 현재 노트를 볼 수 있는지 다시 확인합니다. 채팅방에는 자동으로 다시 참여하지 않습니다.
 - 앱푸시: {활동명}님이 내 노트에 댓글을 남겼어요.
 - 알림 목록 라벨: 댓글
 - 알림 목록: {활동명}님이 내 노트에 댓글을 남겼어요.
 - 적용: 27.03.0(CCO-202)
-- 27.03.0에서 바뀐 점: 받는 사람 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 · 방을 나간 뒤 생긴 반응은 보내지 않음
+- 27.03.0에서 바뀐 점: 현재 해당 채팅방에 참여 중이고 노트를 볼 수 있는 사람에게만 보냅니다. 채팅방을 나간 뒤 발생한 반응은 알리지 않습니다.
 
 ### 노트 답글
 
@@ -1597,13 +1597,13 @@ document.getElementById('q').oninput=e=>{st.q=e.target.value.trim().toLowerCase(
 - 앱 설정: 반응 알림
 - 메뉴에서 끄기: 없음
 - 받는 사람: 댓글 쓴 사람. 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 받습니다
-- 보내는 때: 노트에 단 내 댓글에 답글이 달렸을 때. 방을 나간 뒤 생긴 반응은 보내지 않습니다
-- 누르면 이동: 노트 상세. 예전 알림을 누르면 지금 볼 수 있는지 다시 확인하고, 채팅방에 자동으로 다시 참여시키지 않습니다
+- 보내는 때: 노트에 단 내 댓글에 답글이 달리면 보냅니다. 채팅방을 나간 뒤 발생한 반응은 알리지 않습니다.
+- 누르면 이동: 노트 상세로 이동합니다. 이전 알림을 누르면 현재 노트를 볼 수 있는지 다시 확인합니다. 채팅방에는 자동으로 다시 참여하지 않습니다.
 - 앱푸시: {활동명}님이 내 댓글에 답글을 남겼어요.
 - 알림 목록 라벨: 댓글
 - 알림 목록: {활동명}님이 내 댓글에 답글을 남겼어요.
 - 적용: 27.03.0(CCO-202)
-- 27.03.0에서 바뀐 점: 받는 사람 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 · 방을 나간 뒤 생긴 반응은 보내지 않음
+- 27.03.0에서 바뀐 점: 현재 해당 채팅방에 참여 중이고 노트를 볼 수 있는 사람에게만 보냅니다. 채팅방을 나간 뒤 발생한 반응은 알리지 않습니다.
 
 ### 노트 좋아요
 
@@ -1613,13 +1613,13 @@ document.getElementById('q').oninput=e=>{st.q=e.target.value.trim().toLowerCase(
 - 앱 설정: 반응 알림
 - 메뉴에서 끄기: 없음
 - 받는 사람: 노트를 쓴 사람. 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 받습니다
-- 보내는 때: 채팅방에 내가 올린 노트에 좋아요가 눌렸을 때. 프로젝트 게시글 좋아요와 같은 방식입니다. 방을 나간 뒤 생긴 반응은 보내지 않습니다
-- 누르면 이동: 노트 상세. 예전 알림을 누르면 지금 볼 수 있는지 다시 확인하고, 채팅방에 자동으로 다시 참여시키지 않습니다
+- 보내는 때: 채팅방에 내가 올린 노트에 좋아요가 눌리면 보냅니다. 프로젝트 게시글 좋아요와 같은 방식입니다. 채팅방을 나간 뒤 발생한 반응은 알리지 않습니다.
+- 누르면 이동: 노트 상세로 이동합니다. 이전 알림을 누르면 현재 노트를 볼 수 있는지 다시 확인합니다. 채팅방에는 자동으로 다시 참여하지 않습니다.
 - 앱푸시: {활동명}님이 내 노트에 좋아요를 눌렀어요.
 - 알림 목록 라벨: 좋아요
 - 알림 목록: {활동명}님이 내 노트에 좋아요를 눌렀어요.
 - 적용: 27.03.0(CCO-202)
-- 27.03.0에서 바뀐 점: 받는 사람 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 · 방을 나간 뒤 생긴 반응은 보내지 않음
+- 27.03.0에서 바뀐 점: 현재 해당 채팅방에 참여 중이고 노트를 볼 수 있는 사람에게만 보냅니다. 채팅방을 나간 뒤 발생한 반응은 알리지 않습니다.
 
 ### 노트 멘션
 
@@ -1629,13 +1629,13 @@ document.getElementById('q').oninput=e=>{st.q=e.target.value.trim().toLowerCase(
 - 앱 설정: 반응 알림
 - 메뉴에서 끄기: 없음
 - 받는 사람: 언급된 사람. 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 받습니다
-- 보내는 때: 노트 댓글이나 답글에서 @로 나를 언급했을 때. 방을 나간 뒤 생긴 반응은 보내지 않습니다
-- 누르면 이동: 노트 상세. 예전 알림을 누르면 지금 볼 수 있는지 다시 확인하고, 채팅방에 자동으로 다시 참여시키지 않습니다
+- 보내는 때: 노트 댓글이나 답글에서 @로 나를 언급하면 보냅니다. 채팅방을 나간 뒤 발생한 반응은 알리지 않습니다.
+- 누르면 이동: 노트 상세로 이동합니다. 이전 알림을 누르면 현재 노트를 볼 수 있는지 다시 확인합니다. 채팅방에는 자동으로 다시 참여하지 않습니다.
 - 앱푸시: {활동명}님이 노트에서 나를 언급했어요.
 - 알림 목록 라벨: 멘션
 - 알림 목록: {활동명}님이 노트에서 나를 언급했어요.
 - 적용: 27.03.0(CCO-202)
-- 27.03.0에서 바뀐 점: 받는 사람 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 · 방을 나간 뒤 생긴 반응은 보내지 않음
+- 27.03.0에서 바뀐 점: 현재 해당 채팅방에 참여 중이고 노트를 볼 수 있는 사람에게만 보냅니다. 채팅방을 나간 뒤 발생한 반응은 알리지 않습니다.
 
 ### 노트 댓글·답글 좋아요
 
@@ -1645,13 +1645,13 @@ document.getElementById('q').oninput=e=>{st.q=e.target.value.trim().toLowerCase(
 - 앱 설정: 반응 알림
 - 메뉴에서 끄기: 없음
 - 받는 사람: 노트에 댓글·답글을 쓴 사람. 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 받습니다
-- 보내는 때: 채팅방 노트에 단 내 댓글·답글에 좋아요가 눌렸을 때. 포트폴리오 댓글 공감과 같은 방식입니다. 방을 나간 뒤 생긴 반응은 보내지 않습니다
-- 누르면 이동: 노트 상세. 예전 알림을 누르면 지금 볼 수 있는지 다시 확인하고, 채팅방에 자동으로 다시 참여시키지 않습니다
+- 보내는 때: 채팅방 노트에 단 내 댓글·답글에 좋아요가 눌리면 보냅니다. 포트폴리오 댓글 공감과 같은 방식입니다. 채팅방을 나간 뒤 발생한 반응은 알리지 않습니다.
+- 누르면 이동: 노트 상세로 이동합니다. 이전 알림을 누르면 현재 노트를 볼 수 있는지 다시 확인합니다. 채팅방에는 자동으로 다시 참여하지 않습니다.
 - 앱푸시: {활동명}님이 내 댓글에 공감했어요.
 - 알림 목록 라벨: 좋아요
 - 알림 목록: {활동명}님이 내 댓글에 공감했어요.
 - 적용: 27.03.0(CCO-202)
-- 27.03.0에서 바뀐 점: 받는 사람 그 채팅방에 지금 참여 중이고 노트를 볼 수 있는 사람만 · 방을 나간 뒤 생긴 반응은 보내지 않음
+- 27.03.0에서 바뀐 점: 현재 해당 채팅방에 참여 중이고 노트를 볼 수 있는 사람에게만 보냅니다. 채팅방을 나간 뒤 발생한 반응은 알리지 않습니다.
 
 ### 채팅방 새 메시지
 
@@ -1665,13 +1665,13 @@ document.getElementById('q').oninput=e=>{st.q=e.target.value.trim().toLowerCase(
 - 첨부만 있을 때: 글과 링크 없이 첨부만 있는 노트를 올리거나 공유하거나 공지로 등록하면, 내용 자리에 첨부 종류를 표시합니다. 사진만 있으면 「사진」, 동영상만 있으면 「동영상」, 섞여 있으면 「첨부파일」입니다. 개수는 붙이지 않습니다. 글이나 링크가 한 글자라도 있으면 내용을 그대로 표시합니다. 프로젝트 게시글·일정 공유는 위 [공유] 칸처럼 제목이나 일정 이름을 씁니다.
 - 1:1 방: 1:1 방은 제목이 {활동명}이고, 본문에는 활동명을 빼고 말머리와 내용만 씁니다. 예: [새글] {노트 내용}
 - 이미 대화 중인 팀 연락: 이미 대화 중인 팀 관리자에게 팀 연락하기(의뢰·기타)를 보내면 노크 도착 대신 이 알림 1건만 갑니다. 알림 목록에는 남지 않습니다.
-- 끄는 곳 두 층: 프로젝트·팀 설정 스위치는 그 프로젝트·팀의 모든 채팅방을 한꺼번에 끄고 켭니다. 채팅방 알림 버튼은 그 방만 끄고 켭니다. 방 버튼은 위 스위치가 켜져 있을 때만 적용하고, 위 스위치를 바꿔도 방 값은 그대로 둡니다. 「채티 알림」은 지금처럼 맨 위에서 막습니다. 초대·종료 알림은 이 두 층의 영향을 받지 않습니다
+- 끄는 곳 두 층: 프로젝트·팀 설정 스위치로 해당 프로젝트·팀의 모든 채팅방 알림을 한꺼번에 켜거나 끕니다. 채팅방 알림 버튼으로는 해당 방의 알림만 켜거나 끕니다. 채팅방별 설정은 프로젝트·팀 설정 스위치가 켜져 있을 때만 적용합니다. 프로젝트·팀 설정 스위치를 변경해도 채팅방별 설정값은 유지합니다. 「채티 알림」을 끄면 기존과 같이 두 설정에 관계없이 알림을 차단합니다. 초대·종료 알림에는 두 단계의 설정이 적용되지 않습니다.
 - 누르면 이동: 그 채팅방
 - 앱푸시 제목: {방 이름}
 - 앱푸시 본문: {활동명}: {메시지} / [새글] {활동명}: {노트 내용} / [공지] {활동명}: {공지 내용} / [공유] {활동명}: {게시글 제목 · 일정 이름}
 - 알림 목록: 알림 목록에 남지 않습니다
 - 적용: 27.03.0(CCO-202)
-- 27.03.0에서 바뀐 점: 끄는 곳 프로젝트·팀 설정과 채팅방 알림 버튼이 같은 값 → 두 층(설정 스위치는 모든 채팅방, 방 버튼은 그 방만) · 받는 사람은 그대로
+- 27.03.0에서 바뀐 점: 기존에는 프로젝트·팀 설정과 채팅방 알림 버튼이 같은 설정값을 사용했습니다. 두 설정을 분리했습니다. 프로젝트·팀 설정 스위치는 모든 채팅방에 적용합니다. 채팅방 알림 버튼은 해당 방에만 적용합니다. 받는 사람은 그대로입니다.
 
 ### 보이스룸 시작
 
@@ -1681,9 +1681,9 @@ document.getElementById('q').oninput=e=>{st.q=e.target.value.trim().toLowerCase(
 - 메뉴에서 끄기: 채팅방 알림 버튼(보이스룸만 따로 끄는 스위치 없음)
 - 받는 사람: 방 참여자(보이스룸을 시작한 사람 제외). 같은 프로젝트·팀의 다른 방 참여자에게는 보내지 않습니다
 - 보내는 때: 채팅방에서 보이스룸이 시작됐을 때 1건. 시작에 실패하면 보내지 않습니다. 채팅방에 올라가는 시작 안내 메시지에는 채팅방 새 메시지 앱푸시를 따로 보내지 않습니다
-- 10분에 한 번: 같은 채팅방의 시작 앱푸시는 10분에 한 번입니다. 10분 안에 다시 시작하면 앱푸시 없이 시작 안내 메시지만 남깁니다
-- 1:1 방: 1:1 채팅방에서 상대가 나간 뒤 시작하면 상대에게도 보냅니다(상대가 나간 뒤 메시지를 보냈을 때와 같은 기준)
-- 누르면 이동: 그 채팅방(보이스룸에 자동으로 참여하지 않음). 보이스룸이 끝난 뒤 누르면 「종료된 보이스룸이에요」 토스트
+- 10분에 한 번: 같은 채팅방의 보이스룸 시작 앱푸시는 10분에 한 번만 보냅니다. 10분 안에 다시 시작하면 앱푸시 없이 시작 안내 메시지만 남깁니다.
+- 1:1 방: 1:1 채팅방에서 상대가 나간 뒤 보이스룸을 시작해도 상대에게 앱푸시를 보냅니다. 상대가 나간 뒤 메시지를 보낼 때와 같은 기준입니다.
+- 누르면 이동: 해당 채팅방으로 이동합니다. 보이스룸에는 자동으로 참여하지 않습니다. 보이스룸이 끝난 뒤 누르면 「종료된 보이스룸이에요」 토스트를 표시합니다.
 - 앱푸시 제목: {방 이름}
 - 앱푸시 본문: {활동명}님이 보이스룸을 시작했어요
 - 알림 목록: 알림 목록에 남지 않습니다
@@ -1702,7 +1702,7 @@ document.getElementById('q').oninput=e=>{st.q=e.target.value.trim().toLowerCase(
 - 앱푸시 제목: {프로젝트 이름}
 - 앱푸시 본문: {활동명}님이 프로젝트에 합류했어요. 먼저 인사를 건네 보세요.
 - 알림 목록: 알림 목록에 남지 않습니다
-- 보내지 않는 이유: 지원이 수락돼도 채팅방에 자동으로 들어가지 않아 보낼 때가 사라졌습니다(CCO-202). 3.1.1에 한시로 켠 알림입니다(버전 기록 v3.1.1).
+- 보내지 않는 이유: 지원이 수락돼도 채팅방에 자동으로 참여하지 않으므로 알림을 보낼 시점이 사라졌습니다(CCO-202). 3.1.1에서 일시적으로 사용한 알림입니다(버전 기록 v3.1.1).
 
 ### 팀 새 멤버 입장
 
@@ -1717,7 +1717,7 @@ document.getElementById('q').oninput=e=>{st.q=e.target.value.trim().toLowerCase(
 - 앱푸시 제목: {팀 이름}
 - 앱푸시 본문: {활동명}님이 팀에 합류했어요. 먼저 인사를 건네 보세요.
 - 알림 목록: 알림 목록에 남지 않습니다
-- 보내지 않는 이유: 팀 초대 수락·팀 지원 수락 뒤 채팅방에 자동으로 들어가지 않아 보낼 때가 사라졌습니다(CCO-202). 3.1.1에 한시로 켠 알림입니다(버전 기록 v3.1.1).
+- 보내지 않는 이유: 팀 초대나 팀 지원이 수락돼도 채팅방에 자동으로 참여하지 않으므로 알림을 보낼 시점이 사라졌습니다(CCO-202). 3.1.1에서 일시적으로 사용한 알림입니다(버전 기록 v3.1.1).
 
 ## 시스템
 
@@ -1763,20 +1763,20 @@ document.getElementById('q').oninput=e=>{st.q=e.target.value.trim().toLowerCase(
 - 팀 팔로우 취소: 앱푸시와 알림 목록을 보내지 않습니다.
 - 팀 정보 수정·팀 프로필 공유·팀 설정 알림 켜고 끄기: 보내지 않습니다.
 - 글·댓글 수정과 삭제: 일정 수정·삭제만 참여자에게 알립니다.
-- 라운지 입장 · 종료 · 내보내기, 프로젝트 · 팀 채팅방 참여 · 나가기: 라운지는 누구나 드나드는 방이므로 참여자를 소속 멤버로 보지 않습니다. 입장·종료·내보내기는 채팅방 안 시스템 메시지로만 알립니다. 프로젝트·팀 채팅방에 참여하거나 나갈 때도 알림 없이 방 안 안내 메시지만 남깁니다.
-- 라운지 초대 결과(참여 · 거절 · 만료)를 방장에게: 보내지 않습니다. 프로젝트·팀 채팅방 초대는 바로 참여라 결과가 없고, 팀 멤버 초대 결과는 지금처럼 팀 관리자에게 보냅니다.
-- 새 채팅방 만들기 · 기본 채팅방 생성: 보내지 않습니다. 채팅방 목록에서 보이고, 비공개 채팅방은 초대로 알립니다.
-- 채팅방 정원이 차서 참여 마감 · 참여 실패: 알림은 보내지 않습니다. 그 자리에서 안내 팝업 «정원이 가득 차서 참여할 수 없어요.» [확인]을 띄우고, 초대는 그대로 남깁니다.
+- 라운지 입장 · 종료 · 내보내기, 프로젝트 · 팀 채팅방 참여 · 나가기: 라운지는 누구나 드나들 수 있어 참여자를 소속 멤버로 보지 않습니다. 라운지 입장·종료·내보내기는 채팅방 안의 시스템 메시지로만 알립니다. 프로젝트·팀 채팅방에 참여하거나 나갈 때도 알림 없이 채팅방 안에 안내 메시지만 남깁니다.
+- 라운지 초대 결과(참여 · 거절 · 만료)를 방장에게: 보내지 않습니다. 프로젝트·팀 채팅방은 초대 즉시 참여하므로 별도의 초대 결과가 없습니다. 팀 멤버 초대 결과는 기존과 같이 팀 관리자에게 보냅니다.
+- 새 채팅방 만들기 · 기본 채팅방 생성: 보내지 않습니다. 새로 만든 채팅방은 채팅방 목록에 표시합니다. 비공개 채팅방은 초대로 알립니다.
+- 채팅방 정원이 차서 참여 마감 · 참여 실패: 알림은 보내지 않습니다. 현재 화면에 «정원이 가득 차서 참여할 수 없어요.» [확인] 안내 팝업을 표시합니다. 초대는 그대로 유지합니다.
 - 채팅방 공개 범위 · 참여자 인원 변경: 보내지 않습니다.
 - 종료된 채팅방의 읽기 기간 만료: 보내지 않습니다.
-- 프로젝트 종료 · 팀 해체로 채팅방이 한꺼번에 끝날 때: 방마다 채팅방 종료 알림을 보내지 않고, 프로젝트 종료·팀 해체 알림 하나만 보냅니다(중복 방지).
+- 프로젝트 종료 · 팀 해체로 채팅방이 한꺼번에 끝날 때: 중복을 방지하기 위해 채팅방별 종료 알림은 보내지 않습니다. 프로젝트 종료·팀 해체 알림 하나만 보냅니다.
 - 팀 연락하기 수락 인사: 수락하면 자동으로 가는 「팀에 연락 주셔서 감사해요.」에는 앱푸시를 보내지 않습니다.
 - 수락 전 같은 사람이 다시 보낸 팀 연락: 첫 연락 때만 노크 도착 알림을 한 번 보냅니다. 「관심없음」 처리나 취소 뒤 같은 사람이 다시 연락하면 새 채팅방이 열리고 노크 도착 알림을 다시 보냅니다.
 - 수락 전 노크·팀 연락에 「관심없음」을 눌렀을 때: 보낸 사람에게 거절 알림을 보내지 않습니다.
 - 노크 철회, 1:1 방·라운지 방 나가기, 안 읽은 메시지 재촉·리마인드: 보내지 않습니다.
 - 1:1 노크를 받아주면 자동으로 가는 인사 메시지: 앱푸시를 보내지 않습니다.
 - 차단·차단 해제, 회원 탈퇴: 차단·차단 해제는 상대에게, 회원 탈퇴는 다른 사람에게 알리지 않습니다. 다만 리더가 탈퇴해 프로젝트가 끝나면 멤버·지원자에게 프로젝트 종료 알림을 보냅니다.
-- 보이스룸 종료 · 입장 · 퇴장 · 시작 실패: 보이스룸이 끝나도 앱푸시 없이 조용히 끝내고 채팅방 종료 안내 메시지로만 남깁니다. 시작에 실패해도 보내지 않습니다. 시작·종료 안내 메시지에는 채팅방 새 메시지 앱푸시를 보내지 않고, 통화 화면 안 발표 요청·이용 시간 연장 안내도 앱푸시로 보내지 않습니다.
+- 보이스룸 종료 · 입장 · 퇴장 · 시작 실패: 보이스룸 종료·입장·퇴장 시 앱푸시를 보내지 않습니다. 보이스룸이 끝나면 채팅방에 종료 안내 메시지만 남깁니다. 시작에 실패해도 앱푸시를 보내지 않습니다. 시작·종료 안내 메시지에는 채팅방 새 메시지 앱푸시를 보내지 않습니다. 통화 화면의 발표 요청·이용 시간 연장 안내도 앱푸시로 보내지 않습니다.
 
 ## 보관한 알림
 
@@ -1792,15 +1792,17 @@ document.getElementById('q').oninput=e=>{st.q=e.target.value.trim().toLowerCase(
 
 ### 27.03.0 초대 · 채팅방 알림 (12/17)
 
-같은 날 가안을 모두 확정하고 정본 앱(클럽 홈·채팅방 화면)과 문구를 맞췄습니다.
+같은 날 가안을 모두 확정했습니다. 정본 앱의 클럽 홈·채팅방 화면과 문구를 통일했습니다.
 
-CCO-202(그룹 채팅방 구조 개선)·CCO-204(클럽 홈 개편)에서 생기거나 바뀌는 초대·채팅방 알림을 반영했습니다. 기준은 하나입니다. 소속이 바뀌는 일은 프로젝트·팀 알림으로, 특정 채팅방에서 생긴 일은 그 채팅방 알림으로 보내고, 권한이 없어진 곳으로는 보내지 않습니다.
+설명 문장을 다듬고, 초대가 만료되면 알림도 목록에서 빠지도록 바로잡았습니다.
+
+CCO-202(그룹 채팅방 구조 개선)·CCO-204(클럽 홈 개편)에서 추가되거나 변경된 초대·채팅방 알림을 반영했습니다. 소속이 바뀌면 프로젝트·팀 알림으로 보냅니다. 특정 채팅방에서 발생한 일은 해당 채팅방 알림으로 보냅니다. 접근 권한이 없어진 곳으로는 보내지 않습니다.
 
 - 신규 4: 라운지 초대 · 프로젝트 채팅방 초대 · 팀 채팅방 초대 · 채팅방 종료. 초대 3종은 알림 목록과 앱푸시로 모두 보냅니다.
-- 변경 11장: 팀 초대(알림 목록에서 수락·거절, 수락하면 팀 홈) · 팀 지원 수락 · 멤버 나감 · 멤버 내보내기 · 팀 해체 · 채팅방 새 메시지(끄는 곳 두 층) · 노트 댓글·답글·좋아요·멘션·댓글/답글 좋아요(받는 사람).
-- 27.03.0부터 보내지 않음 2: 프로젝트 새 멤버 입장 · 팀 새 멤버 입장. 지원·초대 수락 뒤 채팅방 자동 참여가 없어져 보낼 때가 사라졌습니다. 카드는 지우지 않고 남겼습니다.
-- 「보내지 않는 것」에 라운지 초대 결과, 새 채팅방 만들기, 채팅방 정원 마감, 공개 범위·인원 변경, 읽기 기간 만료, 프로젝트 종료·팀 해체 때 방별 종료를 더하고, 프로젝트·팀 채팅방 참여·나가기와 보이스룸 시작 실패를 기존 줄에 합쳤습니다.
-- CCO-199 보이스룸 시작 보충: 같은 채팅방의 시작 앱푸시는 10분에 한 번이고, 1:1 채팅방에서 상대가 나간 뒤 시작하면 상대에게도 보냅니다.
+- 변경 11장: 팀 초대(알림 목록에서 수락·거절, 수락하면 팀 홈으로 이동) · 팀 지원 수락 · 멤버 나감 · 멤버 내보내기 · 팀 해체 · 채팅방 새 메시지(끄는 곳 두 층) · 노트 댓글·답글·좋아요·멘션·댓글/답글 좋아요(받는 사람).
+- 27.03.0부터 보내지 않음 2: 프로젝트 새 멤버 입장 · 팀 새 멤버 입장. 지원·초대 수락 뒤 채팅방에 자동으로 참여하지 않으므로 알림을 보낼 시점이 사라졌습니다. 카드는 기록용으로 남겼습니다.
+- 「보내지 않는 것」에 라운지 초대 결과, 새 채팅방 만들기, 채팅방 정원 마감, 공개 범위·인원 변경, 읽기 기간 만료, 프로젝트 종료·팀 해체 시 채팅방별 종료를 추가했습니다. 프로젝트·팀 채팅방 참여·나가기와 보이스룸 시작 실패는 기존 항목에 합쳤습니다.
+- CCO-199 보이스룸 시작 보충: 같은 채팅방의 시작 앱푸시는 10분에 한 번만 보냅니다. 1:1 채팅방에서 상대가 나간 뒤 보이스룸을 시작해도 상대에게 보냅니다.
 
 알림 80개, 카드 74장입니다(신규 5 · 변경 11 · 유지 62 · 보내지 않음 2).
 
@@ -1895,7 +1897,7 @@ CCO-199 보이스룸 시작 알림 카드를 더했습니다. 시작할 때 앱�
   「2명 이상 30분 묶음 · 외 {N}명」 변형은 서버에 내용 묶음이 없어 뺐습니다(기기에서 같은 방은 notificationId=-roomId로 덮어씀). 채팅방 시스템 메시지는 C8 해요체로 통일했습니다(「…합류했어요」·「…입장했어요」, N4·N5·N18). 채팅 공통 정책 chatty.md의 「종료됩니다」 등 합쇼체 안내도 같이 손봐야 합니다. 개발 확인 항목은 합류 시스템 메시지의 안 읽음 집계와 도입 전 기준선 계측 유무입니다.
   - 수정 N5 프로젝트 새 참여자 입장 · 기존 참여자에게
   - 신규 N18 팀 새 멤버 입장 · 기존 팀 멤버에게
-  → N5·N18은 27.03.0부터 보내지 않습니다. 지원·초대 수락 뒤 채팅방 자동 참여가 없어져 보낼 때가 사라졌습니다(CCO-202). 카드는 「노크 · 채팅방」에 남겼습니다.
+  → N5·N18은 27.03.0부터 보내지 않습니다. 지원·초대 수락 뒤 채팅방에 자동으로 참여하지 않으므로 알림을 보낼 시점이 사라졌습니다(CCO-202). 카드는 「노크 · 채팅방」에 남겼습니다.
 
 ### v3.1.0 (9/1~9/18)
 
