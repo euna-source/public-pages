@@ -1526,5 +1526,13 @@
     "last_kind": "new",
     "last_sha256": "0af7b9468223995641e2d9c69b47f31fbbed232e0b2648b8201e9ac6a961e43b",
     "timestamp": "2026-12-12T01:10:18.845273Z"
+  },
+  "homepage-design-guide-50": {
+    "slug": "homepage-design-guide-50",
+    "mode": "main",
+    "url": "https://euna-source.github.io/public-pages/homepage-design-guide-50/",
+    "last_kind": "new",
+    "last_sha256": "44c027d4e098d50811bc5869daab391690c49eb7b4ff43c2cd66a72634a3f525",
+    "timestamp": "2026-12-24T15:42:02.721362Z"
   }
 }
