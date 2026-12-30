@@ -1534,5 +1534,13 @@
     "last_kind": "new",
     "last_sha256": "44c027d4e098d50811bc5869daab391690c49eb7b4ff43c2cd66a72634a3f525",
     "timestamp": "2026-12-24T15:42:02.721362Z"
+  },
+  "bmrs-anseong-report": {
+    "slug": "bmrs-anseong-report",
+    "mode": "main",
+    "url": "https://euna-source.github.io/public-pages/bmrs-anseong-report/",
+    "last_kind": "new",
+    "last_sha256": "bebbfa11303f27e87f0e9b7e1c780801da732ec7bdfaedaa991bec84773141ac",
+    "timestamp": "2026-12-30T00:32:13.966526Z"
   }
 }
